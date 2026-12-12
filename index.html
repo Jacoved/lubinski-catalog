@@ -449,6 +449,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
           <div style="font-size: calc(18px * var(--fs)); font-weight: 800">העסקה שלכם</div>
           <img src="{{model.img}}" alt="" style="height: 110px; width: 100%; object-fit: contain; display: block; align-self: center">
           <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs))"><span>{{model.brand}} {{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
+          <sc-if value="{{shelfWarn}}" hint-placeholder-val="{{false}}">
+            <div role="alert" style="border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 8px 10px; font-size: calc(13px * var(--fs)); font-weight: 700">⚠ {{shelfWarnTxt}}</div>
+          </sc-if>
           <sc-if value="{{hasConv}}" hint-placeholder-val="{{false}}">
             <button onClick="{{goBackFromPkgs}}" style="all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; font-size: calc(14px * var(--fs)); color: var(--ink2); min-height: 24px"><span>הסבת מושבים (יעלי) ✎</span><span>{{convSideTxt}}</span></button>
           </sc-if>
@@ -495,6 +498,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
             <sc-for list="{{convLines}}" as="c" hint-placeholder-count="1">
               <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--ink2)"><span>{{c.name}}</span><span>{{c.priceTxt}} ₪</span></div>
             </sc-for>
+            <sc-if value="{{shelfWarn}}" hint-placeholder-val="{{false}}">
+              <div role="alert" style="border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 8px 10px; font-size: calc(13px * var(--fs)); font-weight: 700">⚠ {{shelfWarnTxt}}</div>
+            </sc-if>
             <div style="border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; display: flex; justify-content: space-between; align-items: baseline">
               <span style="font-weight: 700">סה״כ כולל מע״מ</span><span style="font-size: calc(24px * var(--fs)); font-weight: 800">[רכב] + {{grandTxt}} ₪</span>
             </div>
@@ -730,7 +736,7 @@ class Component extends DCLogic {
   disc.rotation.x = -Math.PI / 2; disc.position.y = 0.002; scene.add(disc);
 
   var holder = new T.Group(); scene.add(holder);
-  var state = { yaw: -0.6, pitch: 0.18, dist: 9, auto: true, target: new T.Vector3(0, 0.9, 0) };
+  var state = { yaw: Math.PI + 0.6, pitch: 0.18, dist: 9, auto: true, target: new T.Vector3(0, 0.9, 0) };
   var mats = {};
   var built = null, cur = {};
 
@@ -978,7 +984,7 @@ class Component extends DCLogic {
       seat1(fx, -(W / 2 - 0.62), 0.86, fabric, { head: false });
       [-(W / 2 - 0.4), -(W / 2 - 0.84)].forEach(function (zz) { cg.add(box(0.09, 0.15, 0.24, headM, fx + 0.27, fy + 0.36 + 0.73, zz)); });
       // passenger rows
-      var rowGap = CV.rows.length > 1 ? Math.min(0.95, (L - cab - 1.2) / CV.rows.length) : 0.9;
+      var rowGap = CV.rows.length > 1 ? Math.max(0.8, Math.min(0.95, (L - cab - 1.2) / CV.rows.length)) : 0.9;
       var lastBack = cab;
       CV.rows.forEach(function (row, ri) {
         var bulk = row.some(function (sg) { return sg.t === 'bulk'; });
@@ -1092,16 +1098,48 @@ class Component extends DCLogic {
         interior.add(box(0.03, H - floorY - 0.12, W - 0.3, pm, cx1, (H + floorY) / 2 - 0.05, 0));
         for (var pz = 0; pz < 6; pz++) interior.add(box(0.035, 0.02, W - 0.3, dark, cx1, floorY + 0.15 + pz * (H - floorY - 0.3) / 5, 0));
       }
-      if (it.shelves) {
-        var sl = Math.min(1.6, (cx2 - cx1) * 0.55), sx = cx2 - sl / 2 - 0.1, sz = -(W / 2 - 0.42), sh = (H - floorY) * 0.7;
-        var shelfM = M(0xcfd4d8, { metalness: 0.5, roughness: 0.4 });
-        for (var lv = 0; lv < 4; lv++) interior.add(box(sl, 0.025, 0.42, shelfM, sx, floorY + 0.05 + lv * sh / 3, sz));
-        [-1, 1].forEach(function (e) { interior.add(box(0.03, sh + 0.05, 0.42, shelfM, sx + e * sl / 2, floorY + sh / 2 + 0.05, sz)); });
-        var bcol = [0xd6172f, 0xf2b233, 0x3d7be0];
-        for (var lv2 = 0; lv2 < 3; lv2++) for (var bi = 0; bi < 4; bi++) {
-          if ((lv2 + bi) % 3 === 2) continue;
-          interior.add(box(sl / 5, 0.16, 0.3, M(bcol[(lv2 + bi) % 3], { roughness: 0.6 }), sx - sl / 2 + 0.2 + bi * sl / 4.2, floorY + 0.15 + lv2 * sh / 3, sz));
+      // shelving: modular van racking on the LEFT wall (sliding door stays clear on the right),
+      // drawer module at the bottom, 3 shelves with front lips, bins that sit fully inside the bays
+      var shelfA = cx1 + 0.06, shelfB = Math.min(cx2 - 0.12, shelfA + 2.4), shelfOK = it.shelves && shelfB - shelfA >= 0.7;
+      var shD = 0.4, shZ0 = W / 2 - 0.16, shZ = shZ0 - shD / 2, shH = Math.min(1.25, H - floorY - 0.4);
+      if (shelfOK) {
+        var sLen = shelfB - shelfA, sMid = (shelfA + shelfB) / 2;
+        var frameS = M(0x9aa1a8, { metalness: 0.75, roughness: 0.35 }), plateS = M(0x5b6168, { metalness: 0.4, roughness: 0.5 });
+        var drawerS = M(0x2f3439, { roughness: 0.6, metalness: 0.2 }), handleS = M(0xc9ced3, { metalness: 0.9, roughness: 0.25 });
+        var bays = Math.max(1, Math.round(sLen / 0.75)), bayW = sLen / bays;
+        // back panel + uprights
+        interior.add(box(sLen, shH, 0.012, M(0xb4bac0, { metalness: 0.5, roughness: 0.5 }), sMid, floorY + shH / 2, shZ0));
+        for (var u2 = 0; u2 <= bays; u2++) interior.add(box(0.035, shH, shD, frameS, shelfA + u2 * bayW, floorY + shH / 2, shZ));
+        // bottom drawer module
+        var drH = 0.3;
+        interior.add(box(sLen, drH, shD - 0.02, drawerS, sMid, floorY + drH / 2, shZ));
+        for (var d2 = 0; d2 < bays; d2++) for (var dr = 0; dr < 2; dr++) {
+          var dx = shelfA + (d2 + 0.5) * bayW, dy = floorY + 0.08 + dr * 0.14;
+          interior.add(box(bayW - 0.05, 0.12, 0.01, M(0x3c4248, { roughness: 0.5 }), dx, dy, shZ - shD / 2 + 0.005));
+          interior.add(box(bayW * 0.4, 0.015, 0.02, handleS, dx, dy + 0.03, shZ - shD / 2 - 0.008));
         }
+        // shelves with a front lip so items don't slide out
+        var lvls = [floorY + drH, floorY + drH + (shH - drH) * 0.36, floorY + drH + (shH - drH) * 0.7, floorY + shH];
+        lvls.forEach(function (ly) {
+          interior.add(box(sLen, 0.02, shD, plateS, sMid, ly, shZ));
+          interior.add(box(sLen, 0.05, 0.015, frameS, sMid, ly + 0.025, shZ - shD / 2 + 0.008));
+        });
+        // storage bins: inside the bays, open front with a label
+        var binC = [0x2f6fd0, 0xd6172f, 0xf2b233];
+        for (var lv3 = 0; lv3 < 2; lv3++) {
+          var by0 = lvls[lv3 + 1] + 0.01, bh = Math.min(0.17, (lvls[lv3 + 2] - lvls[lv3 + 1]) * 0.6);
+          for (var b2 = 0; b2 < bays; b2++) {
+            var per = 3, bw = (bayW - 0.07) / per - 0.02;
+            for (var b3 = 0; b3 < per; b3++) {
+              var bx = shelfA + b2 * bayW + 0.045 + bw / 2 + b3 * (bw + 0.02);
+              var bc = M(binC[(b2 + lv3 + b3) % 3], { roughness: 0.65 });
+              interior.add(box(bw, bh, shD - 0.08, bc, bx, by0 + bh / 2, shZ + 0.02));
+              interior.add(box(bw * 0.55, 0.04, 0.005, M(0xf4f4f2), bx, by0 + bh * 0.62, shZ - shD / 2 + 0.055));
+            }
+          }
+        }
+        // toolbox / case on the top shelf
+        interior.add(box(Math.min(0.5, bayW - 0.1), 0.14, shD - 0.1, M(0x1f2326, { roughness: 0.5 }), shelfA + bayW / 2, lvls[3] + 0.08, shZ + 0.02));
       }
       if (it.led) {
         interior.add(box((cx2 - cx1) * 0.8, 0.02, 0.06, M(0xffffff, { emissive: 0xfff1c4, emissiveIntensity: 2 }), (cx1 + cx2) / 2, H - 0.1, 0));
@@ -1135,7 +1173,7 @@ class Component extends DCLogic {
     var A = [];
     function an(id, x, y, z) { if (it[id]) A.push({ id: id, p: new T.Vector3(x, y, z) }); }
     if (!spec.pass) {
-      an('shelves', cx2 - 0.9, floorY + 0.65, -(W / 2 - 0.42));
+      if (shelfOK) an('shelves', (shelfA + shelfB) / 2, floorY + shH * 0.75, shZ - shD / 2);
       an('floor', (cx1 + cx2) / 2 + 0.3, floorY + 0.02, 0.35);
       if (!(CV && CV.wall)) an('partition', cx1, (H + floorY) / 2 + 0.1, 0.35);
       an('led', (cx1 + cx2) / 2 - 0.2, H - 0.1, 0);
@@ -1155,6 +1193,7 @@ class Component extends DCLogic {
     built = g; built.userData = { L: L, H: H, anchors: A };
     state.target.set(0, H * 0.45, 0);
     state.dist = Math.max(L, H * 1.6) * 1.75;
+    if (!spec.convFocus) { state.yaw = Math.PI + 0.6; state.pitch = 0.2; state.dist *= 1.12; }
     if (spec.convFocus) { state.yaw = -0.32; state.pitch = 0.92; state.dist *= 0.9; state.target.set(0.1, H * 0.25, 0); }
   }
 
@@ -1255,7 +1294,7 @@ class Component extends DCLogic {
     set: apply,
     setOverlay: function (el) { ov = el; ovx = el ? el.getContext('2d') : null; },
     setYaw: function (y, p) { state.yaw = y; if (p != null) state.pitch = p; state.auto = false; },
-    resetView: function () { state.yaw = -0.6; state.pitch = 0.18; state.zoom = 1; state.auto = true; },
+    resetView: function () { state.yaw = Math.PI + 0.6; state.pitch = 0.18; state.zoom = 1; state.auto = true; },
     dispose: function () {
       alive = false; cancelAnimationFrame(raf);
       canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move);
@@ -1546,6 +1585,17 @@ class Component extends DCLogic {
     const xrayOn = !!s.xray;
     const innerCount = dm.pass ? 0 : chosenIds.filter((id) => interiorIds.indexOf(id) >= 0).length;
     const onConv = s.screen === 'conv';
+    let shelfFits = true;
+    if (convLay && !dm.pass) {
+      const cabX = dm.nose + dm.ws + dm.cabLen, n = convLay.rows.length;
+      const bulk1 = convLay.rows[0].some((g) => g.t === 'bulk');
+      const gap = n > 1 ? Math.max(0.8, Math.min(0.95, (dm.L - cabX - 1.2) / n)) : 0.9;
+      const lastBack = cabX + (bulk1 ? 0.32 : 0.5) + (n - 1) * gap + 0.4;
+      let wallX = lastBack + 0.12; if (convLay.wall === 'metal') wallX = Math.max(wallX, cabX + (dm.slide || 1) + 0.08);
+      const c1 = (convLay.wall ? wallX : lastBack) + 0.1;
+      shelfFits = Math.min(dm.L - 0.24, c1 + 0.06 + 2.4) - (c1 + 0.06) >= 0.7;
+    }
+    const shelfWarn = !shelfFits && chosenIds.indexOf('shelves') >= 0;
     this._spec = Object.assign({ key: mid, color: COL[s.color][1], items: onConv ? [] : chosenIds, xray: xrayOn, noMotion: s.noMotion || !!s.snap, accent: a, callouts: onConv ? false : s.callouts,
       labels: Object.assign(Object.fromEntries(ACC.map((x) => [x.id, x.name])), convLabels),
       conv: convLay, convKey: convPick ? convPick.code : '', cwin: convLay ? convLay.win : 0, convFocus: onConv }, dm);
@@ -1616,6 +1666,7 @@ class Component extends DCLogic {
       goPkgs: go('pkgs'), goSummary: go('summary', { xray: true }),
       goAfterModel: go(hasConv ? 'conv' : 'pkgs'), afterModelLabel: hasConv ? 'המשך להסבת מושבים ←' : 'המשך לחבילות אבזור ←',
       goBackFromPkgs: go(hasConv ? 'conv' : 'hero'),
+      shelfWarn, shelfWarnTxt: 'מערכת המדפים לא נכנסת בתא המטען שנשאר אחרי הסבה ' + (convPick ? convPick.code : '') + '. כדאי לבחור הסבה עם פחות שורות או חבילה בלי מדפים.',
       showDrawing: !!s.showDrawing, toggleDrawing: () => this.setState({ showDrawing: !s.showDrawing }), drawingLabel: s.showDrawing ? 'הסתר תרשים יעלי' : 'תרשים יעלי המקורי',
       isConv: s.screen === 'conv' && hasConv, hasConv, convCards, seatChips, convExtras, convLines, hasConvLines: convLines.length > 0,
       convPick: convPick || { code: '', seats: '', use: '', head: '', rows: [], inc: [], img: '' }, hasConvPick: !!convPick, noConvPick: !convPick,
