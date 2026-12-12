@@ -72,13 +72,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
             <img src="./assets/76a2d2f5b980882c19dc3aad09dbcae5.png" alt="קבוצת לובינסקי — 90 שנה" style="height: 64px; width: auto; display: block; filter: var(--logo-filt)">
             <div style="font-size: calc(15px * var(--fs)); color: var(--muted); letter-spacing: 2px; font-weight: 700">קטלוג מסחריות</div>
           </div>
-          <div style="display: flex; align-items: center; gap: 12px">
+          <button onClick="{{goDash}}" aria-label="פתיחת הדשבורד האישי" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 6px 10px 6px 6px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line)">
+            <span style="background: {{accent}}; color: #FFFFFF; font-size: calc(14px * var(--fs)); font-weight: 800; padding: 8px 14px; border-radius: 10px">הדשבורד שלי ←</span>
             <div style="text-align: left">
               <div style="font-size: calc(16px * var(--fs)); font-weight: 700">[שם איש המכירות]</div>
               <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">מצב לא מקוון זמין · סונכרן [שעה]</div>
             </div>
             <div style="width: 44px; height: 44px; border-radius: 22px; background: var(--glass2); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 800">[א]</div>
-          </div>
+          </button>
         </div>
 
         <div style="flex: 1; display: flex; gap: 32px; min-height: 0">
@@ -102,7 +103,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
           <div class="fx-slide" style="width: 380px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
             <div style="background: var(--card-bg); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
               <div style="display: flex; justify-content: space-between; align-items: baseline">
-                <div style="font-size: calc(18px * var(--fs)); font-weight: 800">עסקאות פתוחות לפולואפ</div>
+                <button onClick="{{goDashDeals}}" style="all: unset; cursor: pointer; font-size: calc(18px * var(--fs)); font-weight: 800">עסקאות פתוחות לפולואפ ←</button>
                 <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">[#] עסקאות</div>
               </div>
               <sc-for list="{{openDeals}}" as="d" hint-placeholder-count="3">
@@ -141,6 +142,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         </sc-for>
       </div>
       <div style="display: flex; gap: 8px; align-items: center">
+      <button onClick="{{goDash}}" aria-label="הדשבורד שלי" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--glass); font-size: calc(14px * var(--fs)); font-weight: 700; min-height: 24px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>דשבורד
+      </button>
       <button onClick="{{toggleA11y}}" aria-expanded="{{a11yOpen}}" aria-label="תפריט נגישות" style="all: unset; cursor: pointer; width: 40px; height: 40px; border-radius: 20px; background: #1F4E8C; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.8"></circle><path d="M5 8 L12 9.5 L19 8"></path><path d="M12 9.5 V14"></path><path d="M12 14 L8.5 21"></path><path d="M12 14 L15.5 21"></path></svg>
       </button>
@@ -148,6 +152,207 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12 C5 6 9 4 12 4 C15 4 19 6 22 12 C19 18 15 20 12 20 C9 20 5 18 2 12 Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         {{presLabel}}
       </button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== SALES DASHBOARD ===== -->
+  <sc-if value="{{isDash}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 64px 0 0 0; background: var(--bg); display: flex">
+      <!-- side nav -->
+      <div style="width: 214px; flex: none; border-left: 1px solid var(--line); background: var(--panel-strong); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: calc(13px * var(--fs)); letter-spacing: 2px; color: var(--accent-ink); font-weight: 800">הדשבורד שלי</div>
+        <div style="font-size: calc(19px * var(--fs)); font-weight: 800; margin-bottom: 8px">[שם איש המכירות]</div>
+        <sc-for list="{{dashTabs}}" as="t" hint-placeholder-count="5">
+          <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="all: unset; cursor: pointer; padding: 11px 14px; border-radius: 10px; font-size: calc(15px * var(--fs)); font-weight: 700; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+        </sc-for>
+        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+          <button onClick="{{goPurpose}}" style="all: unset; cursor: pointer; text-align: center; background: {{accent}}; color: #FFFFFF; padding: 12px; border-radius: 10px; font-size: calc(15px * var(--fs)); font-weight: 800">עסקה חדשה ←</button>
+          <div style="font-size: calc(11px * var(--fs)); color: var(--muted); text-align: center; background: var(--warn-bg); border: 1px dashed var(--warn-line); border-radius: 8px; padding: 6px">נתוני דמה להמחשה בלבד</div>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: 0; padding: 18px 24px 20px; overflow-y: auto">
+        <!-- OVERVIEW -->
+        <sc-if value="{{dashOverview}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end">
+              <h1 style="margin: 0; font-size: calc(30px * var(--fs)); font-weight: 800">סקירה וביצועים · דצמבר</h1>
+              <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">עודכן [שעה] · מסונכרן</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+                <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+                  <div style="font-size: calc(12px * var(--fs)); color: var(--muted); font-weight: 700">{{k.label}}</div>
+                  <div style="font-size: calc(26px * var(--fs)); font-weight: 800; line-height: 1">{{k.value}}</div>
+                  <div style="height: 6px; background: var(--glass2); border-radius: 3px"><div style="height: 6px; width: {{k.w}}; background: {{accent}}; border-radius: 3px"></div></div>
+                  <div style="font-size: calc(12px * var(--fs)); color: var(--ink2)">{{k.sub}}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px">
+              <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px">
+                <div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-size: calc(16px * var(--fs)); font-weight: 800">עסקאות שנסגרו — 6 חודשים</div><div style="font-size: calc(12px * var(--fs)); color: var(--muted)">קו מקווקו = יעד ({{target}})</div></div>
+                <div style="position: relative; height: 190px; margin-top: 12px; display: flex; align-items: flex-end; gap: 14px; padding: 0 6px; border-bottom: 1px solid var(--line)">
+                  <div style="position: absolute; right: 0; left: 0; bottom: {{targetLine}}; border-top: 2px dashed var(--muted); opacity: .6"></div>
+                  <sc-for list="{{months}}" as="mo" hint-placeholder-count="6">
+                    <div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px">
+                      <div style="font-size: calc(13px * var(--fs)); font-weight: 800; color: {{mo.fg}}">{{mo.v}} {{mo.hit}}</div>
+                      <div style="width: 100%; max-width: 46px; height: {{mo.h}}; background: {{mo.bg}}; border-radius: 6px 6px 0 0"></div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display: flex; gap: 14px; padding: 6px 6px 0">
+                  <sc-for list="{{months}}" as="mo" hint-placeholder-count="6"><div style="flex: 1; text-align: center; font-size: calc(12px * var(--fs)); color: var(--muted)">{{mo.m}}</div></sc-for>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 14px">
+                <button onClick="{{goDashDeals}}" style="all: unset; cursor: pointer; background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+                  <div style="display: flex; justify-content: space-between"><span style="font-size: calc(16px * var(--fs)); font-weight: 800">צנרת פתוחה</span><span style="font-size: calc(16px * var(--fs)); font-weight: 800">{{pipeOpenTxt}}</span></div>
+                  <div style="display: flex; gap: 6px">
+                    <sc-for list="{{pipe}}" as="p" hint-placeholder-count="4">
+                      <div style="flex: 1; background: var(--glass2); border-radius: 10px; padding: 8px; text-align: center"><div style="font-size: calc(20px * var(--fs)); font-weight: 800">{{p.count}}</div><div style="font-size: calc(11px * var(--fs)); color: var(--muted)">{{p.name}}</div></div>
+                    </sc-for>
+                  </div>
+                  <div style="font-size: calc(13px * var(--fs)); color: var(--warn); font-weight: 700">⚠ {{staleCount}} עסקאות פתוחות יותר משבוע — לחצו לצפייה</div>
+                </button>
+                <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; flex: 1">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: calc(16px * var(--fs)); font-weight: 800">היום</span><button onClick="{{goDashTasks}}" style="all: unset; cursor: pointer; font-size: calc(13px * var(--fs)); color: var(--accent-ink); font-weight: 700; padding: 4px 0">{{openTasks}} משימות פתוחות ←</button></div>
+                  <sc-for list="{{todayTasks}}" as="t" hint-placeholder-count="4">
+                    <div style="display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line)">
+                      <span style="width: 54px; flex: none; font-size: calc(13px * var(--fs)); font-weight: 800">{{t.time}}</span>
+                      <span style="flex: 1; min-width: 0; font-size: calc(13px * var(--fs)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><b>{{t.cust}}</b> · {{t.type}}</span>
+                      <sc-if value="{{t.overdue}}" hint-placeholder-val="{{false}}"><span style="font-size: calc(11px * var(--fs)); font-weight: 800; color: var(--accent-ink)">באיחור</span></sc-if>
+                      <sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><span style="font-size: calc(11px * var(--fs)); font-weight: 800; color: var(--ok)">בוצע</span></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- DEALS PIPELINE -->
+        <sc-if value="{{dashDeals}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 12px; height: 100%">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end">
+              <h1 style="margin: 0; font-size: calc(30px * var(--fs)); font-weight: 800">צנרת עסקאות</h1>
+              <div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">פתוח: <b>{{pipeOpenTxt}}</b> · מסגרת כתומה = פתוחה שבוע ומעלה</div>
+            </div>
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; min-height: 0">
+              <sc-for list="{{pipe}}" as="p" hint-placeholder-count="4">
+                <div style="background: var(--glass2); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 2px 4px"><span style="font-size: calc(15px * var(--fs)); font-weight: 800">{{p.name}} ({{p.count}})</span><span style="font-size: calc(13px * var(--fs)); color: var(--ink2); font-weight: 700">{{p.sumTxt}}</span></div>
+                  <sc-for list="{{p.cards}}" as="d" hint-placeholder-count="2">
+                    <div style="background: var(--card-bg); border: 2px solid {{d.border}}; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+                      <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px"><span style="font-size: calc(15px * var(--fs)); font-weight: 800">{{d.cust}}</span><img src="{{d.logo}}" alt="" style="height: 18px; width: auto; filter: var(--logo-filt)"></div>
+                      <div style="font-size: calc(13px * var(--fs)); color: var(--ink2)">{{d.model}} · {{d.pkg}}</div>
+                      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: calc(16px * var(--fs)); font-weight: 800">{{d.valTxt}}</span><span style="font-size: calc(12px * var(--fs)); color: var(--muted)">{{d.daysTxt}}</span></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- TASKS -->
+        <sc-if value="{{dashTasks}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end">
+              <h1 style="margin: 0; font-size: calc(30px * var(--fs)); font-weight: 800">משימות ופולואפ</h1>
+              <div style="display: flex; gap: 6px">
+                <sc-for list="{{taskFilters}}" as="f" hint-placeholder-count="4">
+                  <button onClick="{{f.pick}}" style="all: unset; cursor: pointer; padding: 8px 14px; border-radius: 18px; border: 1px solid var(--line); font-size: calc(14px * var(--fs)); font-weight: 700; background: {{f.bg}}; color: {{f.fg}}">{{f.label}} ({{f.cnt}})</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px">
+              <sc-for list="{{tasks}}" as="t" hint-placeholder-count="6">
+                <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); opacity: {{t.op}}">
+                  <button onClick="{{t.toggle}}" role="checkbox" aria-checked="{{t.done}}" aria-label="סמן כבוצע: {{t.cust}}" style="all: unset; cursor: pointer; width: 26px; height: 26px; flex: none; border-radius: 8px; border: 2px solid {{t.dotB}}; background: {{t.dot}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800">{{t.mark}}</button>
+                  <span style="width: 64px; flex: none; font-size: calc(14px * var(--fs)); font-weight: 800">{{t.time}}</span>
+                  <span style="width: 120px; flex: none; font-size: calc(13px * var(--fs)); color: var(--ink2)">{{t.ic}} {{t.type}}</span>
+                  <div style="flex: 1; min-width: 0; text-decoration: {{t.deco}}"><div style="font-size: calc(15px * var(--fs)); font-weight: 800">{{t.cust}}</div><div style="font-size: calc(13px * var(--fs)); color: var(--ink2)">{{t.note}}</div></div>
+                  <sc-if value="{{t.overdue}}" hint-placeholder-val="{{false}}"><span style="font-size: calc(12px * var(--fs)); font-weight: 800; color: var(--accent-ink); background: rgba(214,23,47,.12); padding: 3px 10px; border-radius: 10px">באיחור</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- STOCK -->
+        <sc-if value="{{dashStock}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end">
+              <h1 style="margin: 0; font-size: calc(30px * var(--fs)); font-weight: 800">מלאי ואספקה</h1>
+              <div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">התקנות פתוחות במחלקת ההתקנות: <b>{{instTotal}}</b></div>
+            </div>
+            <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; overflow: hidden">
+              <div style="display: grid; grid-template-columns: 1.4fr 1.1fr .7fr .7fr .8fr 1fr .8fr; gap: 8px; padding: 10px 16px; background: var(--glass2); font-size: calc(12px * var(--fs)); font-weight: 800; color: var(--muted)">
+                <span>דגם</span><span>צבע</span><span>במלאי</span><span>בדרך</span><span>הגעה</span><span>זמן אספקה משוער</span><span>בתור התקנה</span>
+              </div>
+              <sc-for list="{{stock}}" as="r" hint-placeholder-count="8">
+                <div style="display: grid; grid-template-columns: 1.4fr 1.1fr .7fr .7fr .8fr 1fr .8fr; gap: 8px; padding: 9px 16px; border-top: 1px solid var(--line); align-items: center; font-size: calc(14px * var(--fs))">
+                  <span style="display: flex; align-items: center; gap: 8px; font-weight: 800"><img src="{{r.logo}}" alt="" style="height: 20px; width: auto; filter: var(--logo-filt)">{{r.model}}</span>
+                  <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 7px; background: {{r.hex}}; border: 1px solid var(--line)"></span>{{r.color}}</span>
+                  <span><span style="font-weight: 800; background: {{r.stBg}}; color: {{r.stFg}}; padding: 2px 10px; border-radius: 10px">{{r.stTxt}}</span></span>
+                  <span>{{r.tr}}</span><span>{{r.eta}}</span><span>{{r.lead}}</span><span>{{r.inst}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- CUSTOMERS -->
+        <sc-if value="{{dashCustomers}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; gap: 14px; height: 100%">
+            <div style="width: 270px; flex: none; display: flex; flex-direction: column; gap: 8px">
+              <h1 style="margin: 0; font-size: calc(30px * var(--fs)); font-weight: 800">לקוחות</h1>
+              <input value="{{custQ}}" onInput="{{setCustQ}}" placeholder="חיפוש לפי שם או עיר" aria-label="חיפוש לקוח" style="font: inherit; font-size: calc(14px * var(--fs)); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-bg); color: var(--ink)">
+              <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px">
+                <sc-for list="{{custList}}" as="c" hint-placeholder-count="5">
+                  <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="all: unset; cursor: pointer; padding: 10px 12px; border-radius: 10px; background: {{c.bg}}; border: 2px solid {{c.border}}">
+                    <div style="font-size: calc(15px * var(--fs)); font-weight: 800">{{c.name}}</div>
+                    <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">{{c.typeTxt}} · {{c.city}}</div>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="flex: 1; min-width: 0; background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+              <div style="display: flex; gap: 14px; align-items: center">
+                <div style="width: 54px; height: 54px; border-radius: 27px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: calc(24px * var(--fs)); font-weight: 800">{{cust.initial}}</div>
+                <div style="flex: 1"><div style="font-size: calc(24px * var(--fs)); font-weight: 800">{{cust.name}}</div><div style="font-size: calc(13px * var(--fs)); color: var(--ink2)">{{cust.typeTxt}} · {{cust.idno}} · לקוח מאז {{cust.since}}</div></div>
+                <div style="display: flex; gap: 6px">
+                  <span style="padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); font-size: calc(14px * var(--fs)); font-weight: 700">☎ התקשר</span>
+                  <span style="padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); font-size: calc(14px * var(--fs)); font-weight: 700">וואטסאפ</span>
+                  <button onClick="{{goPurpose}}" style="all: unset; cursor: pointer; padding: 9px 14px; border-radius: 10px; background: {{accent}}; color: #FFFFFF; font-size: calc(14px * var(--fs)); font-weight: 800">עסקה חדשה</button>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+                <div style="background: var(--glass2); border-radius: 10px; padding: 8px 10px"><div style="font-size: calc(11px * var(--fs)); color: var(--muted)">איש קשר</div><div style="font-size: calc(14px * var(--fs)); font-weight: 700">{{cust.contact}}</div></div>
+                <div style="background: var(--glass2); border-radius: 10px; padding: 8px 10px"><div style="font-size: calc(11px * var(--fs)); color: var(--muted)">טלפון</div><div style="font-size: calc(14px * var(--fs)); font-weight: 700" dir="ltr">{{cust.phone}}</div></div>
+                <div style="background: var(--glass2); border-radius: 10px; padding: 8px 10px"><div style="font-size: calc(11px * var(--fs)); color: var(--muted)">מייל</div><div style="font-size: calc(14px * var(--fs)); font-weight: 700" dir="ltr">{{cust.email}}</div></div>
+                <div style="background: var(--glass2); border-radius: 10px; padding: 8px 10px"><div style="font-size: calc(11px * var(--fs)); color: var(--muted)">עיר · צי קיים</div><div style="font-size: calc(14px * var(--fs)); font-weight: 700">{{cust.city}} · {{cust.fleet}}</div></div>
+              </div>
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px">
+                <div>
+                  <div style="font-size: calc(15px * var(--fs)); font-weight: 800; margin-bottom: 4px">עסקאות</div>
+                  <sc-for list="{{cust.deals}}" as="d" hint-placeholder-count="2">
+                    <div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: calc(14px * var(--fs))"><span><b>{{d.what}}</b><br><span style="color: var(--muted); font-size: calc(12px * var(--fs))">{{d.st}}</span></span><span style="font-weight: 800">{{d.val}}</span></div>
+                  </sc-for>
+                </div>
+                <div>
+                  <div style="font-size: calc(15px * var(--fs)); font-weight: 800; margin-bottom: 4px">מסמכים <span style="font-size: calc(12px * var(--fs)); color: var(--accent-ink)">· חסרים {{cust.missing}}</span></div>
+                  <sc-for list="{{cust.docs}}" as="d" hint-placeholder-count="3">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: calc(14px * var(--fs))"><span>📄 {{d.name}}</span><span style="font-size: calc(12px * var(--fs)); font-weight: 800; background: {{d.bg}}; color: {{d.fg}}; padding: 2px 10px; border-radius: 10px">{{d.st}}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="background: var(--warn-bg); border: 1px dashed var(--warn-line); border-radius: 10px; padding: 10px 12px"><div style="font-size: calc(12px * var(--fs)); font-weight: 800; color: var(--warn)">הערות איש המכירות</div><div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">{{cust.note}}</div></div>
+            </div>
+          </div>
+        </sc-if>
       </div>
     </div>
   </sc-if>
@@ -669,7 +874,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D6172F","options":["#D6172F","#E8364F","#B0122A"]},"start":{"editor":"enum","default":"home","options":["home","purpose","models","hero","conv","pkgs","build","summary"]},"step":{"editor":"int","default":3,"min":0,"max":20,"unit":"%","section":"הנחת הרכבה עצמית"},"from":{"editor":"int","default":2,"min":1,"max":6,"section":"הנחת הרכבה עצמית"},"cap":{"editor":"int","default":15,"min":0,"max":50,"unit":"%","section":"הנחת הרכבה עצמית"},"$preview":{"width":1180,"height":820}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D6172F","options":["#D6172F","#E8364F","#B0122A"]},"start":{"editor":"enum","default":"home","options":["home","dash","purpose","models","hero","conv","pkgs","build","summary"]},"step":{"editor":"int","default":3,"min":0,"max":20,"unit":"%","section":"הנחת הרכבה עצמית"},"from":{"editor":"int","default":2,"min":1,"max":6,"section":"הנחת הרכבה עצמית"},"cap":{"editor":"int","default":15,"min":0,"max":50,"unit":"%","section":"הנחת הרכבה עצמית"},"$preview":{"width":1180,"height":820}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
@@ -681,6 +886,7 @@ class Component extends DCLogic {
       sel: { shelves: true, floor: true, led: true },
       presenter: false, sent: false,
       theme: 'light', hc: false, fsLevel: 1, noMotion: false, hlLinks: false, readable: false, a11yOpen: false,
+      dashTab: 'overview', taskDone: {}, taskFilter: 'all', custSel: 'c1', custQ: '',
       conv: '', convX: {}, convSeat: 'all', showDrawing: false, snap: false,
       color: 0, custType: 'private', more: false, xray: true, callouts: true, noWebgl: false
     };
@@ -1590,6 +1796,87 @@ class Component extends DCLogic {
     const hasInterior = !dm.pass && chosenIds.some((id) => interiorIds.indexOf(id) >= 0);
     const xrayOn = !!s.xray;
     const innerCount = dm.pass ? 0 : chosenIds.filter((id) => interiorIds.indexOf(id) >= 0).length;
+    // ---- salesperson dashboard (DEMO data — illustrative only)
+    const isDash = s.screen === 'dash';
+    const DT = [['overview', 'סקירה וביצועים'], ['deals', 'צנרת עסקאות'], ['tasks', 'משימות ופולואפ'], ['stock', 'מלאי ואספקה'], ['customers', 'לקוחות']];
+    const dashTabs = DT.map(([id, label]) => ({ id, label, on: s.dashTab === id, bg: s.dashTab === id ? a : 'transparent', fg: s.dashTab === id ? '#FFFFFF' : 'var(--ink)', pick: () => this.setState({ dashTab: id }) }));
+    const target = 18, closed = 12, rev = 1420000, revT = 2000000;
+    const kpis = [
+      { label: 'עסקאות שנסגרו החודש', value: closed + ' / ' + target, sub: 'עוד ' + (target - closed) + ' עסקאות ליעד', w: Math.round(closed / target * 100) + '%' },
+      { label: 'מחזור החודש', value: '₪' + fmt(rev / 1000) + 'K', sub: 'יעד ₪' + fmt(revT / 1000) + 'K', w: Math.round(rev / revT * 100) + '%' },
+      { label: 'אחוז המרה', value: '31%', sub: 'ממוצע הצוות 26%', w: '31%' },
+      { label: 'הנחה ממוצעת', value: '6.4%', sub: 'תקרה 12%', w: Math.round(6.4 / 12 * 100) + '%' },
+      { label: 'עמלה משוערת', value: '₪14,200', sub: 'לפי עסקאות סגורות', w: '71%' }
+    ];
+    const MV = [['יולי', 11], ['אוג׳', 14], ['ספט׳', 9], ['אוק׳', 16], ['נוב׳', 19], ['דצמ׳', 12]];
+    const months = MV.map(([m, v], i) => ({ m, v, h: Math.round(v / 22 * 100) + '%', bg: i === MV.length - 1 ? a : 'var(--glass2)', fg: i === MV.length - 1 ? 'var(--accent-ink)' : 'var(--ink2)', hit: v >= target ? '✓' : '' }));
+    const targetLine = Math.round(target / 22 * 100) + '%';
+    const STG = ['טיוטה', 'נשלחה ללקוח', 'ממתינה לחתימה', 'נסגרה'];
+    const DEALS = [
+      ['חשמל השרון בע״מ', 'JUMPY', 'סדנה ניידת', 148000, 0, 2], ['יוסי כהן', 'BERLINGO', 'בסיס שטח', 96000, 0, 1],
+      ['קבלן בנייה מ.ש.', 'BOXER', 'קבלן', 189000, 1, 9], ['הסעות אור', 'JUMPY', 'הסבה 520L228', 214000, 1, 4], ['דנה לוי', 'RIFTER', 'סופ״ש', 132000, 1, 3],
+      ['אינסטלציה גל', 'BERLINGO', 'סדנה ניידת', 104000, 2, 6], ['מוסך הצפון', 'MOVANO', 'כבד פרו', 201000, 2, 12],
+      ['משפחת אברהם', 'ZAFIRA', 'VIP', 238000, 3, 0], ['טכני-קור שירותים', 'JUMPY', 'טכנאי פרו', 161000, 3, 0], ['הובלות רמי', 'JUMPER', 'עבודה', 172000, 3, 0]
+    ];
+    const pipe = STG.map((name, st) => {
+      const list = DEALS.filter((d) => d[4] === st);
+      return { name, count: list.length, sumTxt: '₪' + fmt(list.reduce((t, d) => t + d[3], 0) / 1000) + 'K', last: st === 3,
+        cards: list.map((d) => ({ cust: d[0], model: d[1], pkg: d[2], valTxt: '₪' + fmt(d[3]), days: d[5], stale: st < 3 && d[5] >= 7, daysTxt: st === 3 ? 'נסגרה החודש' : d[5] === 0 ? 'היום' : 'פתוחה ' + d[5] + ' ימים',
+          logo: (M[d[1]] || {}).logo, border: st < 3 && d[5] >= 7 ? 'var(--warn-line)' : 'var(--line)' })) };
+    });
+    const pipeOpenTxt = '₪' + fmt(DEALS.filter((d) => d[4] < 3).reduce((t, d) => t + d[3], 0) / 1000) + 'K';
+    const staleCount = DEALS.filter((d) => d[4] < 3 && d[5] >= 7).length;
+    const TK = [
+      ['t1', 'overdue', 'אתמול', 'פולואפ', 'מוסך הצפון', 'ההצעה ממתינה לחתימה 12 ימים — לברר מה חסר'],
+      ['t2', 'overdue', 'אתמול', 'שיחה', 'קבלן בנייה מ.ש.', 'לשלוח הצעה מעודכנת עם וו גרירה'],
+      ['t3', 'today', '09:30', 'פגישה', 'הסעות אור', 'הצגת הסבת VIP 520L228 בתלת-מימד'],
+      ['t4', 'today', '11:00', 'נסיעת מבחן', 'דנה לוי', 'Rifter — להכין רכב מבחן בצבע כחול'],
+      ['t5', 'today', '13:30', 'שיחה', 'אינסטלציה גל', 'לאשר מועד התקנת מדפים בקוברה'],
+      ['t6', 'today', '16:00', 'מסירה', 'משפחת אברהם', 'מסירת Zafira — לבדוק שהמסמכים חתומים'],
+      ['t7', 'week', 'יום ג׳', 'פולואפ', 'יוסי כהן', 'לחזור עם מחיר מימון'],
+      ['t8', 'week', 'יום ה׳', 'פגישה', 'חשמל השרון בע״מ', 'פגישת צי — 3 רכבי Jumpy נוספים']
+    ];
+    const TIC = { 'שיחה': '☎', 'פגישה': '👥', 'נסיעת מבחן': '🚐', 'פולואפ': '↻', 'מסירה': '🔑' };
+    const tf = s.taskFilter;
+    const tasks = TK.filter((t) => tf === 'all' || t[1] === tf).map(([id, day, time, type, cust, note]) => {
+      const done = !!s.taskDone[id];
+      return { id, time, type, ic: TIC[type] || '•', cust, note, done, overdue: day === 'overdue' && !done, deco: done ? 'line-through' : 'none', op: done ? '.55' : '1',
+        mark: done ? '✓' : '', dot: done ? 'var(--ok)' : 'transparent', dotB: done ? 'var(--ok)' : 'var(--line)',
+        toggle: () => this.setState({ taskDone: { ...s.taskDone, [id]: !done } }) };
+    });
+    const todayTasks = TK.filter((t) => t[1] !== 'week').map(([id, day, time, type, cust, note]) => ({ time, type, ic: TIC[type], cust, note, overdue: day === 'overdue' && !s.taskDone[id], done: !!s.taskDone[id] })).slice(0, 5);
+    const openTasks = TK.filter((t) => t[1] !== 'week' && !s.taskDone[t[0]]).length;
+    const taskFilters = [['all', 'הכל'], ['overdue', 'באיחור'], ['today', 'היום'], ['week', 'השבוע']].map(([k, label]) => ({ label, cnt: TK.filter((t) => k === 'all' || t[1] === k).length, bg: tf === k ? 'var(--ink)' : 'var(--glass)', fg: tf === k ? 'var(--bg)' : 'var(--ink)', pick: () => this.setState({ taskFilter: k }) }));
+    const SK = [
+      ['BERLINGO', 0, 14, 6, '20.01', '3–5 ימים', 4], ['BERLINGO', 3, 2, 4, '20.01', '3–5 ימים', 4],
+      ['JUMPY', 0, 9, 10, '05.01', '5–7 ימים', 7], ['JUMPY', 2, 0, 3, '28.01', '4–6 שבועות', 7],
+      ['BOXER', 0, 5, 4, '12.01', '7–10 ימים', 3], ['JUMPER', 0, 3, 0, '—', '7–10 ימים', 1], ['MOVANO', 1, 1, 2, '02.02', '3–4 שבועות', 2],
+      ['ZAFIRA', 3, 4, 2, '15.01', '5–7 ימים', 0], ['RIFTER', 4, 0, 5, '22.01', '3–4 שבועות', 1], ['COMBO LIFE', 1, 6, 0, '—', '3–5 ימים', 0]
+    ];
+    const stock = SK.map(([m, ci, st, tr, eta, lead, inst]) => ({ model: m, logo: (M[m] || {}).logo, color: COL[ci][0], hex: COL[ci][1], st, tr, eta, lead, inst,
+      stBg: st === 0 ? 'rgba(214,23,47,.12)' : st < 4 ? 'var(--warn-bg)' : 'var(--ok-bg)', stFg: st === 0 ? 'var(--accent-ink)' : st < 4 ? 'var(--warn)' : 'var(--ok)', stTxt: st === 0 ? 'אזל' : st }));
+    const instTotal = SK.reduce((t, r) => t + r[6], 0);
+    const CU = [
+      { id: 'c1', name: 'חשמל השרון בע״מ', biz: true, idno: 'ח.פ. 51-XXXXXXX-X', contact: 'אבי — מנהל צי', phone: '05X-XXXXXXX', email: '[mail]@[domain]', city: 'כפר סבא', since: '2019', fleet: '4 × Jumpy, 2 × Berlingo',
+        deals: [['Jumpy · סדנה ניידת', 'טיוטה', '₪148,000'], ['Jumpy · טכנאי פרו', 'נמסר 03/2025', '₪152,000'], ['Berlingo · בסיס שטח', 'נמסר 09/2023', '₪98,000']],
+        docs: [['תעודת התאגדות', 'התקבל'], ['אישור ניהול ספרים', 'התקבל'], ['הצעת מחיר Jumpy', 'טיוטה'], ['ייפוי כוח לרישום', 'חסר']], note: 'מעוניינים בהרחבת צי ברבעון הבא. מקבלי החלטה: אבי + סמנכ״ל כספים.' },
+      { id: 'c2', name: 'הסעות אור', biz: true, idno: 'ח.פ. 51-XXXXXXX-X', contact: 'אורית — בעלים', phone: '05X-XXXXXXX', email: '[mail]@[domain]', city: 'פתח תקווה', since: '2022', fleet: '3 × Jumpy הסבה 8 מק׳',
+        deals: [['Jumpy · הסבה 520L228', 'נשלחה ללקוח', '₪214,000'], ['Jumpy · הסבה 520L227', 'נמסר 01/2024', '₪189,000']],
+        docs: [['תעודת התאגדות', 'התקבל'], ['רישיון הסעות', 'התקבל'], ['הצעת מחיר VIP', 'נשלחה'], ['אישור ביטוח', 'חסר']], note: 'רגישה למחיר — השוותה מול מתחרה. להדגיש אחריות יעלי.' },
+      { id: 'c3', name: 'דנה לוי', biz: false, idno: 'ת.ז. XXXXXXXXX', contact: 'לקוחה פרטית', phone: '05X-XXXXXXX', email: '[mail]@[domain]', city: 'רעננה', since: 'חדשה', fleet: '—',
+        deals: [['Rifter · סופ״ש', 'נשלחה ללקוח', '₪132,000']], docs: [['רישיון נהיגה', 'התקבל'], ['הצעת מחיר', 'נשלחה'], ['אישור מימון', 'בתהליך']], note: 'נסיעת מבחן היום ב-11:00. מתלבטת בין כחול לאפור.' },
+      { id: 'c4', name: 'מוסך הצפון', biz: true, idno: 'ח.פ. 51-XXXXXXX-X', contact: 'סמיר — מנהל', phone: '05X-XXXXXXX', email: '[mail]@[domain]', city: 'חיפה', since: '2017', fleet: '1 × Movano',
+        deals: [['Movano · כבד פרו', 'ממתינה לחתימה', '₪201,000']], docs: [['תעודת התאגדות', 'התקבל'], ['הצעת מחיר', 'נשלחה'], ['טופס הזמנה חתום', 'חסר']], note: 'ממתין 12 ימים לחתימה — לבדוק אם המימון אושר.' },
+      { id: 'c5', name: 'משפחת אברהם', biz: false, idno: 'ת.ז. XXXXXXXXX', contact: 'רון אברהם', phone: '05X-XXXXXXX', email: '[mail]@[domain]', city: 'מודיעין', since: '2021', fleet: '1 × Zafira',
+        deals: [['Zafira · VIP', 'נסגרה', '₪238,000']], docs: [['רישיון נהיגה', 'התקבל'], ['טופס הזמנה חתום', 'התקבל'], ['אישור תשלום', 'התקבל']], note: 'מסירה היום 16:00.' }
+    ];
+    const q = (s.custQ || '').trim();
+    const custList = CU.filter((c) => !q || c.name.indexOf(q) >= 0 || c.city.indexOf(q) >= 0).map((c) => ({ ...c, on: s.custSel === c.id, bg: s.custSel === c.id ? 'var(--sel-bg)' : 'transparent', border: s.custSel === c.id ? a : 'transparent', typeTxt: c.biz ? 'עסקי' : 'פרטי', pick: () => this.setState({ custSel: c.id }) }));
+    const cc = CU.find((c) => c.id === s.custSel) || CU[0];
+    const DS = { 'התקבל': ['var(--ok-bg)', 'var(--ok)'], 'חסר': ['rgba(214,23,47,.12)', 'var(--accent-ink)'], 'נשלחה': ['var(--glass2)', 'var(--ink2)'], 'טיוטה': ['var(--glass2)', 'var(--ink2)'], 'בתהליך': ['var(--warn-bg)', 'var(--warn)'] };
+    const cust = { ...cc, typeTxt: cc.biz ? 'לקוח עסקי' : 'לקוח פרטי', initial: cc.name.charAt(0),
+      deals: cc.deals.map(([what, st, val]) => ({ what, st, val })), docs: cc.docs.map(([name, st]) => ({ name, st, bg: (DS[st] || DS['טיוטה'])[0], fg: (DS[st] || DS['טיוטה'])[1] })),
+      missing: cc.docs.filter((d) => d[1] === 'חסר').length };
     const onConv = s.screen === 'conv';
     let shelfFits = true;
     if (convLay && !dm.pass) {
@@ -1637,7 +1924,7 @@ class Component extends DCLogic {
       barW: (discMax ? Math.min(100, pct / discMax * 100) : 0) + '%', nudge,
       subTxt: fmt(sub), saveTxt: fmt(save), totTxt: fmt(sub - save),
       pkgLabel: isBuild ? 'הרכבה עצמית · ' + count + ' אביזרים' : 'חבילת ' + cur.pkgs[s.pkg][0],
-      steps,
+      steps: isDash ? [] : steps,
       presenter, showInternal: !presenter,
       presLabel: presenter ? 'מצב לקוח פעיל' : 'מצב לקוח',
       presBg: presenter ? a : 'var(--glass)', presBorder: presenter ? a : 'var(--line)', presFg: presenter ? '#FFFFFF' : 'var(--ink)',
@@ -1670,6 +1957,10 @@ class Component extends DCLogic {
       toggleMore: () => this.setState({ more: !s.more }),
       goHome: go('home'), goPurpose: go('purpose'), goModels: go('models'),
       goModelsAll: go('models', { pid: 'heavy', mid: 'BOXER' }),
+      isDash, dashTabs, dashOverview: s.dashTab === 'overview', dashDeals: s.dashTab === 'deals', dashTasks: s.dashTab === 'tasks', dashStock: s.dashTab === 'stock', dashCustomers: s.dashTab === 'customers',
+      kpis, months, target, targetLine, pipe, pipeOpenTxt, staleCount, todayTasks, openTasks, tasks, taskFilters, stock, instTotal, custList, cust, custQ: s.custQ,
+      setCustQ: (e) => this.setState({ custQ: e.target.value }),
+      goDash: go('dash'), goDashDeals: () => this.setState({ screen: 'dash', dashTab: 'deals' }), goDashTasks: () => this.setState({ screen: 'dash', dashTab: 'tasks' }),
       goPkgs: go('pkgs'), goSummary: go('summary', { xray: true }),
       goAfterModel: go(hasConv ? 'conv' : 'pkgs'), afterModelLabel: hasConv ? 'המשך להסבת מושבים ←' : 'המשך לחבילות אבזור ←',
       goBackFromPkgs: go(hasConv ? 'conv' : 'hero'),
