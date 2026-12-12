@@ -228,12 +228,110 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
               <div style="font-size: calc(14px * var(--fs)); color: var(--ink); font-weight: 700; margin-right: 4px">{{colorName}}</div>
             </div>
             <div class="fx-rise3" style="font-size: calc(15px * var(--fs)); color: var(--ink2); margin-top: 4px">{{vehiclePriceLine}}</div>
-            <button class="fx-rise3" onClick="{{goPkgs}}" style="all: unset; cursor: pointer; margin-top: 10px; align-self: flex-start; background: {{accent}}; color: #FFFFFF; padding: 16px 28px; border-radius: 10px; font-size: calc(18px * var(--fs)); font-weight: 800">המשך לחבילות אבזור ←</button>
+            <button class="fx-rise3" onClick="{{goAfterModel}}" style="all: unset; cursor: pointer; margin-top: 10px; align-self: flex-start; background: {{accent}}; color: #FFFFFF; padding: 16px 28px; border-radius: 10px; font-size: calc(18px * var(--fs)); font-weight: 800">{{afterModelLabel}}</button>
           </div>
           <div class="fx-slide" style="flex: 1; height: 440px; border-radius: 18px; background: radial-gradient(ellipse at center, var(--glass), transparent 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
             <img src="{{model.img}}" alt="{{model.brand}} {{model.name}}" style="width: 100%; max-width: 600px; max-height: 380px; object-fit: contain; height: auto; display: block; filter: drop-shadow(0 22px 26px rgba(0,0,0,.6))">
             <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">{{colorNote}} · {{model.credit}}</div>
           </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STEP 3a: SEAT CONVERSION (Yaeli) ===== -->
+  <sc-if value="{{isConv}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0">
+      <img class="fx-fade" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--bgfilt)">
+      <div style="position: absolute; inset: 64px 0 0 0; display: flex">
+        <div style="flex: 1; min-width: 0; padding: 20px 28px 22px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+            <div>
+              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 3 מתוך 5 · {{model.brand}} {{model.name}}</div>
+              <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(34px * var(--fs)); font-weight: 800">הסבת מושבים</h1>
+              <div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">ביצוע: יעלי תעשיות · לפי מפרט רשיון יצרן 6014, יוני 2025</div>
+            </div>
+            <div role="group" aria-label="סינון לפי מקומות ישיבה" style="display: flex; gap: 6px; flex-wrap: wrap">
+              <sc-for list="{{seatChips}}" as="c" hint-placeholder-count="3">
+                <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="all: unset; cursor: pointer; padding: 9px 14px; border-radius: 18px; font-size: calc(14px * var(--fs)); font-weight: 700; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid var(--line); min-height: 24px">{{c.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 2px 2px 6px">
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+              <sc-for list="{{convCards}}" as="k" hint-placeholder-count="6">
+                <button class="card" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="all: unset; cursor: pointer; position: relative; border-radius: 14px; padding: 10px 12px 12px; background: {{k.bg}}; border: 2px solid {{k.border}}; display: flex; flex-direction: column; gap: 5px">
+                  <sc-if value="{{k.real}}" hint-placeholder-val="{{true}}">
+                    <div style="background: #FFFFFF; border-radius: 10px; height: 96px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+                      <img src="{{k.img}}" alt="" style="max-width: 100%; max-height: 92px; display: block">
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{k.none}}" hint-placeholder-val="{{false}}">
+                    <div style="border: 1px dashed var(--line); border-radius: 10px; height: 96px; display: flex; align-items: center; justify-content: center; font-size: calc(30px * var(--fs)); color: var(--muted)">—</div>
+                  </sc-if>
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px">
+                    <span style="font-size: calc(13px * var(--fs)); font-weight: 800; letter-spacing: 1px; color: var(--muted)" dir="ltr">{{k.code}}</span>
+                    <sc-if value="{{k.base}}" hint-placeholder-val="{{false}}">
+                      <span style="font-size: calc(11px * var(--fs)); font-weight: 800; background: var(--glass2); color: var(--ink); padding: 2px 8px; border-radius: 8px">בסיסי</span>
+                    </sc-if>
+                  </div>
+                  <div style="font-size: calc(16px * var(--fs)); font-weight: 800; line-height: 1.2">{{k.head}}</div>
+                  <div style="font-size: calc(13px * var(--fs)); color: var(--ink2)">{{k.seats}}</div>
+                  <div style="margin-top: auto; font-size: calc(17px * var(--fs)); font-weight: 800">{{k.priceTxt}} ₪ <span style="font-size: calc(12px * var(--fs)); font-weight: 600; color: var(--muted)">לפני מע״מ</span></div>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- detail panel -->
+        <div class="fx-slide" style="width: 380px; background: var(--panel); backdrop-filter: blur(16px); border-right: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+          <sc-if value="{{hasConvPick}}" hint-placeholder-val="{{true}}">
+            <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-left: 4px">
+              <div style="background: #FFFFFF; border-radius: 12px; padding: 8px; display: flex; justify-content: center">
+                <img src="{{convPick.img}}" alt="תרשים סידור מושבים {{convPick.code}}" style="width: 100%; max-height: 150px; object-fit: contain; display: block">
+              </div>
+              <div>
+                <div style="font-size: calc(13px * var(--fs)); color: var(--muted); font-weight: 700"><span dir="ltr">{{convPick.code}}</span> · {{convPick.seats}}</div>
+                <div style="font-size: calc(19px * var(--fs)); font-weight: 800; line-height: 1.2">{{convPick.head}}</div>
+                <div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">ייעוד: {{convPick.use}}</div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 3px">
+                <sc-for list="{{convPick.rows}}" as="r" hint-placeholder-count="2">
+                  <div style="font-size: calc(14px * var(--fs)); font-weight: 700">{{r}}</div>
+                </sc-for>
+              </div>
+              <div style="font-size: calc(14px * var(--fs)); font-weight: 800; margin-top: 2px">כלול בהסבה</div>
+              <div style="display: flex; flex-direction: column; gap: 2px; font-size: calc(13px * var(--fs)); color: var(--ink2)">
+                <sc-for list="{{convPick.inc}}" as="i" hint-placeholder-count="6">
+                  <div>✓ {{i}}</div>
+                </sc-for>
+              </div>
+              <div style="font-size: calc(14px * var(--fs)); font-weight: 800; margin-top: 4px">אופציות נוספות</div>
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <sc-for list="{{convExtras}}" as="x" hint-placeholder-count="5">
+                  <button onClick="{{x.toggle}}" aria-pressed="{{x.on}}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; background: {{x.bg}}; border: 1px solid var(--line); min-height: 32px">
+                    <span style="width: 24px; height: 24px; border-radius: 12px; flex: none; background: {{x.dot}}; color: {{x.dotFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(13px * var(--fs))">{{x.mark}}</span>
+                    <span style="flex: 1; min-width: 0; font-size: calc(13px * var(--fs)); line-height: 1.25">{{x.name}}<span style="color: var(--muted)"> · <span dir="ltr">{{x.id}}</span></span></span>
+                    <span style="font-size: calc(13px * var(--fs)); font-weight: 700; white-space: nowrap">{{x.priceTxt}} ₪</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px">
+              <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs))"><span>הסבה</span><span>{{convBaseTxt}} ₪</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs))"><span>אופציות ({{convXCount}})</span><span>{{convExtraTxt}} ₪</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700">סה״כ לפני מע״מ</span><span style="font-size: calc(24px * var(--fs)); font-weight: 800">{{convTotTxt}} ₪</span></div>
+              <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">כולל מע״מ: {{convVatTxt}} ₪ · מחירים להמחשה בלבד</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{noConvPick}}" hint-placeholder-val="{{false}}">
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: center; color: var(--ink2)">
+              <div style="font-size: calc(20px * var(--fs)); font-weight: 800; color: var(--ink)">ללא הסבת מושבים</div>
+              <div style="font-size: calc(15px * var(--fs))">הרכב יסופק בתצורת היבואן. אפשר לחזור לכאן בכל שלב.</div>
+            </div>
+          </sc-if>
+          <button onClick="{{goPkgs}}" style="all: unset; cursor: pointer; text-align: center; background: {{accent}}; color: #FFFFFF; padding: 14px; border-radius: 10px; font-size: calc(17px * var(--fs)); font-weight: 800">המשך לחבילות אבזור ←</button>
         </div>
       </div>
     </div>
@@ -247,7 +345,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         <div style="flex: 1; min-width: 0; padding: 22px 32px 28px; display: flex; flex-direction: column; gap: 16px">
           <div style="display: flex; justify-content: space-between; align-items: flex-end">
             <div>
-              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 3 מתוך 4 · {{model.brand}} {{model.name}}</div>
+              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{pkgStepTxt}} · {{model.brand}} {{model.name}}</div>
               <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(38px * var(--fs)); font-weight: 800">חבילות אבזור ל{{cur.name}}</h1>
             </div>
             <div role="tablist" aria-label="סוג חבילה" style="display: flex; background: var(--glass); border: 1px solid var(--line); border-radius: 24px; padding: 4px">
@@ -310,6 +408,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
           <div style="font-size: calc(18px * var(--fs)); font-weight: 800">העסקה שלכם</div>
           <img src="{{model.img}}" alt="" style="height: 110px; width: 100%; object-fit: contain; display: block; align-self: center">
           <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs))"><span>{{model.brand}} {{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
+          <sc-if value="{{hasConv}}" hint-placeholder-val="{{false}}">
+            <button onClick="{{goBackFromPkgs}}" style="all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; font-size: calc(14px * var(--fs)); color: var(--ink2); min-height: 24px"><span>הסבת מושבים (יעלי) ✎</span><span>{{convSideTxt}}</span></button>
+          </sc-if>
           <div style="background: var(--panel-strong); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
             <div style="display: flex; justify-content: space-between; align-items: baseline">
               <span style="font-size: calc(14px * var(--fs)); color: var(--muted)">{{discLabel}}</span>
@@ -339,7 +440,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         <!-- right panel: deal + customer + actions -->
         <div class="fx-rise" style="width: 430px; flex: none; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-left: 4px">
           <div>
-            <div style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 4 מתוך 4</div>
+            <div style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{sumStepTxt}}</div>
             <h1 style="margin: 2px 0 0; font-size: calc(32px * var(--fs)); font-weight: 800">סיכום והצעת מחיר</h1>
           </div>
 
@@ -350,10 +451,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
               <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--ink2)"><span>{{c.name}}</span><span>{{c.priceTxt}} ₪</span></div>
             </sc-for>
             <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--ok); font-weight: 700"><span>הנחת אבזור ({{pct}}%)</span><span>−{{saveTxt}} ₪</span></div>
+            <sc-for list="{{convLines}}" as="c" hint-placeholder-count="1">
+              <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--ink2)"><span>{{c.name}}</span><span>{{c.priceTxt}} ₪</span></div>
+            </sc-for>
             <div style="border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; display: flex; justify-content: space-between; align-items: baseline">
-              <span style="font-weight: 700">סה״כ כולל מע״מ</span><span style="font-size: calc(24px * var(--fs)); font-weight: 800">[רכב] + {{totTxt}} ₪</span>
+              <span style="font-weight: 700">סה״כ כולל מע״מ</span><span style="font-size: calc(24px * var(--fs)); font-weight: 800">[רכב] + {{grandTxt}} ₪</span>
             </div>
-            <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">ההצעה בתוקף [##] ימים · מחירי האבזור להמחשה בלבד</div>
+            <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">ההצעה בתוקף [##] ימים · מחירי האבזור וההסבה להמחשה בלבד</div>
           </div>
 
           <sc-if value="{{showInternal}}" hint-placeholder-val="{{true}}">
@@ -512,7 +616,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D6172F","options":["#D6172F","#E8364F","#B0122A"]},"start":{"editor":"enum","default":"home","options":["home","purpose","models","hero","pkgs","build","summary"]},"step":{"editor":"int","default":3,"min":0,"max":20,"unit":"%","section":"הנחת הרכבה עצמית"},"from":{"editor":"int","default":2,"min":1,"max":6,"section":"הנחת הרכבה עצמית"},"cap":{"editor":"int","default":15,"min":0,"max":50,"unit":"%","section":"הנחת הרכבה עצמית"},"$preview":{"width":1180,"height":820}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D6172F","options":["#D6172F","#E8364F","#B0122A"]},"start":{"editor":"enum","default":"home","options":["home","purpose","models","hero","conv","pkgs","build","summary"]},"step":{"editor":"int","default":3,"min":0,"max":20,"unit":"%","section":"הנחת הרכבה עצמית"},"from":{"editor":"int","default":2,"min":1,"max":6,"section":"הנחת הרכבה עצמית"},"cap":{"editor":"int","default":15,"min":0,"max":50,"unit":"%","section":"הנחת הרכבה עצמית"},"$preview":{"width":1180,"height":820}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
@@ -524,6 +628,7 @@ class Component extends DCLogic {
       sel: { shelves: true, floor: true, led: true },
       presenter: false, sent: false,
       theme: 'light', hc: false, fsLevel: 1, noMotion: false, hlLinks: false, readable: false, a11yOpen: false,
+      conv: '', convX: {}, convSeat: 'all',
       color: 0, custType: 'private', more: false, xray: true, callouts: true, noWebgl: false
     };
     this.viewer = null;
@@ -1108,9 +1213,102 @@ class Component extends DCLogic {
     }
     const discMax = isBuild ? cap : 12;
 
-    const order = ['purpose', 'models', 'pkgs', 'summary'];
-    const labels = ['ייעוד', 'דגם', 'אבזור', 'סיכום'];
+    // ---- Yaeli Industries seat conversions (spec sheets 6014, June 2025). Prices are ILLUSTRATIVE (sheets have no prices), before VAT.
+    const YX = {
+      '525004': ['רצפת דיקט בציפוי פח אלומיניום "מרוג" (במקום PVC)', 1450], '525007': ['תקרה בציפוי בד', 1200],
+      '525013': ['תאורת תקרה 4 (LED 6)', 650], '525005': ['ציפוי דפנות צד מקוריות ב"לבד"', 900],
+      '525017': ['ידית עלייה (דלת צד הזזה)', 250], '525021': ['גגון אלומיניום שטוח', 2400],
+      '525022': ['גגון אלומיניום ערסל', 2900], '525025': ['מנעול מולטילוק לדלת צד', 850],
+      '525020': ['חיפוי חלונות בדלתות אחוריות בפח', 600], '525035': ['ציפוי דפנות צד + משקופים + מסגרות לחלונות צד (ABS) עד לתקרה', 2200],
+      'AC': ['מזגן אחורי פנימי (אוטו קור)', 9500], '520975': ['מדרגה צד חשמלית (דלת צד הזזה)', 4800],
+      '525018': ['סט פנסי איתות קדמי + אחורי (להסעת תלמידים)', 1900], '525669': ['דלת צד חשמלית', 7500],
+      '520983': ['ציפוי תקרה בדיקט "לבד"', 950], '520998': ['תאורת תקרה 2 (LED 6)', 400],
+      '520977': ['חיפוי פח פנימי לחלונות בדלתות אחוריות', 550], '521001': ['ציפוי דפנות צד + משקופים בדיקט + "לבד" עד לתקרה + ציפוי בתי גלגל', 1800],
+      '520899': ['גגון אלומיניום ערסל עם גלגלת', 2700], '521012': ['גגון 3 ברים', 1300], '520252': ['מנעול מולטילוק בדלתות אחוריות', 800],
+      '520914': ['רצפת דיקט בציפוי פח אלומיניום "מרוג" (במקום רצפת PVC)', 2300], '520907': ['ציפוי תקרה בדיקט + "לבד"', 1500],
+      '520934': ['תאורת תקרה 4 (LED 6)', 650], '520931': ['ציפוי דפנות צד + משקופים + מסגרות לחלונות בדיקט + "לבד"', 2600],
+      '520929': ['ציפוי בתי גלגל בפח', 700], '520913': ['ידית עלייה (דלת צד הזזה)', 250],
+      'RAIL': ['גגון 3 ברים / גגון 4 ברים / גגון אלומיניום ערסל', 2900], '520938': ['סולם אלומיניום (מותקן על דלת אחורית)', 1600],
+      '520971': ['2 פסי אומגה לקשירה (ימין + שמאל) על דפנות הרכב', 900], '520936': ['וו גרירה תפוח (צמת חוטים מהיבואן)', 2100]
+    };
+    const XJ9 = ['525004', '525007', '525013', '525005', '525017', '525021', '525022', '525025', '525020'];
+    const XJ7 = ['525004', '525013', '525017', '525021', '525022', '525025', '525020'];
+    const XJ8 = ['525004', '525013', '525035', '525017', '525021', '525022', '525025', 'AC', '520975'];
+    const XJV = ['525013', '525035', '525021', 'AC', '520975', '525017'];
+    const XK = ['520998', '520977', '521001', '525021', '520899', '521012', '520252'];
+    const XD = ['520914', '520907', '520934', '520931', '520929', '520913', 'RAIL', '520938', '520971', '520975', '520936'];
+    const XD2 = ['520914', '520934', '520929', '520913', 'RAIL', '520938', '520971', '520975', '520936'];
+    const B = (id) => './assets/' + id + '.webp';
+    const pre = 'פירוק מחיצה מקורית';
+    const belts = 'חגורות בטיחות 2 ו-3 נקודות';
+    const pvc = 'רצפת דיקט בציפוי PVC שחור (דמוי שטיח)';
+    const net = 'רשת הפרדה (פוליאוריטן) אחרי מושב';
+    const door = 'מנגנון פתיחה פנימי מקורי בדלת הזזה (צד ימין) + חיפוי יעלי';
+    const lic = 'אישור לרישוי + שילוט';
+    const ceil = 'תקרה בציפוי בד', felt = 'ציפוי דפנות צד מקוריות ב"לבד"';
+    const win2 = 'סט חלונות צד (2) קדמי הזזה פנורמה כהה', win4 = 'סט חלונות צד (2+2) הזזה + קבוע פנורמה כהה';
+    const wall = 'מחיצת הפרדה (מתכת) אחרי דלת הזזה';
+    const jUse = 'רכב טכנאים / משפחה + רכב עבודה (משלוחים)';
+    const YA = [
+      { code: '520L270', m: 'JUMPY', base: true, seats: 'נהג + 5 מק׳ (N1)', use: jUse, head: 'תיירות אורטופדי 3 מק׳ קבוע', rows: ['שורה 1: מושב תיירות אורטופדי 3 מק׳ קבוע + משענת יד'], inc: [pre, win2, belts, pvc, net, door, lic], x: XJ9, price: 9800, img: B('b863dd54c1890df3f5c0d5567d182d31') },
+      { code: '520L271', m: 'JUMPY', base: true, seats: 'נהג + 5 מק׳ (N1)', use: jUse, head: 'תיירות אורטופדי 3 מק׳ קבוע + מחיצת הפרדה', rows: ['שורה 1: מושב תיירות אורטופדי 3 מק׳ קבוע + משענת יד'], inc: [pre, win2, belts, pvc, wall, door, lic], x: XJ9, price: 11900, img: B('e9a8d2d7e0821b51968ee7ce4b00d44c') },
+      { code: '520L272', m: 'JUMPY', base: true, seats: 'נהג + 5 מק׳ (N1)', use: jUse, head: 'מושב מחיצה רציף מהודר 3 מק׳ מתקפל קדימה — מגדיל את שטח האחסון', rows: ['שורה 1: מושב מחיצה רציף 3 מק׳ (מתקפל קדימה) + משענת יד'], inc: [pre, win2, belts, pvc, net, door, lic], x: XJ9, price: 12600, img: B('06711470e9facd829750fe13b610a9c6') },
+      { code: '520L274', m: 'JUMPY', seats: 'נהג + 5 מק׳ (N1)', use: jUse, head: 'מושב תיירות אורטופדי 1+2 מק׳ מתקפל קדימה', rows: ['שורה 1: מושב תיירות אורטופדי 1+2 מק׳ (מתקפל קדימה) + הטיית גב + משענת יד'], inc: [pre, win2, belts, pvc, ceil, felt, net, door, lic], x: XJ7, price: 13900, img: B('219189ce63ffeed617bad03cedaec58b') },
+      { code: '520L200', m: 'JUMPY', seats: 'נהג + 5 מק׳ (N1)', use: jUse, head: 'רציף מהודר 3 מק׳ קבוע', rows: ['שורה 1: מושב רציף 3 מק׳ קבוע + משענת יד'], inc: [pre, win2, belts, pvc, ceil, felt, net, door, lic], x: XJ7, price: 12900, img: B('d817c1d838d97ae83953438f05c5834a') },
+      { code: '520L221', m: 'JUMPY', seats: 'נהג + 5 מק׳ (N1)', use: jUse, head: 'רציף מהודר 3 מק׳ קבוע + מחיצת הפרדה', rows: ['שורה 1: מושב רציף 3 מק׳ קבוע + משענת יד'], inc: [pre, win2, belts, pvc, ceil, felt, wall, door, lic], x: XJ7, price: 14800, img: B('183d9f27a820f224101b5abfca37ce31') },
+      { code: '520L222', m: 'JUMPY', seats: 'נהג + 5 מק׳ (N1)', use: jUse, head: 'מחיצה רציף מהודר 3 מק׳ מתקפל קדימה', rows: ['שורה 1: מושב מחיצה רציף 3 מק׳ (מתקפל קדימה) + משענת יד'], inc: [pre, win2, belts, pvc, ceil, felt, net, door, lic], x: XJ7, price: 14500, img: B('3f66bd37c788f9dcf756321c6dc59a83') },
+      { code: '520L225', m: 'JUMPY', seats: 'נהג + 8 מק׳ (N1) · דגם M/L', use: 'משפחה + הסעת נוסעים, עם אפשרות לתא מטען גדול', head: 'מחיצה רציף 3 מק׳ + רציף 3 מק׳ נשלף — מנצל את כל חלל הרכב', rows: ['שורה 1: מושב מחיצה רציף 3 מק׳ 1/3+2/3 (מתקפל קדימה) + משענת יד', 'שורה 2: מושב רציף 3 מק׳ נשלף'], inc: [pre, win4, belts, pvc, ceil, net, door, lic], x: XJ8, price: 21500, img: B('ea4422cf524f3f6862b11b17ee1546de') },
+      { code: '520L226', m: 'JUMPY', seats: 'נהג + 8 מק׳ (N1) · דגם M/L', use: 'עבודה / משפחה + הסעת נוסעים, עם אפשרות לתא מטען גדול', head: 'מחיצה רציף 3 מק׳ + 1+2 מק׳ מתקפלים לדופן', rows: ['שורה 1: מושב מחיצה רציף 3 מק׳ 2/3+1/3 (מתקפל קדימה) + משענת יד', 'שורה 2: מושב רציף 1 מק׳ מתקפל לדופן', 'שורה 2: מושב רציף 2 מק׳ מתקפל לדופן'], inc: [pre, win4, belts, pvc, ceil, net, door, lic], x: XJ8, price: 23900, img: B('5c8a4a69795c88f11eae2b7d0e8acefe') },
+      { code: '520L227', m: 'JUMPY', seats: 'נהג + 8 מק׳ (N1) · דגם M/L', use: 'הסעת נוסעים / עובדים / משפחה / שאטל (ללא שכר) · דגם השכרה בלבד', head: 'תיירות אורטופדי מהודר 3+3 מק׳ קבוע', rows: ['שורה 1: מושב תיירות אורטופדי 3 מק׳ קבוע + משענת יד', 'שורה 2: מושב תיירות אורטופדי 3 מק׳ קבוע'], inc: [pre, 'סט חלונות צד (2+2) הזזה + קבוע פנורמה', belts, pvc, felt, ceil, net, door, lic], x: XJ8, price: 22500, img: B('954fd75230040a7055230aaf2e5f4c16') },
+      { code: '520L228', m: 'JUMPY', seats: 'נהג + 8 מק׳ (N1) · דגם M/L', use: 'רכב הסעות VIP', head: 'תיירות אורטופדי מפואר (VIP) 3+3 מק׳ קבוע', rows: ['שורה 1: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O) + הטיית גב + משענת יד', 'שורה 2: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O) + הטיית גב'], inc: [pre, win4, belts, pvc, felt, ceil, 'ידית עלייה (דלת צד הזזה)', 'תאורת תקרה 4 (LED 6)', net, door, lic], x: XJV, price: 27900, img: B('f66560950389830a77e0d8ae71f8dec8') },
+      { code: '520L229', m: 'JUMPY', seats: 'נהג + 8 מק׳ (N1) · דגם M/L', use: 'רכב משפחה / טיולים / שאטל (ללא שכר)', head: 'ספה אורטופדית מפוארת (VIP) 3+3 מק׳ — 2 ספות נפתחות למיטה', rows: ['שורה 1: ספה אורטופדית 3 מק׳ 1/3+2/3 (AMIT, R.O) + גב מתכוונן + מסילה + משענת יד', 'שורה 2: ספה אורטופדית 3 מק׳ (AMIT, R.O) + גב מתכוונן + מסילה'], inc: [pre, win4, belts, pvc, felt, ceil, 'ידית עלייה (דלת צד הזזה)', 'תאורת תקרה 4 (LED 6)', net, door, lic], x: XJV.slice(0, 5), price: 31500, img: B('317bbba2b4c0202f5b0c189cacea59b4') },
+      { code: '520L231', m: 'JUMPY', seats: 'נהג + 8 מק׳ (N1) · דגם M/L', use: 'אוטובוס זעיר', head: 'תיירות אורטופדי מפואר (VIP) 3+3 מק׳ קבוע — אוטובוס זעיר', rows: ['שורה 1: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O) + הטיית גב + USB + משענת יד', 'שורה 2: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O) + הטיית גב'], inc: [pre, win4, belts, pvc, 'ידית עלייה + תאורת תקרה 4 (LED 6)', ceil, 'סט אביזרי חובה לאוטובוס זעיר + מעקה', 'מדרגה חשמלית (דלת צד הזזה)', 'מזגן אחורי (אוטו קור) + תעלה נסתרת', door, 'אישור לרישוי + שילוט (אוטובוס זעיר)'], x: ['525018', '525669', '525035', '525021'], price: 46500, img: B('d390e00e7289b0b85f6f2830b14762d6') },
+      { code: '520L920', m: 'BERLINGO', base: true, seats: '3 מקומות ישיבה (נהג + 5) · ארוך', use: 'רכב עבודה עם שורה שנייה', head: 'רציף מהודר 3 מק׳ קבוע', rows: ['שורה 1: מושב רציף 3 מק׳ 2/3+1/3 קבוע (מתקפל קדימה) + חגורות'], inc: [pre, 'השלמת חגורות בטיחות 2 נק׳ למושב קדמי', 'סט חלונות צד (2) קדמי הזזה פנורמה כהה', 'פתיחת רצפה + השלמה + חיפוי + שטיח', 'רצפת דיקט בציפוי PVC שחור (דמוי שטיח)', 'ידית פתיחה פנימית (דלת צד הזזה)', 'רשת הפרדה (פוליאוריטן) אחרי מושבים (תא מטען)', lic], x: ['520983'].concat(XK), price: 7900, img: B('ae1e7379fdf7e51811908a0f8851e912') },
+      { code: '520L910', m: 'BERLINGO', seats: '3 מקומות ישיבה (נהג + 5) · ארוך', use: 'רכב עבודה עם שורה שנייה', head: 'רציף מהודר 3 מק׳ קבוע + ציפוי משקופים ותקרה', rows: ['שורה 1: מושב רציף 3 מק׳ 2/3+1/3 (מתקפל קדימה) + חגורות'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', 'השלמת חגורות בטיחות 2 נק׳ למושב קדמי', 'סט חלונות צד (2) קדמי הזזה פנורמה כהה', 'פתיחת רצפה + השלמה + חיפוי + שטיח', 'רצפת דיקט בציפוי PVC שחור (דמוי שטיח)', 'ציפוי תקרה בדיקט + "לבד" (תא נוסעים)', 'ידית פתיחה פנימית (דלת צד הזזה)', 'רשת הפרדה (פוליאוריטן) אחרי מושבים (תא מטען)', lic], x: XK, price: 8900, img: B('e63f2da7eca94ea773c14f83f9445f0a') },
+      { code: '520L912', m: 'BERLINGO', seats: '5 מקומות ישיבה (נהג + 7) · ארוך', use: 'משפחה / הסעות', head: 'רציף 1+2 מק׳ מתקפל + רציף 2 מק׳ נשלף', rows: ['שורה 1: מושב רציף 1+2 קבוע (מתקפל קדימה) + חגורות', 'שורה 2: מושב רציף 2 מק׳ נשלף (גב מתקפל) + חגורות'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', 'השלמת חגורות בטיחות 2 נק׳ למושב קדמי', 'סט חלונות צד (2+2) הזזה + קבוע פנורמה כהה', 'פתיחת רצפה + השלמה + חיפוי + שטיח', 'רצפת דיקט בציפוי PVC שחור (דמוי שטיח)', 'ציפוי תקרה בדיקט + "לבד"', 'ידית פתיחה פנימית (דלת צד הזזה)', 'ציפוי דפנות צד (משקוף אחורי) בתא המטען', 'רשת הפרדה (פוליאוריטן) אחרי מושב', lic], x: XK, price: 12900, img: B('5e2ea27c99239b1fb592acad3fadf3a3') },
+      { code: '520L911', m: 'BERLINGO', seats: '5 מקומות ישיבה (נהג + 7) · ארוך', use: 'משפחה / הסעות', head: 'רציף 1+2 מק׳ מתקפל + רציף 2 מק׳ קבוע + מזגן אחורי', rows: ['שורה 1: מושב רציף 1+2 קבוע (מתקפל קדימה) + חגורות', 'שורה 2: מושב רציף 2 מק׳ קבוע (גב מתקפל) + חגורות'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', 'השלמת חגורות בטיחות 2 נק׳ למושב קדמי', 'סט חלונות צד (2+2) הזזה + קבוע פנורמה כהה', 'פתיחת רצפה + השלמה + חיפוי + שטיח', 'רצפת דיקט בציפוי PVC שחור (דמוי שטיח)', 'ציפוי תקרה בדיקט + "לבד"', 'ידית פתיחה פנימית (דלת צד הזזה)', 'מזגן אחורי (אוטו קור) — אחריות 12 חודשים', lic], x: XK, price: 19800, img: B('b802917a71668bf0bb646a75a98f2b25') },
+      { code: '520L860', m: 'BOXER', base: true, seats: 'נהג + 6 מק׳', use: 'צוות עבודה + ארגז מטען', head: 'תיירות אורטופדי 4 מק׳ קבוע + מחיצת הפרדה', rows: ['שורה 1: מושב תיירות אורטופדי 4 מק׳ קבוע + משענת יד'], inc: [pre, win2, belts, 'רצפת דיקט בציפוי PVC טבעות', 'מחיצת הפרדה (מתכת) אחרי דלת הזזה', lic], x: XD, price: 13900, img: B('0f87de1b535fd885e759821049a71bb8') },
+      { code: '520L861', m: 'BOXER', base: true, seats: 'נהג + 6 מק׳', use: 'צוות עבודה + ארגז מטען', head: 'תיירות אורטופדי 4 מק׳ קבוע + מחיצה נשלפת/מתקפלת FLEX', rows: ['שורה 1: מושב תיירות אורטופדי 4 מק׳ קבוע + משענת יד'], inc: [pre, win2, belts, 'רצפת דיקט בציפוי PVC טבעות', 'מחיצת הפרדה נשלפת/מתקפלת דגם FLEX (אחרי מושב)', lic], x: XD, price: 15900, img: B('8bec9b0eba5994bf3c1514dd3d968076') },
+      { code: '520L805', m: 'BOXER', seats: 'נהג + 5 מק׳', use: 'צוות עבודה + ארגז מטען', head: 'רציף מהודר 4 מק׳ + מחיצת הפרדה', rows: ['שורה 1: מושב רציף 4 מק׳ קבוע + משענת יד'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', win2, belts, 'רצפת דיקט בציפוי PVC טבעות', 'ציפוי דופן צד + תקרה בדיקט + "לבד" (תא נוסעים)', 'מחיצת הפרדה (מתכת) אחרי דלת הזזה', lic], x: XD2, price: 14500, img: B('e556e6878e3271ee52d330d79be7647d') },
+      { code: '520L807', m: 'BOXER', seats: 'נהג + 6 מק׳', use: 'צוות עבודה + ארגז מטען', head: 'מחיצה רציף מהודר 2+2 מק׳ מתקפל קדימה + מחיצה FLEX', rows: ['שורה 1: מושב מחיצה רציף 2+2 מק׳ (מתקפל קדימה) + משענת יד'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', win2, belts, 'רצפת דיקט בציפוי PVC טבעות', 'מחיצת הפרדה נשלפת/מתקפלת דגם FLEX (אחרי מושב)', lic], x: XD, price: 16900, img: B('f2cc76f66fd4e2e7f8d5b256a647f185') },
+      { code: '520L810', m: 'BOXER', seats: 'נהג + 6 מק׳', use: 'צוות עבודה + ארגז מטען', head: 'ספה אורטופדית 4 מק׳ (AMIT) + מחיצת הפרדה', rows: ['שורה 1: ספה אורטופדית 4 מק׳ קבוע (AMIT) — גב מחולק ל-2, הטיית גב + מסילה + משענת יד'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', win2, belts, 'הגבהת רצפה (תא נוסעים)', 'רצפת דיקט בציפוי PVC טבעות', 'ציפוי דופן צד + תקרה בדיקט + "לבד" (תא נוסעים)', 'מחיצת הפרדה (מתכת) אחרי דלת הזזה', 'תאורת תקרה 4 (LED 18) בתא המטען', lic], x: XD2, price: 19900, img: B('4254683c2a3dc50a9089157a6d0e28d6') },
+      { code: '520L823', m: 'BOXER', seats: 'נהג + 8 מק׳', use: 'הסעת צוותים', head: 'תיירות אורטופדי 3+3 מק׳ קבוע + מחיצה FLEX', rows: ['שורה 1: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O) + משענת יד', 'שורה 2: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O)'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', win4, belts, 'רצפת דיקט בציפוי PVC טבעות', 'ציפוי תקרה בדיקט + "לבד"', 'מחיצת הפרדה נשלפת/מתקפלת דגם FLEX (אחרי מושב)', lic], x: ['520914', '520934', '520931', '520929', '520913', 'RAIL', '520938', '520971', '520975', '520936'], price: 23900, img: B('4004c98523f63f79f10e1397190b9a58') }
+    ];
+    const VAT = 0.18;
+    const convList = YA.filter((p) => p.m === mid);
+    const hasConv = convList.length > 0;
+    const seatKey = (p) => (p.seats.match(/\+ ?(\d)/) || [])[1] || '';
+    const seatOpts = Array.from(new Set(convList.map(seatKey)));
+    const convPick = hasConv && s.conv !== 'none' ? (convList.find((p) => p.code === s.conv) || convList[0]) : null;
+    const convX = convPick ? convPick.x.filter((id) => s.convX[convPick.code + ':' + id]) : [];
+    const convBase = convPick ? convPick.price : 0;
+    const convExtra = convX.reduce((t, id) => t + YX[id][1], 0);
+    const convTot = convBase + convExtra;
+    const convFilter = seatOpts.indexOf(s.convSeat) >= 0 ? s.convSeat : 'all';
+    const convCards = [{ code: 'none', none: true }].concat(convList.filter((p) => convFilter === 'all' || seatKey(p) === convFilter)).map((p) => {
+      const on = p.none ? !convPick : convPick && convPick.code === p.code;
+      return {
+        none: !!p.none, real: !p.none, code: p.none ? '' : p.code, img: p.img || '', seats: p.none ? 'הרכב כפי שמגיע מהיבואן' : p.seats,
+        head: p.none ? 'ללא הסבת מושבים' : p.head, base: !!p.base, priceTxt: p.none ? '0' : fmt(p.price),
+        bg: on ? 'var(--sel-bg)' : 'var(--card-bg)', border: on ? a : 'var(--line)', on,
+        pick: () => this.setState({ conv: p.none ? 'none' : p.code })
+      };
+    });
+    const seatChips = [['all', 'הכל']].concat(seatOpts.map((k) => [k, 'נהג + ' + k])).map(([k, label]) => ({
+      label, on: convFilter === k, bg: convFilter === k ? 'var(--ink)' : 'var(--glass)', fg: convFilter === k ? 'var(--bg)' : 'var(--ink)',
+      pick: () => this.setState({ convSeat: k })
+    }));
+    const convExtras = convPick ? convPick.x.map((id) => {
+      const key = convPick.code + ':' + id, on = !!s.convX[key];
+      return { id: /^\d/.test(id) ? id : '—', name: YX[id][0], priceTxt: fmt(YX[id][1]), on, mark: on ? '✓' : '+',
+        dot: on ? a : 'var(--glass2)', dotFg: on ? '#FFFFFF' : 'var(--ink)', bg: on ? 'var(--sel-bg)' : 'transparent',
+        toggle: () => this.setState({ convX: { ...s.convX, [key]: !on } }) };
+    }) : [];
+    const convLines = convPick ? [{ name: 'הסבת מושבים ' + convPick.code, priceTxt: fmt(convBase * (1 + VAT)) }].concat(convX.map((id) => ({ name: YX[id][0], priceTxt: fmt(YX[id][1] * (1 + VAT)) }))) : [];
+    const order = hasConv ? ['purpose', 'models', 'conv', 'pkgs', 'summary'] : ['purpose', 'models', 'pkgs', 'summary'];
+    const labels = hasConv ? ['ייעוד', 'דגם', 'הסבת מושבים', 'אבזור', 'סיכום'] : ['ייעוד', 'דגם', 'אבזור', 'סיכום'];
     const curIdx = s.screen === 'hero' ? 1 : order.indexOf(s.screen);
+    const nSteps = order.length;
     const steps = labels.map((label, i) => {
       const done = i < curIdx, now = i === curIdx;
       return {
@@ -1225,7 +1423,15 @@ class Component extends DCLogic {
       toggleMore: () => this.setState({ more: !s.more }),
       goHome: go('home'), goPurpose: go('purpose'), goModels: go('models'),
       goModelsAll: go('models', { pid: 'heavy', mid: 'BOXER' }),
-      goPkgs: go('pkgs'), goSummary: go('summary', { xray: true })
+      goPkgs: go('pkgs'), goSummary: go('summary', { xray: true }),
+      goAfterModel: go(hasConv ? 'conv' : 'pkgs'), afterModelLabel: hasConv ? 'המשך להסבת מושבים ←' : 'המשך לחבילות אבזור ←',
+      goBackFromPkgs: go(hasConv ? 'conv' : 'hero'),
+      isConv: s.screen === 'conv' && hasConv, hasConv, convCards, seatChips, convExtras, convLines, hasConvLines: convLines.length > 0,
+      convPick: convPick || { code: '', seats: '', use: '', head: '', rows: [], inc: [], img: '' }, hasConvPick: !!convPick, noConvPick: !convPick,
+      convBaseTxt: fmt(convBase), convExtraTxt: fmt(convExtra), convTotTxt: fmt(convTot), convVatTxt: fmt(convTot * (1 + VAT)), convXCount: convX.length,
+      convSideTxt: convPick ? convPick.code + ' · ' + fmt(convTot * (1 + VAT)) + ' ₪' : 'ללא הסבה',
+      pkgStepTxt: 'שלב ' + (hasConv ? 4 : 3) + ' מתוך ' + nSteps, sumStepTxt: 'שלב ' + nSteps + ' מתוך ' + nSteps,
+      grandTxt: fmt(sub - save + (convPick ? convTot * (1 + VAT) : 0)),
     };
   }
 }
