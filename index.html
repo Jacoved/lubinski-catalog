@@ -172,49 +172,68 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
 
   <!-- ===== STEP 2a: MODELS ===== -->
   <sc-if value="{{isModels}}" hint-placeholder-val="{{false}}">
-    <div style="position: absolute; inset: 0">
-      <img class="fx-zoom" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--bgfilt)">
-      <div class="fx-fade" style="position: absolute; inset: 0; background: linear-gradient(to left, var(--scrim-strong) 30%, var(--scrim-weak))"></div>
-      <div style="position: absolute; inset: 64px 0 0 0; padding: 20px 40px 36px; display: flex; flex-direction: column">
-        <button onClick="{{goPurpose}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(16px * var(--fs)); color: var(--ink2); padding: 10px 0">→ חזרה לבחירת ייעוד</button>
-        <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700; margin-top: 18px">שלב 2 מתוך 4</div>
-        <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(64px * var(--fs)); font-weight: 800; line-height: 1">{{cur.name}}</h1>
-        <div class="fx-wipe" style="width: 120px; height: 5px; background: {{accent}}; margin: 18px 0"></div>
-        <div class="fx-rise3" style="font-size: calc(20px * var(--fs)); color: var(--ink2); max-width: 520px">{{cur.pitch}}</div>
-        <div style="margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap">
-          <sc-for list="{{curModels}}" as="m" hint-placeholder-count="3">
-            <button class="card fx-rise3" onClick="{{m.pick}}" style="all: unset; cursor: pointer; width: 300px; padding: 18px 20px; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px">
-              <div style="font-size: calc(13px * var(--fs)); letter-spacing: 3px; color: var(--muted); font-weight: 700">{{m.brand}}</div>
-              <img src="{{m.img}}" alt="{{m.brand}} {{m.name}}" style="height: 132px; width: 100%; object-fit: contain; display: block; align-self: center; filter: drop-shadow(0 10px 14px rgba(0,0,0,.55))">
-              <div style="font-size: calc(30px * var(--fs)); font-weight: 800; letter-spacing: 1px">{{m.name}}</div>
-              <div style="font-size: calc(15px * var(--fs)); color: var(--ink2)">{{m.line}}</div>
-              <div style="font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--accent-ink); margin-top: 2px">צפו בדגם ←</div>
-            </button>
-          </sc-for>
+    <div style="position: absolute; inset: 0; background: var(--bg)">
+      <div style="position: absolute; top: 64px; right: 0; left: 0; height: 300px; overflow: hidden">
+        <img class="fx-zoom" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to left, rgba(8,10,12,.88) 0%, rgba(8,10,12,.6) 45%, rgba(8,10,12,.15) 100%)"></div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0%, transparent 38%)"></div>
+        <div style="position: absolute; top: 12px; right: 40px; bottom: 40px; display: flex; flex-direction: column; justify-content: center; color: #FFFFFF; max-width: 640px">
+          <button onClick="{{goPurpose}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(15px * var(--fs)); color: rgba(255,255,255,.9); padding: 6px 0">→ חזרה לבחירת ייעוד</button>
+          <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: #FF8A99; font-weight: 800; margin-top: 8px">{{modelsStepTxt}} · {{curModelsCount}} דגמים מתאימים</div>
+          <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(60px * var(--fs)); font-weight: 800; line-height: 1; text-shadow: 0 2px 18px rgba(0,0,0,.45)">{{cur.name}}</h1>
+          <div class="fx-wipe" style="width: 110px; height: 5px; background: {{accent}}; margin: 14px 0 12px"></div>
+          <div class="fx-rise3" style="font-size: calc(19px * var(--fs)); color: rgba(255,255,255,.92); text-shadow: 0 1px 10px rgba(0,0,0,.5)">{{cur.pitch}}</div>
         </div>
+        <div style="position: absolute; bottom: 44px; left: 40px; font-size: calc(11px * var(--fs)); font-weight: 700; color: rgba(255,255,255,.85); background: rgba(0,0,0,.35); padding: 2px 8px; border-radius: 8px">הדמיה</div>
+      </div>
+      <div style="position: absolute; top: 330px; right: 40px; left: 40px; bottom: 28px; display: flex; gap: 18px">
+        <sc-for list="{{curModels}}" as="m" hint-placeholder-count="3">
+          <button class="card fx-rise3" onClick="{{m.pick}}" style="all: unset; cursor: pointer; flex: 1; min-width: 0; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden">
+            <div style="position: relative; flex: 1; min-height: 200px; background: radial-gradient(ellipse at 50% 78%, var(--stage1) 0%, var(--stage2) 78%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px">
+              <div style="position: absolute; bottom: 18px; width: 70%; height: 18px; border-radius: 50%; background: rgba(0,0,0,.28); filter: blur(10px)"></div>
+              <img src="{{m.img}}" alt="{{m.brand}} {{m.name}}" style="position: relative; height: 92%; max-height: 250px; max-width: 92%; object-fit: contain; display: block">
+              <div style="position: absolute; top: 12px; right: 14px; font-size: calc(12px * var(--fs)); letter-spacing: 3px; font-weight: 800; color: var(--muted)">{{m.brand}}</div>
+              <sc-if value="{{m.hasConv}}" hint-placeholder-val="{{false}}">
+                <div style="position: absolute; top: 10px; left: 12px; font-size: calc(12px * var(--fs)); font-weight: 800; color: #FFFFFF; background: {{accent}}; padding: 3px 10px; border-radius: 10px">{{m.convTxt}}</div>
+              </sc-if>
+            </div>
+            <div style="padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 10px; flex: none">
+              <div>
+                <div style="font-size: calc(32px * var(--fs)); font-weight: 800; letter-spacing: 1px; line-height: 1">{{m.name}}</div>
+                <div style="font-size: calc(15px * var(--fs)); color: var(--ink2); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.line}}</div>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                <sc-for list="{{m.specs}}" as="sp" hint-placeholder-count="3">
+                  <div style="background: var(--glass2); border-radius: 10px; padding: 5px 10px; display: flex; flex-direction: column"><span style="font-size: calc(15px * var(--fs)); font-weight: 800">{{sp.v}}</span><span style="font-size: calc(11px * var(--fs)); color: var(--muted)">{{sp.k}}</span></div>
+                </sc-for>
+              </div>
+              <div style="margin-top: 4px; display: flex; justify-content: space-between; align-items: center">
+                <span style="font-size: calc(11px * var(--fs)); color: var(--muted)">מידות יצרן · צילום להמחשה</span>
+                <span style="background: {{accent}}; color: #FFFFFF; font-size: calc(15px * var(--fs)); font-weight: 800; padding: 9px 16px; border-radius: 10px">צפו בדגם ←</span>
+              </div>
+            </div>
+          </button>
+        </sc-for>
       </div>
     </div>
   </sc-if>
 
   <!-- ===== STEP 2b: MODEL HERO ===== -->
   <sc-if value="{{isHero}}" hint-placeholder-val="{{false}}">
-    <div style="position: absolute; inset: 0">
-      <img class="fx-zoom" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--bgfilt)">
-      <div class="fx-fade" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, var(--scrim-0) 0%, var(--scrim-strong) 75%)"></div>
-      <div style="position: absolute; inset: 64px 0 0 0; padding: 20px 40px 36px; display: flex; flex-direction: column">
-        <button onClick="{{goModels}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(16px * var(--fs)); color: var(--ink2); padding: 10px 0">→ חזרה ל{{cur.name}}</button>
-        <div style="flex: 1; display: flex; align-items: center; gap: 40px">
-          <div style="width: 440px; display: flex; flex-direction: column; gap: 10px">
-            <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{model.brand}} · {{cur.name}}</div>
-            <div class="fx-rise2" style="font-size: calc(92px * var(--fs)); font-weight: 800; line-height: .95; letter-spacing: 2px">{{model.name}}</div>
-            <div class="fx-wipe" style="width: 160px; height: 6px; background: {{accent}}"></div>
-            <div class="fx-rise3" style="font-size: calc(19px * var(--fs)); color: var(--ink2)">{{model.line}}</div>
-            <div class="fx-rise3" style="display: flex; gap: 24px; margin-top: 8px">
-              <div><div style="font-size: calc(26px * var(--fs)); font-weight: 800">[##]</div><div style="font-size: calc(13px * var(--fs)); color: var(--muted)">נפח מטען (מ״ק)</div></div>
-              <div><div style="font-size: calc(26px * var(--fs)); font-weight: 800">[###]</div><div style="font-size: calc(13px * var(--fs)); color: var(--muted)">משקל מותר (ק״ג)</div></div>
-              <div><div style="font-size: calc(26px * var(--fs)); font-weight: 800">[#]</div><div style="font-size: calc(13px * var(--fs)); color: var(--muted)">מקומות ישיבה</div></div>
-            </div>
-            <div class="fx-rise3" style="display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap">
+    <div style="position: absolute; inset: 0; background: var(--bg)">
+      <div style="position: absolute; inset: 64px 0 0 0; display: flex">
+        <div style="width: 470px; flex: none; padding: 18px 36px 26px 20px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+          <button onClick="{{goModels}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(15px * var(--fs)); color: var(--ink2); padding: 6px 0">→ חזרה ל{{cur.name}}</button>
+          <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 800">{{model.brand}} · {{cur.name}}</div>
+          <div class="fx-rise2" style="font-size: calc(80px * var(--fs)); font-weight: 800; line-height: .95; letter-spacing: 2px">{{model.name}}</div>
+          <div class="fx-wipe" style="width: 140px; height: 6px; background: {{accent}}"></div>
+          <div class="fx-rise3" style="font-size: calc(19px * var(--fs)); color: var(--ink2)">{{model.line}}</div>
+          <div class="fx-rise3" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 4px">
+            <sc-for list="{{heroSpecs}}" as="sp" hint-placeholder-count="4">
+              <div style="background: var(--panel-strong); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px"><div style="font-size: calc(18px * var(--fs)); font-weight: 800">{{sp.v}}</div><div style="font-size: calc(11px * var(--fs)); color: var(--muted)">{{sp.k}}</div></div>
+            </sc-for>
+          </div>
+            <div class="fx-rise3" style="display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap">
               <div style="font-size: calc(14px * var(--fs)); color: var(--muted); font-weight: 700; margin-left: 4px">רמת גימור</div>
               <sc-for list="{{trims}}" as="t" hint-placeholder-count="3">
                 <button onClick="{{t.pick}}" style="all: unset; cursor: pointer; padding: 10px 16px; min-height: 24px; border-radius: 20px; font-size: calc(15px * var(--fs)); font-weight: 700; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.border}}">{{t.name}}</button>
@@ -230,10 +249,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
             <div class="fx-rise3" style="font-size: calc(15px * var(--fs)); color: var(--ink2); margin-top: 4px">{{vehiclePriceLine}}</div>
             <button class="fx-rise3" onClick="{{goAfterModel}}" style="all: unset; cursor: pointer; margin-top: 10px; align-self: flex-start; background: {{accent}}; color: #FFFFFF; padding: 16px 28px; border-radius: 10px; font-size: calc(18px * var(--fs)); font-weight: 800">{{afterModelLabel}}</button>
           </div>
-          <div class="fx-slide" style="flex: 1; height: 440px; border-radius: 18px; background: radial-gradient(ellipse at center, var(--glass), transparent 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
-            <img src="{{model.img}}" alt="{{model.brand}} {{model.name}}" style="width: 100%; max-width: 600px; max-height: 380px; object-fit: contain; height: auto; display: block; filter: drop-shadow(0 22px 26px rgba(0,0,0,.6))">
-            <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">{{colorNote}} · {{model.credit}}</div>
-          </div>
+        <div class="fx-slide" style="flex: 1; min-width: 0; position: relative; margin: 16px 0 22px 22px; border-radius: 22px; overflow: hidden; background: radial-gradient(ellipse at 50% 85%, var(--stage1) 0%, var(--stage2) 72%); border: 1px solid var(--line)">
+          <img src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 46%; object-fit: cover; opacity: .5; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent)">
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; background: linear-gradient(to bottom, transparent, var(--stage2))"></div>
+          <div style="position: absolute; bottom: 74px; left: 16%; right: 16%; height: 30px; border-radius: 50%; background: rgba(0,0,0,.35); filter: blur(14px)"></div>
+          <img src="{{model.img}}" alt="{{model.brand}} {{model.name}} בצבע {{colorName}}" style="position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%); width: 80%; max-height: 54%; object-fit: contain; display: block">
+          <sc-if value="{{hasConv}}" hint-placeholder-val="{{false}}">
+            <div style="position: absolute; top: 14px; right: 14px; background: {{accent}}; color: #FFFFFF; font-size: calc(13px * var(--fs)); font-weight: 800; padding: 5px 12px; border-radius: 12px">{{heroConvTxt}}</div>
+          </sc-if>
+          <div style="position: absolute; top: 14px; left: 14px; font-size: calc(11px * var(--fs)); font-weight: 700; color: #FFFFFF; background: rgba(0,0,0,.4); padding: 2px 8px; border-radius: 8px">רקע: הדמיה</div>
+          <div style="position: absolute; bottom: 14px; right: 18px; left: 18px; text-align: center; font-size: calc(12px * var(--fs)); color: var(--muted)">{{colorNote}} · {{model.credit}}</div>
         </div>
       </div>
     </div>
@@ -1539,7 +1564,12 @@ class Component extends DCLogic {
       ].map((d) => d),
       purposes: P.map((p) => ({ ...p, count: p.models.length, pick: go('models', { pid: p.id, mid: p.models[0], pkg: 1 }) })),
       cur, model,
-      curModels: cur.models.map((n) => ({ name: n, ...M[n], img: PC[n][s.color], pick: go('hero', { mid: n, trim: 0 }) })),
+      curModels: cur.models.map((n) => { const d = DIM[n], nc = YA.filter((p) => p.m === n).length; return { name: n, ...M[n], img: PC[n][s.color], pick: go('hero', { mid: n, trim: 0 }),
+        hasConv: nc > 0, convTxt: nc + ' הסבות מושבים',
+        specs: [{ k: 'אורך (מ״מ)', v: mm(d.L) }, { k: 'רוחב (מ״מ)', v: mm(d.W) }, { k: 'גובה (מ״מ)', v: mm(d.H) }, { k: 'בסיס גלגלים', v: mm(d.WB) }] }; }),
+      heroSpecs: [{ k: 'אורך (מ״מ)', v: mm(dm.L) }, { k: 'רוחב (מ״מ)', v: mm(dm.W) }, { k: 'גובה (מ״מ)', v: mm(dm.H) }, { k: 'בסיס גלגלים', v: mm(dm.WB) }],
+      heroConvTxt: convList.length + ' הסבות מושבים של יעלי זמינות',
+      curModelsCount: cur.models.length, modelsStepTxt: 'שלב 2 מתוך ' + nSteps,
       trims, trimName: TR[s.trim],
       vehiclePrice: '[מחיר רכב] ₪', vehiclePriceLine: 'מחיר הרכב: [מחיר לפי גימור] ₪ כולל מע״מ',
       pkgs, accs, chosen, count, pct,
