@@ -1098,48 +1098,46 @@ class Component extends DCLogic {
         interior.add(box(0.03, H - floorY - 0.12, W - 0.3, pm, cx1, (H + floorY) / 2 - 0.05, 0));
         for (var pz = 0; pz < 6; pz++) interior.add(box(0.035, 0.02, W - 0.3, dark, cx1, floorY + 0.15 + pz * (H - floorY - 0.3) / 5, 0));
       }
-      // shelving: modular van racking on the LEFT wall (sliding door stays clear on the right),
-      // drawer module at the bottom, 3 shelves with front lips, bins that sit fully inside the bays
-      var shelfA = cx1 + 0.06, shelfB = Math.min(cx2 - 0.12, shelfA + 2.4), shelfOK = it.shelves && shelfB - shelfA >= 0.7;
-      var shD = 0.4, shZ0 = W / 2 - 0.16, shZ = shZ0 - shD / 2, shH = Math.min(1.25, H - floorY - 0.4);
+      // shelving: modular van racking. Without a seat conversion it stands on the LEFT wall (sliding door stays clear);
+      // with a conversion it is mounted on the back of the last seat row / partition, facing the rear doors.
+      var shD = 0.4, shH = Math.min(1.25, H - floorY - 0.4), rackTrans = !!(CV && it.shelves);
+      var backX = CV ? (CV.wall ? cx1 - 0.08 : cx1 - 0.05) : 0;
+      var shelfA = cx1 + 0.06, shelfB = Math.min(cx2 - 0.12, shelfA + 2.4);
+      var sLen = rackTrans ? W - 0.36 : shelfB - shelfA;
+      var shelfOK = it.shelves && (rackTrans ? (cx2 - backX) >= shD + 0.15 : sLen >= 0.7);
       if (shelfOK) {
-        var sLen = shelfB - shelfA, sMid = (shelfA + shelfB) / 2;
+        var rk = new T.Group(); interior.add(rk);
+        if (rackTrans) { rk.position.set(backX + 0.02, 0, 0); rk.rotation.y = -Math.PI / 2; }
+        else rk.position.set((shelfA + shelfB) / 2, 0, W / 2 - 0.16);
+        function rb(w, h, d, m, u, y, v) { rk.add(box(w, h, d, m, u, y, v)); }
         var frameS = M(0x9aa1a8, { metalness: 0.75, roughness: 0.35 }), plateS = M(0x5b6168, { metalness: 0.4, roughness: 0.5 });
         var drawerS = M(0x2f3439, { roughness: 0.6, metalness: 0.2 }), handleS = M(0xc9ced3, { metalness: 0.9, roughness: 0.25 });
-        var bays = Math.max(1, Math.round(sLen / 0.75)), bayW = sLen / bays;
-        // back panel + uprights
-        interior.add(box(sLen, shH, 0.012, M(0xb4bac0, { metalness: 0.5, roughness: 0.5 }), sMid, floorY + shH / 2, shZ0));
-        for (var u2 = 0; u2 <= bays; u2++) interior.add(box(0.035, shH, shD, frameS, shelfA + u2 * bayW, floorY + shH / 2, shZ));
-        // bottom drawer module
+        var bays = Math.max(1, Math.round(sLen / 0.75)), bayW = sLen / bays, u0 = -sLen / 2, vC = -shD / 2, vF = -shD;
+        rb(sLen, shH, 0.012, M(0xb4bac0, { metalness: 0.5, roughness: 0.5 }), 0, floorY + shH / 2, 0);
+        for (var u2 = 0; u2 <= bays; u2++) rb(0.035, shH, shD, frameS, u0 + u2 * bayW, floorY + shH / 2, vC);
         var drH = 0.3;
-        interior.add(box(sLen, drH, shD - 0.02, drawerS, sMid, floorY + drH / 2, shZ));
+        rb(sLen, drH, shD - 0.02, drawerS, 0, floorY + drH / 2, vC);
         for (var d2 = 0; d2 < bays; d2++) for (var dr = 0; dr < 2; dr++) {
-          var dx = shelfA + (d2 + 0.5) * bayW, dy = floorY + 0.08 + dr * 0.14;
-          interior.add(box(bayW - 0.05, 0.12, 0.01, M(0x3c4248, { roughness: 0.5 }), dx, dy, shZ - shD / 2 + 0.005));
-          interior.add(box(bayW * 0.4, 0.015, 0.02, handleS, dx, dy + 0.03, shZ - shD / 2 - 0.008));
+          var du = u0 + (d2 + 0.5) * bayW, dy = floorY + 0.08 + dr * 0.14;
+          rb(bayW - 0.05, 0.12, 0.01, M(0x3c4248, { roughness: 0.5 }), du, dy, vF + 0.005);
+          rb(bayW * 0.4, 0.015, 0.02, handleS, du, dy + 0.03, vF - 0.008);
         }
-        // shelves with a front lip so items don't slide out
         var lvls = [floorY + drH, floorY + drH + (shH - drH) * 0.36, floorY + drH + (shH - drH) * 0.7, floorY + shH];
-        lvls.forEach(function (ly) {
-          interior.add(box(sLen, 0.02, shD, plateS, sMid, ly, shZ));
-          interior.add(box(sLen, 0.05, 0.015, frameS, sMid, ly + 0.025, shZ - shD / 2 + 0.008));
-        });
-        // storage bins: inside the bays, open front with a label
+        lvls.forEach(function (ly) { rb(sLen, 0.02, shD, plateS, 0, ly, vC); rb(sLen, 0.05, 0.015, frameS, 0, ly + 0.025, vF + 0.008); });
         var binC = [0x2f6fd0, 0xd6172f, 0xf2b233];
         for (var lv3 = 0; lv3 < 2; lv3++) {
           var by0 = lvls[lv3 + 1] + 0.01, bh = Math.min(0.17, (lvls[lv3 + 2] - lvls[lv3 + 1]) * 0.6);
           for (var b2 = 0; b2 < bays; b2++) {
             var per = 3, bw = (bayW - 0.07) / per - 0.02;
             for (var b3 = 0; b3 < per; b3++) {
-              var bx = shelfA + b2 * bayW + 0.045 + bw / 2 + b3 * (bw + 0.02);
-              var bc = M(binC[(b2 + lv3 + b3) % 3], { roughness: 0.65 });
-              interior.add(box(bw, bh, shD - 0.08, bc, bx, by0 + bh / 2, shZ + 0.02));
-              interior.add(box(bw * 0.55, 0.04, 0.005, M(0xf4f4f2), bx, by0 + bh * 0.62, shZ - shD / 2 + 0.055));
+              var bu = u0 + b2 * bayW + 0.045 + bw / 2 + b3 * (bw + 0.02);
+              rb(bw, bh, shD - 0.08, M(binC[(b2 + lv3 + b3) % 3], { roughness: 0.65 }), bu, by0 + bh / 2, vC + 0.02);
+              rb(bw * 0.55, 0.04, 0.005, M(0xf4f4f2), bu, by0 + bh * 0.62, vF + 0.055);
             }
           }
         }
-        // toolbox / case on the top shelf
-        interior.add(box(Math.min(0.5, bayW - 0.1), 0.14, shD - 0.1, M(0x1f2326, { roughness: 0.5 }), shelfA + bayW / 2, lvls[3] + 0.08, shZ + 0.02));
+        rb(Math.min(0.5, bayW - 0.1), 0.14, shD - 0.1, M(0x1f2326, { roughness: 0.5 }), u0 + bayW / 2, lvls[3] + 0.08, vC + 0.02);
+        var shAnchor = rackTrans ? new T.Vector3(backX + 0.02 + shD, floorY + shH * 0.75, 0.3) : new T.Vector3((shelfA + shelfB) / 2, floorY + shH * 0.75, W / 2 - 0.16 - shD);
       }
       if (it.led) {
         interior.add(box((cx2 - cx1) * 0.8, 0.02, 0.06, M(0xffffff, { emissive: 0xfff1c4, emissiveIntensity: 2 }), (cx1 + cx2) / 2, H - 0.1, 0));
@@ -1173,7 +1171,7 @@ class Component extends DCLogic {
     var A = [];
     function an(id, x, y, z) { if (it[id]) A.push({ id: id, p: new T.Vector3(x, y, z) }); }
     if (!spec.pass) {
-      if (shelfOK) an('shelves', (shelfA + shelfB) / 2, floorY + shH * 0.75, shZ - shD / 2);
+      if (shelfOK) an('shelves', shAnchor.x, shAnchor.y, shAnchor.z);
       an('floor', (cx1 + cx2) / 2 + 0.3, floorY + 0.02, 0.35);
       if (!(CV && CV.wall)) an('partition', cx1, (H + floorY) / 2 + 0.1, 0.35);
       an('led', (cx1 + cx2) / 2 - 0.2, H - 0.1, 0);
@@ -1193,13 +1191,13 @@ class Component extends DCLogic {
     built = g; built.userData = { L: L, H: H, anchors: A };
     state.target.set(0, H * 0.45, 0);
     state.dist = Math.max(L, H * 1.6) * 1.75;
-    if (!spec.convFocus) { state.yaw = Math.PI + 0.6; state.pitch = 0.2; state.dist *= 1.12; }
+    if (!spec.convFocus) { state.yaw = spec.rearView ? Math.PI - 0.75 : Math.PI + 0.6; state.pitch = 0.2; state.dist *= 1.12; }
     if (spec.convFocus) { state.yaw = -0.32; state.pitch = 0.92; state.dist *= 0.9; state.target.set(0.1, H * 0.25, 0); }
   }
 
   function apply(spec) {
     labels = spec.labels || {}; cur.accent = spec.accent; showCallouts = spec.callouts !== false;
-    var k = [spec.key, (spec.items || []).join(','), spec.convKey || '', spec.convFocus ? 'f' : ''].join('|');
+    var k = [spec.key, (spec.items || []).join(','), spec.convKey || '', spec.convFocus ? 'f' : '', spec.rearView ? 'r' : ''].join('|');
     if (k !== cur.k) { build(spec); cur.k = k; }
     mats.paint.color.set(spec.color);
     var x = !!spec.xray;
@@ -1593,12 +1591,13 @@ class Component extends DCLogic {
       const lastBack = cabX + (bulk1 ? 0.32 : 0.5) + (n - 1) * gap + 0.4;
       let wallX = lastBack + 0.12; if (convLay.wall === 'metal') wallX = Math.max(wallX, cabX + (dm.slide || 1) + 0.08);
       const c1 = (convLay.wall ? wallX : lastBack) + 0.1;
-      shelfFits = Math.min(dm.L - 0.24, c1 + 0.06 + 2.4) - (c1 + 0.06) >= 0.7;
+      const bx = convLay.wall ? c1 - 0.08 : c1 - 0.05;
+      shelfFits = (dm.L - 0.12) - bx >= 0.55;
     }
     const shelfWarn = !shelfFits && chosenIds.indexOf('shelves') >= 0;
     this._spec = Object.assign({ key: mid, color: COL[s.color][1], items: onConv ? [] : chosenIds, xray: xrayOn, noMotion: s.noMotion || !!s.snap, accent: a, callouts: onConv ? false : s.callouts,
       labels: Object.assign(Object.fromEntries(ACC.map((x) => [x.id, x.name])), convLabels),
-      conv: convLay, convKey: convPick ? convPick.code : '', cwin: convLay ? convLay.win : 0, convFocus: onConv }, dm);
+      conv: convLay, convKey: convPick ? convPick.code : '', cwin: convLay ? convLay.win : 0, convFocus: onConv, rearView: !!convLay && shelfFits && chosenIds.indexOf('shelves') >= 0 }, dm);
     const mm = (v) => Math.round(v * 1000).toLocaleString('he-IL');
     const isPrivate = s.custType === 'private';
 
@@ -1666,7 +1665,7 @@ class Component extends DCLogic {
       goPkgs: go('pkgs'), goSummary: go('summary', { xray: true }),
       goAfterModel: go(hasConv ? 'conv' : 'pkgs'), afterModelLabel: hasConv ? 'המשך להסבת מושבים ←' : 'המשך לחבילות אבזור ←',
       goBackFromPkgs: go(hasConv ? 'conv' : 'hero'),
-      shelfWarn, shelfWarnTxt: 'מערכת המדפים לא נכנסת בתא המטען שנשאר אחרי הסבה ' + (convPick ? convPick.code : '') + '. כדאי לבחור הסבה עם פחות שורות או חבילה בלי מדפים.',
+      shelfWarn, shelfWarnTxt: 'אין מספיק עומק בתא המטען לארון מדפים מאחורי המושבים בהסבה ' + (convPick ? convPick.code : '') + '. כדאי לבחור הסבה עם פחות שורות או חבילה בלי מדפים.',
       showDrawing: !!s.showDrawing, toggleDrawing: () => this.setState({ showDrawing: !s.showDrawing }), drawingLabel: s.showDrawing ? 'הסתר תרשים יעלי' : 'תרשים יעלי המקורי',
       isConv: s.screen === 'conv' && hasConv, hasConv, convCards, seatChips, convExtras, convLines, hasConvLines: convLines.length > 0,
       convPick: convPick || { code: '', seats: '', use: '', head: '', rows: [], inc: [], img: '' }, hasConvPick: !!convPick, noConvPick: !convPick,
