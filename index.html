@@ -91,6 +91,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
               <button onClick="{{goPurpose}}" style="all: unset; cursor: pointer; background: {{accent}}; color: #FFFFFF; padding: 18px 32px; border-radius: 10px; font-size: calc(20px * var(--fs)); font-weight: 800">עסקה חדשה ←</button>
               <button onClick="{{goModelsAll}}" style="all: unset; cursor: pointer; background: var(--glass); border: 1px solid var(--line); color: var(--ink); padding: 17px 26px; border-radius: 10px; font-size: calc(18px * var(--fs)); font-weight: 700">דפדוף חופשי בדגמים</button>
             </div>
+            <div class="fx-rise3" style="display: flex; align-items: center; gap: 22px; margin-top: 18px">
+              <span style="font-size: calc(13px * var(--fs)); color: var(--muted); font-weight: 700">המותגים בקטלוג</span>
+              <img src="./assets/b21aba97c74d18c301862d88dd4b1d3f.png" alt="Citroën" style="height: 40px; filter: var(--logo-filt); display: block; width: auto">
+              <img src="./assets/8d8856a2ef991de6b4879eecb3a17e61.png" alt="Peugeot" style="height: 40px; filter: var(--logo-filt); display: block; width: auto">
+              <img src="./assets/60813e7ea6b85e0d903a1339008357d3.png" alt="Opel" style="height: 40px; filter: var(--logo-filt); display: block; width: auto">
+            </div>
           </div>
 
           <div class="fx-slide" style="width: 380px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
@@ -192,7 +198,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
             <div style="position: relative; flex: 1; min-height: 200px; background: radial-gradient(ellipse at 50% 78%, var(--stage1) 0%, var(--stage2) 78%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px">
               <div style="position: absolute; bottom: 18px; width: 70%; height: 18px; border-radius: 50%; background: rgba(0,0,0,.28); filter: blur(10px)"></div>
               <img src="{{m.img}}" alt="{{m.brand}} {{m.name}}" style="position: relative; height: 92%; max-height: 250px; max-width: 92%; object-fit: contain; display: block">
-              <div style="position: absolute; top: 12px; right: 14px; font-size: calc(12px * var(--fs)); letter-spacing: 3px; font-weight: 800; color: var(--muted)">{{m.brand}}</div>
+              <img src="{{m.logo}}" alt="{{m.brand}}" style="position: absolute; top: 12px; right: 14px; height: 36px; filter: var(--logo-filt); display: block; width: auto">
               <sc-if value="{{m.hasConv}}" hint-placeholder-val="{{false}}">
                 <div style="position: absolute; top: 10px; left: 12px; font-size: calc(12px * var(--fs)); font-weight: 800; color: #FFFFFF; background: {{accent}}; padding: 3px 10px; border-radius: 10px">{{m.convTxt}}</div>
               </sc-if>
@@ -224,7 +230,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
       <div style="position: absolute; inset: 64px 0 0 0; display: flex">
         <div style="width: 470px; flex: none; padding: 18px 36px 26px 20px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
           <button onClick="{{goModels}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(15px * var(--fs)); color: var(--ink2); padding: 6px 0">→ חזרה ל{{cur.name}}</button>
-          <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 800">{{model.brand}} · {{cur.name}}</div>
+          <div class="fx-rise" style="display: flex; align-items: center; gap: 12px"><img src="{{model.logo}}" alt="{{model.brand}}" style="height: 46px; filter: var(--logo-filt); display: block; width: auto"><span style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 800">{{cur.name}}</span></div>
           <div class="fx-rise2" style="font-size: calc(80px * var(--fs)); font-weight: 800; line-height: .95; letter-spacing: 2px">{{model.name}}</div>
           <div class="fx-wipe" style="width: 140px; height: 6px; background: {{accent}}"></div>
           <div class="fx-rise3" style="font-size: calc(19px * var(--fs)); color: var(--ink2)">{{model.line}}</div>
@@ -272,7 +278,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         <div style="flex: 1; min-width: 0; padding: 20px 28px 22px; display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
             <div>
-              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 3 מתוך 5 · {{model.brand}} {{model.name}}</div>
+              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 3 מתוך 5 · <img src="{{model.logo}}" alt="{{model.brand}}" style="height: 18px; filter: var(--logo-filt); display: inline-block; width: auto; vertical-align: -3px; margin-left: 6px">{{model.name}}</div>
               <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(34px * var(--fs)); font-weight: 800">הסבת מושבים</h1>
               <div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">ביצוע: יעלי תעשיות · לפי מפרט רשיון יצרן 6014, יוני 2025</div>
             </div>
@@ -386,7 +392,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         <div style="flex: 1; min-width: 0; padding: 22px 32px 28px; display: flex; flex-direction: column; gap: 16px">
           <div style="display: flex; justify-content: space-between; align-items: flex-end">
             <div>
-              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{pkgStepTxt}} · {{model.brand}} {{model.name}}</div>
+              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{pkgStepTxt}} · <img src="{{model.logo}}" alt="{{model.brand}}" style="height: 18px; filter: var(--logo-filt); display: inline-block; width: auto; vertical-align: -3px; margin-left: 6px">{{model.name}}</div>
               <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(38px * var(--fs)); font-weight: 800">חבילות אבזור ל{{cur.name}}</h1>
             </div>
             <div role="tablist" aria-label="סוג חבילה" style="display: flex; background: var(--glass); border: 1px solid var(--line); border-radius: 24px; padding: 4px">
@@ -448,7 +454,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         <div class="fx-slide" style="width: 320px; background: var(--panel); backdrop-filter: blur(16px); border-right: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 12px">
           <div style="font-size: calc(18px * var(--fs)); font-weight: 800">העסקה שלכם</div>
           <img src="{{model.img}}" alt="" style="height: 110px; width: 100%; object-fit: contain; display: block; align-self: center">
-          <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs))"><span>{{model.brand}} {{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs))"><span><img src="{{model.logo}}" alt="{{model.brand}}" style="height: 20px; filter: var(--logo-filt); display: inline-block; width: auto; vertical-align: -4px; margin-left: 6px">{{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
           <sc-if value="{{shelfWarn}}" hint-placeholder-val="{{false}}">
             <div role="alert" style="border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 8px 10px; font-size: calc(13px * var(--fs)); font-weight: 700">⚠ {{shelfWarnTxt}}</div>
           </sc-if>
@@ -489,7 +495,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
           </div>
 
           <div style="background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px">
-            <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs)); font-weight: 700"><span>{{model.brand}} {{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs)); font-weight: 700"><span><img src="{{model.logo}}" alt="{{model.brand}}" style="height: 20px; filter: var(--logo-filt); display: inline-block; width: auto; vertical-align: -4px; margin-left: 6px">{{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
             <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">צבע: {{colorName}} · {{pkgLabel}}</div>
             <sc-for list="{{chosen}}" as="c" hint-placeholder-count="4">
               <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--ink2)"><span>{{c.name}}</span><span>{{c.priceTxt}} ₪</span></div>
@@ -579,7 +585,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
           <canvas ref="{{setOverlay}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
           <div style="position: absolute; top: 18px; right: 20px; left: 20px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none">
             <div>
-              <div style="font-size: calc(13px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{model.brand}} · {{cur.name}}</div>
+              <div style="display: flex; align-items: center; justify-content: flex-start; gap: 10px"><img src="{{model.logo}}" alt="{{model.brand}}" style="height: 34px; filter: var(--logo-filt); display: block; width: auto"><span style="font-size: calc(13px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{cur.name}}</span></div>
               <div style="font-size: calc(46px * var(--fs)); font-weight: 800; line-height: 1; letter-spacing: 1px">{{model.name}}</div>
               <div style="font-size: calc(14px * var(--fs)); color: var(--ink2); margin-top: 4px">{{trimName}} · {{pkgLabel}}</div>
             </div>
@@ -1346,6 +1352,8 @@ class Component extends DCLogic {
       'RIFTER': { brand: 'PEUGEOT', line: 'רב-שימושי לעבודה ולמשפחה', img: './assets/66087ad7d564f4808e193b55ba5abc41.webp', credit: 'צילום: Alexander-93, CC BY-SA 4.0, Wikimedia Commons' },
       'COMBO LIFE': { brand: 'OPEL', line: 'מרווח, גמיש ומשפחתי', img: './assets/7e37181ce9f7557dbb3b0c0190c9459c.webp', credit: 'צילום: Calreyn88, CC BY-SA 4.0, Wikimedia Commons' }
     };
+    const BL = { 'CITROËN': './assets/b21aba97c74d18c301862d88dd4b1d3f.png', 'PEUGEOT': './assets/8d8856a2ef991de6b4879eecb3a17e61.png', 'OPEL': './assets/60813e7ea6b85e0d903a1339008357d3.png' };
+    Object.keys(M).forEach((k) => { M[k].logo = BL[M[k].brand]; });
     const cur = P.find((p) => p.id === s.pid) || P[0];
     const mid = cur.models.indexOf(s.mid) >= 0 ? s.mid : cur.models[0];
     const PC = {
