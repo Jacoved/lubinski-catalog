@@ -262,8 +262,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
               <sc-for list="{{convCards}}" as="k" hint-placeholder-count="6">
                 <button class="card" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="all: unset; cursor: pointer; position: relative; border-radius: 14px; padding: 10px 12px 12px; background: {{k.bg}}; border: 2px solid {{k.border}}; display: flex; flex-direction: column; gap: 5px">
                   <sc-if value="{{k.real}}" hint-placeholder-val="{{true}}">
-                    <div style="background: #FFFFFF; border-radius: 10px; height: 96px; display: flex; align-items: center; justify-content: center; overflow: hidden">
-                      <img src="{{k.img}}" alt="" style="max-width: 100%; max-height: 92px; display: block">
+                    <div style="position: relative; background: #F6F7F8; border-radius: 10px; height: 96px; overflow: hidden">
+                      <img src="{{k.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+                      <div style="position: absolute; bottom: 4px; left: 6px; font-size: calc(10px * var(--fs)); font-weight: 800; color: #4A4F55; background: rgba(255,255,255,.85); padding: 1px 6px; border-radius: 6px">3D</div>
                     </div>
                   </sc-if>
                   <sc-if value="{{k.none}}" hint-placeholder-val="{{false}}">
@@ -288,9 +289,24 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline
         <div class="fx-slide" style="width: 380px; background: var(--panel); backdrop-filter: blur(16px); border-right: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
           <sc-if value="{{hasConvPick}}" hint-placeholder-val="{{true}}">
             <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-left: 4px">
-              <div style="background: #FFFFFF; border-radius: 12px; padding: 8px; display: flex; justify-content: center">
-                <img src="{{convPick.img}}" alt="תרשים סידור מושבים {{convPick.code}}" style="width: 100%; max-height: 150px; object-fit: contain; display: block">
+              <div style="position: relative; height: 232px; flex: none; border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, var(--glass2), transparent 75%), var(--panel-strong); border: 1px solid var(--line)">
+                <canvas ref="{{setCanvas}}" role="img" aria-label="מודל תלת-מימד של הסבה {{convPick.code}} ב-{{model.name}}: {{convPick.head}}. גררו כדי לסובב." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab"></canvas>
+                <canvas ref="{{setOverlay}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
+                <sc-if value="{{noWebgl}}" hint-placeholder-val="{{false}}">
+                  <div style="position: absolute; inset: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="{{convPick.img}}" alt="תרשים סידור מושבים {{convPick.code}}" style="max-width: 96%; max-height: 96%; display: block"></div>
+                </sc-if>
+                <div style="position: absolute; top: 8px; right: 8px; font-size: calc(11px * var(--fs)); font-weight: 700; color: var(--ink2); background: var(--panel); padding: 3px 8px; border-radius: 8px">הדמיה תלת-מימדית · גררו לסיבוב</div>
+                <div role="group" aria-label="תצוגת מעטפת" style="position: absolute; bottom: 8px; left: 8px; display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 2px">
+                  <button onClick="{{setXray}}" aria-pressed="{{xrayOn}}" style="all: unset; cursor: pointer; padding: 5px 10px; border-radius: 14px; font-size: calc(12px * var(--fs)); font-weight: 700; background: {{xrayBg2}}; color: {{xrayFg}}">מבט פנימי</button>
+                  <button onClick="{{setSolid}}" aria-pressed="{{solidOn}}" style="all: unset; cursor: pointer; padding: 5px 10px; border-radius: 14px; font-size: calc(12px * var(--fs)); font-weight: 700; background: {{solidBg}}; color: {{solidFg}}">בצבע</button>
+                </div>
+                <button onClick="{{toggleDrawing}}" aria-pressed="{{showDrawing}}" style="all: unset; cursor: pointer; position: absolute; bottom: 8px; right: 8px; font-size: calc(12px * var(--fs)); font-weight: 700; color: var(--ink); background: var(--panel); border: 1px solid var(--line); padding: 5px 10px; border-radius: 14px">{{drawingLabel}}</button>
               </div>
+              <sc-if value="{{showDrawing}}" hint-placeholder-val="{{false}}">
+                <div style="background: #FFFFFF; border-radius: 12px; padding: 8px; display: flex; justify-content: center">
+                  <img src="{{convPick.img}}" alt="תרשים סידור מושבים מקורי של יעלי {{convPick.code}}" style="width: 100%; max-height: 150px; object-fit: contain; display: block">
+                </div>
+              </sc-if>
               <div>
                 <div style="font-size: calc(13px * var(--fs)); color: var(--muted); font-weight: 700"><span dir="ltr">{{convPick.code}}</span> · {{convPick.seats}}</div>
                 <div style="font-size: calc(19px * var(--fs)); font-weight: 800; line-height: 1.2">{{convPick.head}}</div>
@@ -628,7 +644,7 @@ class Component extends DCLogic {
       sel: { shelves: true, floor: true, led: true },
       presenter: false, sent: false,
       theme: 'light', hc: false, fsLevel: 1, noMotion: false, hlLinks: false, readable: false, a11yOpen: false,
-      conv: '', convX: {}, convSeat: 'all',
+      conv: '', convX: {}, convSeat: 'all', showDrawing: false, snap: false,
       color: 0, custType: 'private', more: false, xray: true, callouts: true, noWebgl: false
     };
     this.viewer = null;
@@ -804,6 +820,11 @@ class Component extends DCLogic {
           for (var q = 0; q < n; q++) { var a0 = x0 + q * (w + 0.08); if (cx > a0 && cx < a0 + w) return 'glass'; }
         }
       }
+      if (spec.cwin && Math.abs(nz) > 0.55 && cy > winBot && cy < winTop) {
+        var sl0 = spec.slide || 1, c0 = cabX + 0.08;
+        if (cx > c0 && cx < cabX + sl0 - 0.06) return 'glass';
+        if (spec.cwin > 1 && cx > cabX + sl0 + 0.06 && cx < Math.min(L - 0.45, cabX + sl0 * 2)) return 'glass';
+      }
       if (spec.pass && nx > 0.6 && cy > winBot && cy < winTop && az < hw * 0.78) return 'glass';
       // lights
       if (cx < 0.3 && cy > hoodH - 0.19 && cy < hoodH - 0.04 && az > hw * 0.5 && az < hw * 0.97) return 'lamp';
@@ -858,6 +879,7 @@ class Component extends DCLogic {
     var cab = cabX, top = winTop;
     // mirrors, handles, seams placed on the surface
     var seam = M(0x0a0b0c, { roughness: 0.9 });
+    mats.shell.push(seam, tailM, plastic);
     [1, -1].forEach(function (sd) {
       var my = belt + 0.08, mx = aPillar(my) + 0.06;
       g.add(box(0.1, 0.2, 0.2, plastic, mx, my, sd * (surfZ(mx, my) + 0.1)));
@@ -900,6 +922,110 @@ class Component extends DCLogic {
     var amber = M(0xf2b233, { metalness: 0.4, roughness: 0.4 });
     var interior = new T.Group(); g.add(interior);
     var cx1 = cab + 0.12, cx2 = L - 0.12, floorY = gc + 0.38;
+    // ---- Yaeli seat conversion (stylised seats/partitions from the spec-sheet layouts)
+    var CV = spec.conv || null, convA = [];
+    if (CV && !spec.pass) {
+      var cg = new T.Group(); interior.add(cg);
+      var fabric = M(0x2f3a48, { roughness: 0.85 }), vipM = M(0x1c1f23, { roughness: 0.5, metalness: 0.05 });
+      var sofaM = M(0x5a4334, { roughness: 0.5 }), frameM = M(0x15171a, { roughness: 0.6, metalness: 0.4 });
+      var stripe = M(0x8b929a, { roughness: 0.6 }), headM = M(0x262a2e, { roughness: 0.8 });
+      [fabric, vipM, sofaM, headM].forEach(function (m) { m.envMapIntensity = 0.35; });
+      var fy = floorY + (CV.raise ? 0.08 : 0);
+      var maxN = 0; CV.rows.forEach(function (row) { var n = 0; row.forEach(function (sg) { n += sg.n || sg.g || 0; }); maxN = Math.max(maxN, n); });
+      var u = Math.min(0.52, (W - 0.34) / Math.max(3, maxN));
+      // front cab: driver seat + 2-seat bench
+      function seat1(x, z, w, mat, opt) {
+        opt = opt || {};
+        var ch = opt.thick || 0.12, sy = fy + 0.36;
+        cg.add(box(0.46, ch, w, mat, x, sy, z));
+        var bk = mesh(new T.BoxGeometry(opt.backT || 0.1, opt.backH || 0.6, w - 0.02), mat);
+        bk.position.set(x + 0.23, sy + 0.32, z); bk.rotation.z = -0.12; cg.add(bk);
+        if (opt.head !== false) cg.add(box(0.09, opt.headH || 0.17, Math.min(w * 0.62, 0.3), headM, x + 0.27, sy + 0.32 + (opt.backH || 0.6) / 2 + 0.11, z));
+        if (opt.stripe) cg.add(box(0.105, 0.36, 0.05, stripe, x + 0.235, sy + 0.32, z));
+        if (opt.arm) cg.add(box(0.36, 0.05, 0.05, frameM, x, sy + 0.2, z + opt.arm * (w / 2 - 0.01)));
+      }
+      function seatFrame(x, z0, z1) {
+        cg.add(box(0.36, 0.05, Math.abs(z1 - z0), frameM, x, fy + 0.2, (z0 + z1) / 2));
+        [z0 + 0.05 * Math.sign(z1 - z0), z1 - 0.05 * Math.sign(z1 - z0)].forEach(function (zz) { cg.add(box(0.05, 0.22, 0.05, frameM, x - 0.1, fy + 0.1, zz)); cg.add(box(0.05, 0.22, 0.05, frameM, x + 0.12, fy + 0.1, zz)); });
+      }
+      var fx = cab - 0.42;
+      seat1(fx, W / 2 - 0.42, 0.5, fabric, {});
+      seat1(fx, -(W / 2 - 0.62), 0.86, fabric, { head: false });
+      [-(W / 2 - 0.4), -(W / 2 - 0.84)].forEach(function (zz) { cg.add(box(0.09, 0.15, 0.24, headM, fx + 0.27, fy + 0.36 + 0.73, zz)); });
+      // passenger rows
+      var rowGap = CV.rows.length > 1 ? Math.min(0.95, (L - cab - 1.2) / CV.rows.length) : 0.9;
+      var lastBack = cab;
+      CV.rows.forEach(function (row, ri) {
+        var bulk = row.some(function (sg) { return sg.t === 'bulk'; });
+        var x = cab + (bulk && ri === 0 ? 0.32 : 0.5) + ri * rowGap;
+        var tot = 0; row.forEach(function (sg) { tot += (sg.n || sg.g || 0) * u; }); tot += (row.length - 1) * 0.04;
+        var z = tot / 2;
+        var rowTop = 0;
+        row.forEach(function (sg, si) {
+          if (sg.g) { z -= sg.g * u + 0.04; return; }
+          var w = sg.n * u, zc = z - w / 2;
+          if (sg.t === 'tour' || sg.t === 'vip') {
+            for (var q = 0; q < sg.n; q++) {
+              var zq = z - u / 2 - q * u;
+              seat1(x, zq, u - 0.04, sg.t === 'vip' ? vipM : fabric, { backH: sg.t === 'vip' ? 0.66 : 0.6, headH: sg.t === 'vip' ? 0.22 : 0.17, stripe: sg.t === 'vip', arm: sg.t === 'vip' && q === sg.n - 1 ? -1 : 0 });
+            }
+          } else if (sg.t === 'sofa') {
+            cg.add(box(0.52, 0.17, w - 0.03, sofaM, x, fy + 0.38, zc));
+            var sb = mesh(new T.BoxGeometry(0.16, 0.62, w - 0.05), sofaM); sb.position.set(x + 0.26, fy + 0.72, zc); sb.rotation.z = -0.14; cg.add(sb);
+            for (var q2 = 0; q2 < sg.n; q2++) cg.add(box(0.1, 0.2, u * 0.6, headM, x + 0.31, fy + 1.13, z - u / 2 - q2 * u));
+            cg.add(box(0.55, 0.03, 0.04, frameM, x, fy + 0.03, zc + w / 2 - 0.08)); cg.add(box(0.55, 0.03, 0.04, frameM, x, fy + 0.03, zc - w / 2 + 0.08));
+          } else {
+            // bench / bulkhead bench
+            cg.add(box(0.46, 0.12, w - 0.03, fabric, x, fy + 0.36, zc));
+            var bb = mesh(new T.BoxGeometry(0.1, 0.6, w - 0.05), fabric); bb.position.set(x + 0.23, fy + 0.68, zc); bb.rotation.z = -0.12; cg.add(bb);
+            for (var q3 = 0; q3 < sg.n; q3++) cg.add(box(0.09, 0.16, u * 0.55, headM, x + 0.27, fy + 1.1, z - u / 2 - q3 * u));
+            if (sg.t === 'bulk') {
+              var pnl = M(0x6f767c, { roughness: 0.5, metalness: 0.3 });
+              cg.add(box(0.03, H - fy - 0.2, w - 0.03, pnl, x + 0.33, (H + fy) / 2 - 0.08, zc));
+            }
+          }
+          if (sg.t !== 'sofa') seatFrame(x, z - 0.04, z - w + 0.04);
+          z -= w + 0.04;
+          rowTop = Math.max(rowTop, fy + 1.15);
+        });
+        lastBack = Math.max(lastBack, x + 0.4);
+        convA.push({ id: 'conv_r' + (ri + 1), p: new T.Vector3(x + 0.2, fy + 1.0, Math.min(tot / 2 - u / 2, 0.45)) });
+      });
+      // partition / net
+      var wallX = lastBack + 0.12;
+      if (CV.wall === 'metal') wallX = Math.max(wallX, cab + (spec.slide || 1) + 0.08);
+      if (CV.wall) {
+        var wh = H - fy - 0.14, ww = W - 0.3, wy = fy + wh / 2;
+        if (CV.wall === 'net') {
+          var netM = new T.MeshStandardMaterial({ color: 0x111316, transparent: true, opacity: 0.55, roughness: 0.9, side: T.DoubleSide });
+          cg.add(box(0.015, wh, ww, netM, wallX, wy, 0));
+          for (var nz = 0; nz < 7; nz++) cg.add(box(0.02, wh, 0.012, frameM, wallX, wy, -ww / 2 + nz * ww / 6));
+          for (var ny = 0; ny < 5; ny++) cg.add(box(0.02, 0.012, ww, frameM, wallX, fy + 0.05 + ny * (wh - 0.1) / 4, 0));
+        } else {
+          var mm = M(CV.wall === 'flex' ? 0xa7adb2 : 0x8a9298, { metalness: 0.6, roughness: 0.4 });
+          cg.add(box(0.03, wh, ww, mm, wallX, wy, 0));
+          cg.add(box(0.035, wh * 0.28, ww * 0.6, M(0x0d1418, { roughness: 0.1, metalness: 0.3 }), wallX, fy + wh * 0.78, 0));
+          if (CV.wall === 'flex') { cg.add(box(0.04, wh, 0.03, frameM, wallX, wy, ww * 0.18)); cg.add(box(0.04, 0.03, ww, frameM, wallX, fy + wh * 0.45, 0)); }
+          else for (var pz = 0; pz < 4; pz++) cg.add(box(0.035, 0.02, ww, frameM, wallX, fy + 0.12 + pz * (wh * 0.55) / 3, 0));
+        }
+        convA.push({ id: 'conv_wall', p: new T.Vector3(wallX, fy + wh * 0.55, -ww * 0.3) });
+      }
+      // floor of the passenger area
+      var pe = CV.wall ? wallX : L - 0.15;
+      cg.add(box(pe - cab - 0.05, 0.02, W - 0.28, M(0x9aa0a6, { roughness: 0.95 }), (cab + pe) / 2, fy + 0.005, 0));
+      if (CV.raise) cg.add(box(pe - cab - 0.05, 0.08, W - 0.28, M(0x2a2d31, { roughness: 0.9 }), (cab + pe) / 2, floorY + 0.04, 0));
+      if (CV.ac) {
+        var acM = M(0xd6dadd, { roughness: 0.5, metalness: 0.2 });
+        cg.add(box(0.7, 0.16, 0.9, acM, L - 0.65, H - 0.2, 0));
+        [1, -1].forEach(function (sd) { cg.add(box(L - cab - 1.0, 0.07, 0.14, acM, (cab + L) / 2 - 0.3, H - 0.17, sd * (W / 2 - 0.3))); });
+        convA.push({ id: 'conv_ac', p: new T.Vector3(L - 0.65, H - 0.2, 0) });
+      }
+      if (CV.step) {
+        cg.add(box(spec.slide * 0.8, 0.04, 0.24, alu, cab + spec.slide * 0.5, gc + 0.2, -(W / 2 + 0.06)));
+        convA.push({ id: 'conv_step', p: new T.Vector3(cab + spec.slide * 0.5, gc + 0.2, -(W / 2 + 0.1)) });
+      }
+      cx1 = (CV.wall ? wallX : lastBack) + 0.1;
+    }
     if (it.ladder && !spec.pass) {
       var rx1 = cab - 0.1, rx2 = L - 0.15;
       [1, -1].forEach(function (sd) { g.add(box(rx2 - rx1, 0.05, 0.05, alu, (rx1 + rx2) / 2, H + 0.1, sd * (W / 2 - 0.15))); });
@@ -936,7 +1062,7 @@ class Component extends DCLogic {
     }
     if (!spec.pass) {
       if (it.floor) interior.add(box(cx2 - cx1, 0.025, W - 0.25, M(0xb9874f, { roughness: 0.75 }), (cx1 + cx2) / 2, floorY, 0));
-      if (it.partition) {
+      if (it.partition && !(CV && CV.wall)) {
         var pm = new T.MeshStandardMaterial({ color: 0x8a9298, metalness: 0.6, roughness: 0.4, wireframe: false });
         interior.add(box(0.03, H - floorY - 0.12, W - 0.3, pm, cx1, (H + floorY) / 2 - 0.05, 0));
         for (var pz = 0; pz < 6; pz++) interior.add(box(0.035, 0.02, W - 0.3, dark, cx1, floorY + 0.15 + pz * (H - floorY - 0.3) / 5, 0));
@@ -986,7 +1112,7 @@ class Component extends DCLogic {
     if (!spec.pass) {
       an('shelves', cx2 - 0.9, floorY + 0.65, -(W / 2 - 0.42));
       an('floor', (cx1 + cx2) / 2 + 0.3, floorY + 0.02, 0.35);
-      an('partition', cx1, (H + floorY) / 2 + 0.1, 0.35);
+      if (!(CV && CV.wall)) an('partition', cx1, (H + floorY) / 2 + 0.1, 0.35);
       an('led', (cx1 + cx2) / 2 - 0.2, H - 0.1, 0);
       an('socket', cx1 + 0.35, floorY + 0.5, -(W / 2 - 0.2));
       an('ladder', (cab + L) / 2, H + 0.17, W / 2 - 0.45);
@@ -995,6 +1121,7 @@ class Component extends DCLogic {
       an('led', (cab + L) / 2, H - 0.25, 0);
       an('ladder', (cab + L) / 2 - 0.1, H + 0.32, 0);
     }
+    convA.forEach(function (q) { A.push(q); });
     an('hitch', L + 0.25, gc + 0.2, 0);
     an('camera', L + 0.03, H - 0.12, 0);
     an('nano', 0.55, hoodH + 0.06, W / 2 - 0.35);
@@ -1003,17 +1130,21 @@ class Component extends DCLogic {
     built = g; built.userData = { L: L, H: H, anchors: A };
     state.target.set(0, H * 0.45, 0);
     state.dist = Math.max(L, H * 1.6) * 1.75;
+    if (spec.convFocus) { state.yaw = -0.32; state.pitch = 0.92; state.dist *= 0.9; state.target.set(0.1, H * 0.25, 0); }
   }
 
   function apply(spec) {
     labels = spec.labels || {}; cur.accent = spec.accent; showCallouts = spec.callouts !== false;
-    var k = [spec.key, (spec.items || []).join(',')].join('|');
+    var k = [spec.key, (spec.items || []).join(','), spec.convKey || '', spec.convFocus ? 'f' : ''].join('|');
     if (k !== cur.k) { build(spec); cur.k = k; }
     mats.paint.color.set(spec.color);
     var x = !!spec.xray;
     if (spec.noMotion) state.auto = false;
-    (mats.shell || [mats.paint]).forEach(function (m) { m.transparent = x; m.opacity = x ? 0.2 : 1; m.depthWrite = !x; m.needsUpdate = true; });
-    mats.glass.opacity = x ? 0.25 : 0.82;
+    (mats.shell || [mats.paint]).forEach(function (m) { m.transparent = x; m.opacity = x ? (spec.convFocus ? 0.07 : 0.2) : 1; m.depthWrite = !x; m.needsUpdate = true; });
+    mats.glass.opacity = x ? (spec.convFocus ? 0.08 : 0.25) : 0.82;
+    var shellSet = new Set(mats.shell.concat([mats.glass]));
+    built.traverse(function (o) { if (o.isMesh && (Array.isArray(o.material) || shellSet.has(o.material))) o.castShadow = !x; });
+    disc.visible = !spec.convFocus;
     mats.paint.needsUpdate = true;
   }
 
@@ -1275,11 +1406,37 @@ class Component extends DCLogic {
       { code: '520L823', m: 'BOXER', seats: 'נהג + 8 מק׳', use: 'הסעת צוותים', head: 'תיירות אורטופדי 3+3 מק׳ קבוע + מחיצה FLEX', rows: ['שורה 1: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O) + משענת יד', 'שורה 2: מושב תיירות אורטופדי 3 מק׳ קבוע (R.O)'], inc: ['פירוק מחיצה מקורית + ציפוי משקופי צד קדמיים', win4, belts, 'רצפת דיקט בציפוי PVC טבעות', 'ציפוי תקרה בדיקט + "לבד"', 'מחיצת הפרדה נשלפת/מתקפלת דגם FLEX (אחרי מושב)', lic], x: ['520914', '520934', '520931', '520929', '520913', 'RAIL', '520938', '520971', '520975', '520936'], price: 23900, img: B('4004c98523f63f79f10e1397190b9a58') }
     ];
     const VAT = 0.18;
+    const SNAP = {'520L200': B('4475fd2bbbc1bae6d9e328abee636b84'), '520L221': B('08ce7dfb239328e993df9c3d798b2868'), '520L222': B('e598ccf841f7e724b51af631a0a98f3c'), '520L225': B('98df9bd6b64e8ca9f58cb00f0aacfa5f'), '520L226': B('0997d7e0e928f840b6beec0ac8809146'), '520L227': B('7e961a65bf5d45552fdf14f41c9a67a8'), '520L228': B('0f8f32d72157465eabba37e4c0e10b5b'), '520L229': B('3bc039ef8e1bd0a7112c7be6b37176dc'), '520L231': B('70fea80a9fcd2e36431dd739f2a6a123'), '520L270': B('1e208c070dd205686bce998b7643e5d4'), '520L271': B('8fbf9c4b1311ba2493dad5438372101e'), '520L272': B('d5fa2b9fb19cbc3c1ca8d86fb8f1d881'), '520L274': B('abf8960444f7d6fc4ddd2e0588efc452'), '520L805': B('52f31ef117218638e473efc1fae7d147'), '520L807': B('eada700cdb1c6911eec59f515921e65d'), '520L810': B('8328e9c17a9b745939076b0733abbcde'), '520L823': B('3f9384916ede0f3991ec1a0c666eb38a'), '520L860': B('54939cb3a9a0cc0ffa989c1b7acb8ac7'), '520L861': B('fb4b49f3edfff50f744300053446ab62'), '520L910': B('dcdd92d502545716639bb807a4df51ab'), '520L911': B('9e871ad3dc462b5694583903b6ab92db'), '520L912': B('59134ab449e79a71155697b96712759e'), '520L920': B('c8458e83c1193bee52bb8ae75b835a49')};
     const convList = YA.filter((p) => p.m === mid);
     const hasConv = convList.length > 0;
     const seatKey = (p) => (p.seats.match(/\+ ?(\d)/) || [])[1] || '';
     const seatOpts = Array.from(new Set(convList.map(seatKey)));
     const convPick = hasConv && s.conv !== 'none' ? (convList.find((p) => p.code === s.conv) || convList[0]) : null;
+    const t3 = (t) => [{ n: 3, t }], s12 = (t) => [{ n: 1, t }, { n: 2, t }], s21 = (t) => [{ n: 2, t }, { n: 1, t }];
+    const LAY = {
+      '520L270': { rows: [t3('tour')], wall: 'net', win: 1 }, '520L271': { rows: [t3('tour')], wall: 'metal', win: 1 },
+      '520L272': { rows: [t3('bulk')], wall: 'net', win: 1 }, '520L274': { rows: [s12('tour')], wall: 'net', win: 1 },
+      '520L200': { rows: [t3('bench')], wall: 'net', win: 1 }, '520L221': { rows: [t3('bench')], wall: 'metal', win: 1 },
+      '520L222': { rows: [t3('bulk')], wall: 'net', win: 1 },
+      '520L225': { rows: [s12('bulk'), t3('bench')], wall: 'net', win: 2 },
+      '520L226': { rows: [s21('bulk'), [{ n: 1, t: 'bench' }, { g: 0.8 }, { n: 2, t: 'bench' }]], wall: 'net', win: 2 },
+      '520L227': { rows: [t3('tour'), t3('tour')], wall: 'net', win: 2 }, '520L228': { rows: [t3('vip'), t3('vip')], wall: 'net', win: 2 },
+      '520L229': { rows: [s12('sofa'), t3('sofa')], wall: 'net', win: 2 }, '520L231': { rows: [t3('vip'), t3('vip')], win: 2, ac: true, step: true },
+      '520L920': { rows: [s21('bench')], wall: 'net', win: 1 }, '520L910': { rows: [s21('bench')], wall: 'net', win: 1 },
+      '520L912': { rows: [s12('bench'), [{ n: 2, t: 'bench' }]], wall: 'net', win: 2 }, '520L911': { rows: [s12('bench'), [{ n: 2, t: 'bench' }]], win: 2, ac: true },
+      '520L860': { rows: [[{ n: 4, t: 'tour' }]], wall: 'metal', win: 1 }, '520L861': { rows: [[{ n: 4, t: 'tour' }]], wall: 'flex', win: 1 },
+      '520L805': { rows: [[{ n: 4, t: 'bench' }]], wall: 'metal', win: 1 }, '520L807': { rows: [[{ n: 2, t: 'bulk' }, { n: 2, t: 'bulk' }]], wall: 'flex', win: 1 },
+      '520L810': { rows: [[{ n: 2, t: 'sofa' }, { n: 2, t: 'sofa' }]], wall: 'metal', win: 1, raise: true },
+      '520L823': { rows: [t3('tour'), t3('tour')], wall: 'flex', win: 2 }
+    };
+    const TN = { tour: 'תיירות אורטופדי', vip: 'תיירות VIP', bench: 'מושב רציף', bulk: 'מחיצה רציף', sofa: 'ספה אורטופדית' };
+    const convLay = convPick ? LAY[convPick.code] : null;
+    const convLabels = {};
+    if (convLay) {
+      convLay.rows.forEach((row, i) => { const n = row.reduce((t, g) => t + (g.n || 0), 0); const ty = (row.find((g) => g.t) || {}).t; convLabels['conv_r' + (i + 1)] = 'שורה ' + (i + 1) + ': ' + TN[ty] + ' ' + n + ' מק׳'; });
+      convLabels.conv_wall = { net: 'רשת הפרדה', metal: 'מחיצת הפרדה', flex: 'מחיצה FLEX' }[convLay.wall] || '';
+      convLabels.conv_ac = 'מזגן אחורי'; convLabels.conv_step = 'מדרגה חשמלית';
+    }
     const convX = convPick ? convPick.x.filter((id) => s.convX[convPick.code + ':' + id]) : [];
     const convBase = convPick ? convPick.price : 0;
     const convExtra = convX.reduce((t, id) => t + YX[id][1], 0);
@@ -1288,7 +1445,7 @@ class Component extends DCLogic {
     const convCards = [{ code: 'none', none: true }].concat(convList.filter((p) => convFilter === 'all' || seatKey(p) === convFilter)).map((p) => {
       const on = p.none ? !convPick : convPick && convPick.code === p.code;
       return {
-        none: !!p.none, real: !p.none, code: p.none ? '' : p.code, img: p.img || '', seats: p.none ? 'הרכב כפי שמגיע מהיבואן' : p.seats,
+        none: !!p.none, real: !p.none, code: p.none ? '' : p.code, img: p.none ? '' : SNAP[p.code], seats: p.none ? 'הרכב כפי שמגיע מהיבואן' : p.seats,
         head: p.none ? 'ללא הסבת מושבים' : p.head, base: !!p.base, priceTxt: p.none ? '0' : fmt(p.price),
         bg: on ? 'var(--sel-bg)' : 'var(--card-bg)', border: on ? a : 'var(--line)', on,
         pick: () => this.setState({ conv: p.none ? 'none' : p.code })
@@ -1363,7 +1520,10 @@ class Component extends DCLogic {
     const hasInterior = !dm.pass && chosenIds.some((id) => interiorIds.indexOf(id) >= 0);
     const xrayOn = !!s.xray;
     const innerCount = dm.pass ? 0 : chosenIds.filter((id) => interiorIds.indexOf(id) >= 0).length;
-    this._spec = Object.assign({ key: mid, color: COL[s.color][1], items: chosenIds, xray: xrayOn, noMotion: s.noMotion, accent: a, callouts: s.callouts, labels: Object.fromEntries(ACC.map((x) => [x.id, x.name])) }, dm);
+    const onConv = s.screen === 'conv';
+    this._spec = Object.assign({ key: mid, color: COL[s.color][1], items: onConv ? [] : chosenIds, xray: xrayOn, noMotion: s.noMotion || !!s.snap, accent: a, callouts: onConv ? false : s.callouts,
+      labels: Object.assign(Object.fromEntries(ACC.map((x) => [x.id, x.name])), convLabels),
+      conv: convLay, convKey: convPick ? convPick.code : '', cwin: convLay ? convLay.win : 0, convFocus: onConv }, dm);
     const mm = (v) => Math.round(v * 1000).toLocaleString('he-IL');
     const isPrivate = s.custType === 'private';
 
@@ -1426,6 +1586,7 @@ class Component extends DCLogic {
       goPkgs: go('pkgs'), goSummary: go('summary', { xray: true }),
       goAfterModel: go(hasConv ? 'conv' : 'pkgs'), afterModelLabel: hasConv ? 'המשך להסבת מושבים ←' : 'המשך לחבילות אבזור ←',
       goBackFromPkgs: go(hasConv ? 'conv' : 'hero'),
+      showDrawing: !!s.showDrawing, toggleDrawing: () => this.setState({ showDrawing: !s.showDrawing }), drawingLabel: s.showDrawing ? 'הסתר תרשים יעלי' : 'תרשים יעלי המקורי',
       isConv: s.screen === 'conv' && hasConv, hasConv, convCards, seatChips, convExtras, convLines, hasConvLines: convLines.length > 0,
       convPick: convPick || { code: '', seats: '', use: '', head: '', rows: [], inc: [], img: '' }, hasConvPick: !!convPick, noConvPick: !convPick,
       convBaseTxt: fmt(convBase), convExtraTxt: fmt(convExtra), convTotTxt: fmt(convTot), convVatTxt: fmt(convTot * (1 + VAT)), convXCount: convX.length,
