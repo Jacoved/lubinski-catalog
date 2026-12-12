@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0B0C0D}</style>
+
+<title>קטלוג מסחריות — דוגמה קולנועית</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./assets/4b13537371888ed129a1802d59b376aa.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent-ink)}a:hover{color:var(--ink)}
+.theme-light{--logo-filt:none;--card-bg:rgba(255,255,255,.96);--sel-bg:#FFF1F3;--bg:#F4F4F2;--ink:#111315;--ink2:#26292D;--muted:#4A4F55;--line:rgba(20,22,25,.16);--glass:rgba(255,255,255,.72);--glass2:rgba(20,22,25,.07);--panel:rgba(255,255,255,.86);--panel-strong:#FFFFFF;--accent-ink:#B0122A;--ok:#1E7A46;--ok-bg:rgba(30,122,70,.12);--warn:#7A5200;--warn-bg:rgba(242,178,51,.16);--warn-line:rgba(160,110,0,.45);--scrim-strong:rgba(244,244,242,.94);--scrim-weak:rgba(244,244,242,.45);--scrim-0:rgba(244,244,242,0);--bgfilt:blur(10px) brightness(1.35) saturate(.3) opacity(.55);--home-op:.18;--stage1:#FFFFFF;--stage2:#DEE1E4;--pkgimg:radial-gradient(ellipse at 50% 70%,#FFFFFF,#DDE0E3 80%);--iconfilt:invert(1) brightness(.25);--shadow:0 18px 50px rgba(20,22,25,.18)}
+.theme-dark{--logo-filt:brightness(0) invert(1);--card-bg:rgba(23,27,28,.92);--sel-bg:#3A1A20;--bg:#0E1011;--ink:#FFFFFF;--ink2:#E6E6E6;--muted:#C2C2C2;--line:rgba(255,255,255,.22);--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.14);--panel:rgba(10,12,13,.72);--panel-strong:#171B1C;--accent-ink:#FF6B7D;--ok:#7FE0A6;--ok-bg:rgba(30,122,70,.3);--warn:#FFD67A;--warn-bg:rgba(255,214,122,.1);--warn-line:rgba(255,214,122,.6);--scrim-strong:rgba(10,12,13,.9);--scrim-weak:rgba(10,12,13,.3);--scrim-0:rgba(10,12,13,0);--bgfilt:blur(4px) brightness(.55);--home-op:1;--stage1:#2A2E33;--stage2:#121416;--pkgimg:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.14),rgba(10,12,13,.55) 75%);--iconfilt:none;--shadow:0 18px 50px rgba(0,0,0,.55)}
+.theme-light.hc{--ink:#000000;--ink2:#000000;--muted:#1C1E20;--line:rgba(0,0,0,.55);--glass:#FFFFFF;--panel:#FFFFFF;--accent-ink:#8A0E21;--scrim-strong:rgba(255,255,255,.98);--scrim-weak:rgba(255,255,255,.85)}
+.theme-dark.hc{--ink:#FFFFFF;--ink2:#FFFFFF;--muted:#F0F0F0;--line:rgba(255,255,255,.7);--glass:#000000;--panel:#000000;--accent-ink:#FFB3BE;--scrim-strong:rgba(0,0,0,.97);--scrim-weak:rgba(0,0,0,.85)}
+.fs1{--fs:1}.fs2{--fs:1.12}.fs3{--fs:1.25}
+.readable,.readable *{font-family:Arial,'Helvetica Neue',sans-serif!important;letter-spacing:0!important}
+.no-motion *{animation:none!important;transition:none!important}
+.hl-links button,.hl-links a,.hl-links input,.hl-links textarea{outline:2px dashed var(--accent-ink)!important;outline-offset:2px}
+.acc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:scale(1.04)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-fade{animation:fadeIn .7s ease both}
+.fx-zoom{animation:zoomIn 1.6s cubic-bezier(.2,.7,.2,1) both}
+.fx-rise{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both}
+.fx-rise2{animation:riseIn .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.fx-rise3{animation:riseIn .8s .3s cubic-bezier(.2,.7,.2,1) both}
+.fx-slide{animation:slideIn 1s .25s cubic-bezier(.2,.7,.2,1) both}
+.fx-wipe{animation:wipe .9s .2s cubic-bezier(.7,0,.2,1) both;transform-origin:right}
+.tile{transition:transform .5s ease}
+.tile:hover{transform:scale(1.02)}
+.tile img{transition:transform 1.2s ease}
+.tile:hover img{transform:scale(1.1)}
+.card{transition:transform .35s ease, background .35s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.acc{transition:transform .25s ease, border-color .25s ease, background .25s ease}
+.acc:hover{transform:translateY(-3px)}
+.bar{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+.hero-slide{opacity:0;animation:heroSlide 28s infinite}
+.hs1{opacity:1;animation-delay:0s}.hs2{animation-delay:7s}.hs3{animation-delay:14s}.hs4{animation-delay:21s}
+@keyframes heroSlide{0%{opacity:0;transform:scale(1.02)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1.09)}100%{opacity:0;transform:scale(1.02)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div dir="rtl" class="{{rootClass}}" style="width: 1180px; height: 820px; position: relative; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Assistant', sans-serif">
+
+  <!-- ===== HOME ===== -->
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+    <div style="position: absolute; inset: 0">
+      <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden"><img class="hero-slide hs1" src="./assets/2072e350a240e06c122f6e6f03fd1478.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="hero-slide hs2" src="./assets/87624a849273ccb581c4cb846e138cc4.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="hero-slide hs3" src="./assets/90f9a804942634ff4363799f7a218bd7.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img class="hero-slide hs4" src="./assets/80ca8040c11d747922eaf4e348842939.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to left, var(--scrim-strong) 0%, var(--scrim-strong) 34%, var(--scrim-weak) 64%, var(--scrim-0) 100%)"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, var(--scrim-weak) 0%, var(--scrim-0) 30%)"></div>
+      <div style="position: absolute; left: 84px; bottom: 26px; font-size: calc(11px * var(--fs)); font-weight: 700; color: #FFFFFF; background: rgba(10,12,13,.55); padding: 3px 9px; border-radius: 8px">הדמיה</div>
+      <div style="position: absolute; inset: 0; padding: 28px 40px 36px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <img src="./assets/76a2d2f5b980882c19dc3aad09dbcae5.png" alt="קבוצת לובינסקי — 90 שנה" style="height: 64px; width: auto; display: block; filter: var(--logo-filt)">
+            <div style="font-size: calc(15px * var(--fs)); color: var(--muted); letter-spacing: 2px; font-weight: 700">קטלוג מסחריות</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <div style="text-align: left">
+              <div style="font-size: calc(16px * var(--fs)); font-weight: 700">[שם איש המכירות]</div>
+              <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">מצב לא מקוון זמין · סונכרן [שעה]</div>
+            </div>
+            <div style="width: 44px; height: 44px; border-radius: 22px; background: var(--glass2); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 800">[א]</div>
+          </div>
+        </div>
+
+        <div style="flex: 1; display: flex; gap: 32px; min-height: 0">
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+            <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">בוקר טוב</div>
+            <h1 class="fx-rise2" style="margin: 0; font-size: calc(80px * var(--fs)); font-weight: 800; line-height: .98">מה נמכור<br>היום?</h1>
+            <div class="fx-wipe" style="width: 140px; height: 6px; background: {{accent}}"></div>
+            <div class="fx-rise3" style="font-size: calc(20px * var(--fs)); color: var(--ink2); max-width: 460px">מתחילים עסקה חדשה: ייעוד, דגם, חבילת אבזור — והצעת מחיר ביד תוך כמה דקות.</div>
+            <div class="fx-rise3" style="display: flex; gap: 12px; margin-top: 12px">
+              <button onClick="{{goPurpose}}" style="all: unset; cursor: pointer; background: {{accent}}; color: #FFFFFF; padding: 18px 32px; border-radius: 10px; font-size: calc(20px * var(--fs)); font-weight: 800">עסקה חדשה ←</button>
+              <button onClick="{{goModelsAll}}" style="all: unset; cursor: pointer; background: var(--glass); border: 1px solid var(--line); color: var(--ink); padding: 17px 26px; border-radius: 10px; font-size: calc(18px * var(--fs)); font-weight: 700">דפדוף חופשי בדגמים</button>
+            </div>
+          </div>
+
+          <div class="fx-slide" style="width: 380px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+            <div style="background: var(--card-bg); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline">
+                <div style="font-size: calc(18px * var(--fs)); font-weight: 800">עסקאות פתוחות לפולואפ</div>
+                <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">[#] עסקאות</div>
+              </div>
+              <sc-for list="{{openDeals}}" as="d" hint-placeholder-count="3">
+                <button onClick="{{goSummary}}" style="all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); min-height: 44px">
+                  <div>
+                    <div style="font-size: calc(16px * var(--fs)); font-weight: 700">{{d.who}}</div>
+                    <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">{{d.what}}</div>
+                  </div>
+                  <div style="font-size: calc(12px * var(--fs)); font-weight: 700; padding: 4px 10px; border-radius: 12px; background: {{d.chipBg}}; color: {{d.chipFg}}">{{d.status}}</div>
+                </button>
+              </sc-for>
+            </div>
+            <div style="background: var(--sel-bg); box-shadow: var(--shadow); border: 1px solid rgba(255,107,125,.45); backdrop-filter: blur(12px); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
+              <div style="font-size: calc(13px * var(--fs)); letter-spacing: 2px; color: var(--accent-ink); font-weight: 700">מבצע פעיל</div>
+              <div style="font-size: calc(20px * var(--fs)); font-weight: 800">[שם המבצע]</div>
+              <div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">[תיאור המבצע ותוקפו — מוגדר ע״י האדמין]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== TOP BAR (inner screens) ===== -->
+  <sc-if value="{{showBar}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; top: 0; right: 0; left: 0; height: 64px; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; background: var(--panel); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line)">
+      <button onClick="{{goHome}}" aria-label="חזרה למסך הבית" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11"></path><path d="M5 10 V20 H19 V10"></path></svg>
+        <img src="./assets/76a2d2f5b980882c19dc3aad09dbcae5.png" alt="קבוצת לובינסקי" style="height: 42px; width: auto; display: block; filter: var(--logo-filt)">
+      </button>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <button onClick="{{s.go}}" style="all: unset; cursor: {{s.cursor}}; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: {{s.bg}}; color: {{s.fg}}; font-size: calc(14px * var(--fs)); font-weight: 700; min-height: 28px">
+            <span style="width: 22px; height: 22px; border-radius: 11px; background: {{s.dotBg}}; color: {{s.dotFg}}; display: flex; align-items: center; justify-content: center; font-size: calc(12px * var(--fs)); font-weight: 800">{{s.mark}}</span>{{s.label}}
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center">
+      <button onClick="{{toggleA11y}}" aria-expanded="{{a11yOpen}}" aria-label="תפריט נגישות" style="all: unset; cursor: pointer; width: 40px; height: 40px; border-radius: 20px; background: #1F4E8C; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.8"></circle><path d="M5 8 L12 9.5 L19 8"></path><path d="M12 9.5 V14"></path><path d="M12 14 L8.5 21"></path><path d="M12 14 L15.5 21"></path></svg>
+      </button>
+      <button onClick="{{togglePresenter}}" aria-pressed="{{presenter}}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; border: 1px solid {{presBorder}}; background: {{presBg}}; color: {{presFg}}; font-size: calc(14px * var(--fs)); font-weight: 700; min-height: 28px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12 C5 6 9 4 12 4 C15 4 19 6 22 12 C19 18 15 20 12 20 C9 20 5 18 2 12 Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        {{presLabel}}
+      </button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STEP 1: PURPOSE ===== -->
+  <sc-if value="{{isPurpose}}" hint-placeholder-val="{{false}}">
+    <div class="fx-fade" style="position: absolute; inset: 64px 0 0 0; display: flex; flex-direction: column">
+      <div style="padding: 24px 40px 16px">
+        <div style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 1 מתוך 4</div>
+        <h1 style="margin: 4px 0 0; font-size: calc(40px * var(--fs)); font-weight: 800">למה ישמש הרכב?</h1>
+      </div>
+      <div style="flex: 1; padding: 0 40px 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <sc-for list="{{purposes}}" as="p" hint-placeholder-count="4">
+          <button class="tile" onClick="{{p.pick}}" style="all: unset; cursor: pointer; position: relative; overflow: hidden; border-radius: 14px; background: #1A1D1F">
+            <img src="{{p.bg}}" alt="" style="position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,9,10,.94) 0%, rgba(8,9,10,.72) 32%, rgba(8,9,10,0) 70%)"></div>
+            <div style="position: absolute; top: 12px; left: 12px; font-size: calc(11px * var(--fs)); font-weight: 700; color: #FFFFFF; background: rgba(10,12,13,.55); padding: 3px 9px; border-radius: 8px">הדמיה</div>
+            <div style="position: absolute; right: 24px; left: 24px; bottom: 20px; display: flex; flex-direction: column; gap: 4px; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0,0,0,.65)">
+              <div style="font-size: calc(30px * var(--fs)); font-weight: 800">{{p.name}}</div>
+              <div style="font-size: calc(16px * var(--fs)); color: #DADADA">{{p.desc}}</div>
+              <div style="font-size: calc(14px * var(--fs)); color: #FF6B7D; font-weight: 700; margin-top: 4px">{{p.count}} דגמים ←</div>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STEP 2a: MODELS ===== -->
+  <sc-if value="{{isModels}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0">
+      <img class="fx-zoom" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--bgfilt)">
+      <div class="fx-fade" style="position: absolute; inset: 0; background: linear-gradient(to left, var(--scrim-strong) 30%, var(--scrim-weak))"></div>
+      <div style="position: absolute; inset: 64px 0 0 0; padding: 20px 40px 36px; display: flex; flex-direction: column">
+        <button onClick="{{goPurpose}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(16px * var(--fs)); color: var(--ink2); padding: 10px 0">→ חזרה לבחירת ייעוד</button>
+        <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700; margin-top: 18px">שלב 2 מתוך 4</div>
+        <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(64px * var(--fs)); font-weight: 800; line-height: 1">{{cur.name}}</h1>
+        <div class="fx-wipe" style="width: 120px; height: 5px; background: {{accent}}; margin: 18px 0"></div>
+        <div class="fx-rise3" style="font-size: calc(20px * var(--fs)); color: var(--ink2); max-width: 520px">{{cur.pitch}}</div>
+        <div style="margin-top: auto; display: flex; gap: 16px; flex-wrap: wrap">
+          <sc-for list="{{curModels}}" as="m" hint-placeholder-count="3">
+            <button class="card fx-rise3" onClick="{{m.pick}}" style="all: unset; cursor: pointer; width: 300px; padding: 18px 20px; border-radius: 14px; background: var(--card-bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px">
+              <div style="font-size: calc(13px * var(--fs)); letter-spacing: 3px; color: var(--muted); font-weight: 700">{{m.brand}}</div>
+              <img src="{{m.img}}" alt="{{m.brand}} {{m.name}}" style="height: 132px; width: 100%; object-fit: contain; display: block; align-self: center; filter: drop-shadow(0 10px 14px rgba(0,0,0,.55))">
+              <div style="font-size: calc(30px * var(--fs)); font-weight: 800; letter-spacing: 1px">{{m.name}}</div>
+              <div style="font-size: calc(15px * var(--fs)); color: var(--ink2)">{{m.line}}</div>
+              <div style="font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--accent-ink); margin-top: 2px">צפו בדגם ←</div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STEP 2b: MODEL HERO ===== -->
+  <sc-if value="{{isHero}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0">
+      <img class="fx-zoom" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--bgfilt)">
+      <div class="fx-fade" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, var(--scrim-0) 0%, var(--scrim-strong) 75%)"></div>
+      <div style="position: absolute; inset: 64px 0 0 0; padding: 20px 40px 36px; display: flex; flex-direction: column">
+        <button onClick="{{goModels}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(16px * var(--fs)); color: var(--ink2); padding: 10px 0">→ חזרה ל{{cur.name}}</button>
+        <div style="flex: 1; display: flex; align-items: center; gap: 40px">
+          <div style="width: 440px; display: flex; flex-direction: column; gap: 10px">
+            <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{model.brand}} · {{cur.name}}</div>
+            <div class="fx-rise2" style="font-size: calc(92px * var(--fs)); font-weight: 800; line-height: .95; letter-spacing: 2px">{{model.name}}</div>
+            <div class="fx-wipe" style="width: 160px; height: 6px; background: {{accent}}"></div>
+            <div class="fx-rise3" style="font-size: calc(19px * var(--fs)); color: var(--ink2)">{{model.line}}</div>
+            <div class="fx-rise3" style="display: flex; gap: 24px; margin-top: 8px">
+              <div><div style="font-size: calc(26px * var(--fs)); font-weight: 800">[##]</div><div style="font-size: calc(13px * var(--fs)); color: var(--muted)">נפח מטען (מ״ק)</div></div>
+              <div><div style="font-size: calc(26px * var(--fs)); font-weight: 800">[###]</div><div style="font-size: calc(13px * var(--fs)); color: var(--muted)">משקל מותר (ק״ג)</div></div>
+              <div><div style="font-size: calc(26px * var(--fs)); font-weight: 800">[#]</div><div style="font-size: calc(13px * var(--fs)); color: var(--muted)">מקומות ישיבה</div></div>
+            </div>
+            <div class="fx-rise3" style="display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap">
+              <div style="font-size: calc(14px * var(--fs)); color: var(--muted); font-weight: 700; margin-left: 4px">רמת גימור</div>
+              <sc-for list="{{trims}}" as="t" hint-placeholder-count="3">
+                <button onClick="{{t.pick}}" style="all: unset; cursor: pointer; padding: 10px 16px; min-height: 24px; border-radius: 20px; font-size: calc(15px * var(--fs)); font-weight: 700; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.border}}">{{t.name}}</button>
+              </sc-for>
+            </div>
+            <div class="fx-rise3" style="display: flex; gap: 8px; align-items: center; margin-top: 4px">
+              <div style="font-size: calc(14px * var(--fs)); color: var(--muted); font-weight: 700; margin-left: 4px">צבע</div>
+              <sc-for list="{{colors}}" as="cl" hint-placeholder-count="6">
+                <button onClick="{{cl.pick}}" aria-label="{{cl.name}}" aria-pressed="{{cl.on}}" style="all: unset; cursor: pointer; width: 32px; height: 32px; border-radius: 16px; background: {{cl.hex}}; border: 2px solid var(--line); box-shadow: {{cl.ring}}"></button>
+              </sc-for>
+              <div style="font-size: calc(14px * var(--fs)); color: var(--ink); font-weight: 700; margin-right: 4px">{{colorName}}</div>
+            </div>
+            <div class="fx-rise3" style="font-size: calc(15px * var(--fs)); color: var(--ink2); margin-top: 4px">{{vehiclePriceLine}}</div>
+            <button class="fx-rise3" onClick="{{goPkgs}}" style="all: unset; cursor: pointer; margin-top: 10px; align-self: flex-start; background: {{accent}}; color: #FFFFFF; padding: 16px 28px; border-radius: 10px; font-size: calc(18px * var(--fs)); font-weight: 800">המשך לחבילות אבזור ←</button>
+          </div>
+          <div class="fx-slide" style="flex: 1; height: 440px; border-radius: 18px; background: radial-gradient(ellipse at center, var(--glass), transparent 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+            <img src="{{model.img}}" alt="{{model.brand}} {{model.name}}" style="width: 100%; max-width: 600px; max-height: 380px; object-fit: contain; height: auto; display: block; filter: drop-shadow(0 22px 26px rgba(0,0,0,.6))">
+            <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">{{colorNote}} · {{model.credit}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STEP 3: PACKAGES / BUILD ===== -->
+  <sc-if value="{{isPkgs}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0">
+      <img class="fx-fade" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--bgfilt)">
+      <div style="position: absolute; inset: 64px 0 0 0; display: flex">
+        <div style="flex: 1; min-width: 0; padding: 22px 32px 28px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end">
+            <div>
+              <div class="fx-rise" style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 3 מתוך 4 · {{model.brand}} {{model.name}}</div>
+              <h1 class="fx-rise2" style="margin: 4px 0 0; font-size: calc(38px * var(--fs)); font-weight: 800">חבילות אבזור ל{{cur.name}}</h1>
+            </div>
+            <div role="tablist" aria-label="סוג חבילה" style="display: flex; background: var(--glass); border: 1px solid var(--line); border-radius: 24px; padding: 4px">
+              <button role="tab" aria-selected="{{isReady}}" onClick="{{setReady}}" style="all: unset; cursor: pointer; padding: 10px 18px; border-radius: 20px; font-size: calc(15px * var(--fs)); font-weight: 700; background: {{tabReadyBg}}; color: {{tabReadyFg}}">חבילות מוכנות</button>
+              <button role="tab" aria-selected="{{isBuild}}" onClick="{{setBuild}}" style="all: unset; cursor: pointer; padding: 10px 18px; border-radius: 20px; font-size: calc(15px * var(--fs)); font-weight: 700; background: {{tabBuildBg}}; color: {{tabBuildFg}}">הרכבה עצמית</button>
+            </div>
+          </div>
+
+          <sc-if value="{{isReady}}" hint-placeholder-val="{{true}}">
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; min-height: 0">
+              <sc-for list="{{pkgs}}" as="k" hint-placeholder-count="3">
+                <button class="card fx-rise3" onClick="{{k.pick}}" style="all: unset; cursor: pointer; position: relative; border-radius: 16px; padding: 18px 18px 16px; background: {{k.bg}}; border: 2px solid {{k.border}}; display: flex; flex-direction: column; gap: 8px">
+                  <sc-if value="{{k.hot}}" hint-placeholder-val="{{false}}">
+                    <div style="position: absolute; top: -12px; right: 18px; z-index: 2; background: {{accent}}; color: #FFFFFF; font-size: calc(12px * var(--fs)); font-weight: 800; letter-spacing: 1px; padding: 4px 12px; border-radius: 12px">הכי נמכרת</div>
+                  </sc-if>
+                  <div style="position: relative; margin: -8px -6px 0; border-radius: 12px; overflow: hidden; background: var(--pkgimg)">
+                    <img src="{{k.img}}" alt="הדמיית רכב עם חבילת {{k.name}}" style="width: 100%; height: 128px; object-fit: cover; display: block">
+                    <div style="position: absolute; bottom: 6px; left: 8px; font-size: calc(11px * var(--fs)); font-weight: 700; color: var(--muted); background: var(--panel); padding: 2px 8px; border-radius: 8px">הדמיה</div>
+                  </div>
+                  <div style="font-size: calc(13px * var(--fs)); letter-spacing: 2px; color: var(--muted); font-weight: 700">{{k.tier}}</div>
+                  <div style="font-size: calc(26px * var(--fs)); font-weight: 800; line-height: 1.1">{{k.name}}</div>
+                  <div style="display: flex; flex-direction: column; gap: 1px; font-size: calc(14px * var(--fs)); color: var(--ink2)">
+                    <sc-for list="{{k.names}}" as="nm" hint-placeholder-count="4">
+                      <div>✓ {{nm}}</div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 2px">
+                    <div style="font-size: calc(14px * var(--fs)); color: var(--muted); text-decoration: line-through">{{k.subTxt}} ₪</div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline">
+                      <div style="font-size: calc(30px * var(--fs)); font-weight: 800">{{k.totTxt}} ₪</div>
+                      <div style="font-size: calc(14px * var(--fs)); font-weight: 800; color: var(--ok)">חיסכון {{k.disc}}%</div>
+                    </div>
+                  </div>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isBuild}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0">
+              <div style="font-size: calc(15px * var(--fs)); color: var(--ink2)">כל אביזר נוסף מגדיל את ההנחה. מוצגים רק פריטים שמתאימים ל-{{model.name}}.</div>
+              <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+                <sc-for list="{{accs}}" as="a" hint-placeholder-count="9">
+                  <button class="acc" onClick="{{a.toggle}}" aria-pressed="{{a.on}}" style="all: unset; cursor: pointer; position: relative; border-radius: 14px; padding: 14px 16px; background: {{a.bg}}; border: 2px solid {{a.border}}; display: flex; align-items: center; gap: 14px">
+                    <img src="{{a.icon}}" alt="" style="width: 44px; height: 44px; flex: none; display: block; filter: var(--iconfilt)">
+                    <div style="flex: 1; min-width: 0">
+                      <div style="font-size: calc(17px * var(--fs)); font-weight: 700">{{a.name}}</div>
+                      <div style="font-size: calc(14px * var(--fs)); color: var(--muted)">{{a.priceTxt}} ₪ · כולל התקנה</div>
+                    </div>
+                    <span style="width: 30px; height: 30px; border-radius: 15px; flex: none; background: {{a.dot}}; color: {{a.dotFg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; border: 1px solid var(--line)">{{a.mark}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- side panel -->
+        <div class="fx-slide" style="width: 320px; background: var(--panel); backdrop-filter: blur(16px); border-right: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: calc(18px * var(--fs)); font-weight: 800">העסקה שלכם</div>
+          <img src="{{model.img}}" alt="" style="height: 110px; width: 100%; object-fit: contain; display: block; align-self: center">
+          <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs))"><span>{{model.brand}} {{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
+          <div style="background: var(--panel-strong); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <span style="font-size: calc(14px * var(--fs)); color: var(--muted)">{{discLabel}}</span>
+              <span style="font-size: calc(38px * var(--fs)); font-weight: 800; color: var(--accent-ink)">{{pct}}%</span>
+            </div>
+            <div style="height: 8px; background: var(--glass2); border-radius: 4px"><div class="bar" style="height: 8px; width: {{barW}}; background: {{accent}}; border-radius: 4px"></div></div>
+            <div style="font-size: calc(14px * var(--fs)); color: var(--ink2)">{{nudge}}</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs))"><span>{{count}} אביזרים</span><span>{{subTxt}} ₪</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs)); color: var(--ok); font-weight: 700"><span>הנחה על האבזור</span><span>−{{saveTxt}} ₪</span></div>
+          <div style="border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline">
+            <span style="font-weight: 700">סה״כ אבזור</span><span style="font-size: calc(28px * var(--fs)); font-weight: 800">{{totTxt}} ₪</span>
+          </div>
+          <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">מחירי האבזור להמחשה בלבד.</div>
+          <button onClick="{{goSummary}}" style="all: unset; cursor: pointer; margin-top: auto; text-align: center; background: {{accent}}; color: #FFFFFF; padding: 15px; border-radius: 10px; font-size: calc(17px * var(--fs)); font-weight: 800">המשך לסיכום ←</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STEP 4: SUMMARY ===== -->
+  <sc-if value="{{isSummary}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0">
+      <img class="fx-fade" src="{{cur.bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--bgfilt)">
+      <div style="position: absolute; inset: 64px 0 0 0; padding: 18px 28px 22px; display: flex; gap: 20px">
+
+        <!-- right panel: deal + customer + actions -->
+        <div class="fx-rise" style="width: 430px; flex: none; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-left: 4px">
+          <div>
+            <div style="font-size: calc(14px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">שלב 4 מתוך 4</div>
+            <h1 style="margin: 2px 0 0; font-size: calc(32px * var(--fs)); font-weight: 800">סיכום והצעת מחיר</h1>
+          </div>
+
+          <div style="background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px">
+            <div style="display: flex; justify-content: space-between; font-size: calc(15px * var(--fs)); font-weight: 700"><span>{{model.brand}} {{model.name}} · {{trimName}}</span><span>{{vehiclePrice}}</span></div>
+            <div style="font-size: calc(13px * var(--fs)); color: var(--muted)">צבע: {{colorName}} · {{pkgLabel}}</div>
+            <sc-for list="{{chosen}}" as="c" hint-placeholder-count="4">
+              <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--ink2)"><span>{{c.name}}</span><span>{{c.priceTxt}} ₪</span></div>
+            </sc-for>
+            <div style="display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--ok); font-weight: 700"><span>הנחת אבזור ({{pct}}%)</span><span>−{{saveTxt}} ₪</span></div>
+            <div style="border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; display: flex; justify-content: space-between; align-items: baseline">
+              <span style="font-weight: 700">סה״כ כולל מע״מ</span><span style="font-size: calc(24px * var(--fs)); font-weight: 800">[רכב] + {{totTxt}} ₪</span>
+            </div>
+            <div style="font-size: calc(12px * var(--fs)); color: var(--muted)">ההצעה בתוקף [##] ימים · מחירי האבזור להמחשה בלבד</div>
+          </div>
+
+          <sc-if value="{{showInternal}}" hint-placeholder-val="{{true}}">
+            <div style="border: 1px dashed var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+              <div>
+                <div style="font-size: calc(13px * var(--fs)); font-weight: 800; color: var(--warn)">פנימי — לא מוצג ללקוח</div>
+                <div style="font-size: calc(13px * var(--fs)); color: var(--ink2)">רווח: [סכום] · תקרת הנחה: [##]% · נוצלו {{pct}}%</div>
+              </div>
+              <button onClick="{{togglePresenter}}" style="all: unset; cursor: pointer; font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--warn); padding: 10px 2px">הסתר</button>
+            </div>
+          </sc-if>
+
+          <div style="background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(16px); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <div style="font-size: calc(17px * var(--fs)); font-weight: 800">פרטי הלקוח</div>
+              <div role="radiogroup" aria-label="סוג לקוח" style="display: flex; background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 3px">
+                <button role="radio" aria-checked="{{isPrivate}}" onClick="{{setPrivate}}" style="all: unset; cursor: pointer; padding: 8px 14px; border-radius: 16px; font-size: calc(14px * var(--fs)); font-weight: 700; background: {{privBg}}; color: {{privFg}}">לקוח פרטי</button>
+                <button role="radio" aria-checked="{{isBusiness}}" onClick="{{setBusiness}}" style="all: unset; cursor: pointer; padding: 8px 14px; border-radius: 16px; font-size: calc(14px * var(--fs)); font-weight: 700; background: {{bizBg}}; color: {{bizFg}}">לקוח עסקי</button>
+              </div>
+            </div>
+
+            <sc-if value="{{isPrivate}}" hint-placeholder-val="{{true}}">
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted); grid-column: span 2">שם מלא<input type="text" autocomplete="name" placeholder="[שם פרטי ומשפחה]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">ת.ז.<input type="text" inputmode="numeric" maxlength="9" placeholder="[9 ספרות]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">טלפון נייד<input type="tel" autocomplete="tel" placeholder="[05X-XXXXXXX]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+              </div>
+            </sc-if>
+            <sc-if value="{{isBusiness}}" hint-placeholder-val="{{false}}">
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">שם החברה<input type="text" autocomplete="organization" placeholder="[שם העסק]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">ח.פ. / ע.מ.<input type="text" inputmode="numeric" maxlength="9" placeholder="[9 ספרות]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">איש קשר<input type="text" autocomplete="name" placeholder="[שם]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">טלפון<input type="tel" autocomplete="tel" placeholder="[05X-XXXXXXX]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+              </div>
+            </sc-if>
+
+            <button onClick="{{toggleMore}}" aria-expanded="{{more}}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--accent-ink); padding: 6px 0">{{moreLabel}}</button>
+
+            <sc-if value="{{more}}" hint-placeholder-val="{{false}}">
+              <div class="fx-fade" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted); grid-column: span 2">כתובת (רחוב ומספר)<input type="text" autocomplete="street-address" placeholder="[רחוב, מספר, דירה]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">עיר / יישוב<input type="text" autocomplete="address-level2" placeholder="[עיר]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">מיקוד<input type="text" inputmode="numeric" autocomplete="postal-code" placeholder="[7 ספרות]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">טלפון נוסף<input type="tel" placeholder="[טלפון נוסף]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">טלפון במשרד / בבית<input type="tel" placeholder="[0X-XXXXXXX]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted); grid-column: span 2">מייל<input type="email" autocomplete="email" placeholder="[name@example.com]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; direction: ltr; text-align: right"></label>
+                <sc-if value="{{isBusiness}}" hint-placeholder-val="{{false}}">
+                  <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">תפקיד איש הקשר<input type="text" placeholder="[למשל: מנהל צי]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px"></label>
+                  <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted)">גודל צי הרכב<input type="text" inputmode="numeric" placeholder="[מספר רכבים]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px"></label>
+                </sc-if>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: calc(12px * var(--fs)); color: var(--muted); grid-column: span 2">הערות<textarea rows="2" placeholder="[הערות לעסקה]" style="font: inherit; font-size: calc(15px * var(--fs)); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; resize: vertical"></textarea></label>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <button onClick="{{markSent}}" style="all: unset; cursor: pointer; text-align: center; background: var(--glass); border: 1px solid var(--line); padding: 12px 6px; border-radius: 10px; font-size: calc(14px * var(--fs)); font-weight: 700">הפקת PDF</button>
+            <button onClick="{{markSent}}" style="all: unset; cursor: pointer; text-align: center; background: var(--glass); border: 1px solid var(--line); padding: 12px 6px; border-radius: 10px; font-size: calc(14px * var(--fs)); font-weight: 700">שליחה בוואטסאפ</button>
+            <button onClick="{{markSent}}" style="all: unset; cursor: pointer; text-align: center; background: var(--glass); border: 1px solid var(--line); padding: 12px 6px; border-radius: 10px; font-size: calc(14px * var(--fs)); font-weight: 700">חתימה על המסך</button>
+            <button onClick="{{goHome}}" style="all: unset; cursor: pointer; text-align: center; background: var(--glass); border: 1px solid var(--line); padding: 12px 6px; border-radius: 10px; font-size: calc(14px * var(--fs)); font-weight: 700">שמירה לפולואפ</button>
+          </div>
+          <button onClick="{{markSent}}" style="all: unset; cursor: pointer; text-align: center; background: {{accent}}; color: #FFFFFF; padding: 15px; border-radius: 10px; font-size: calc(17px * var(--fs)); font-weight: 800">שליחה לבק-אופיס לביצוע ←</button>
+          <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+            <div class="fx-rise" role="status" style="background: var(--ok-bg); border: 1px solid var(--ok); border-radius: 12px; padding: 10px 14px; font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--ok)">✓ ההצעה נשמרה ונשלחה (הדמיה)</div>
+          </sc-if>
+        </div>
+
+        <!-- 3D stage -->
+        <div class="fx-slide" style="flex: 1; min-width: 0; position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 62%, var(--stage1) 0%, var(--stage2) 70%)">
+          <canvas ref="{{setCanvas}}" role="img" aria-label="מודל תלת-מימד של {{model.name}} בצבע {{colorName}}. אביזרים מותקנים: {{chosenNames}}. גררו כדי לסובב." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab"></canvas>
+          <canvas ref="{{setOverlay}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
+          <div style="position: absolute; top: 18px; right: 20px; left: 20px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none">
+            <div>
+              <div style="font-size: calc(13px * var(--fs)); letter-spacing: 3px; color: var(--accent-ink); font-weight: 700">{{model.brand}} · {{cur.name}}</div>
+              <div style="font-size: calc(46px * var(--fs)); font-weight: 800; line-height: 1; letter-spacing: 1px">{{model.name}}</div>
+              <div style="font-size: calc(14px * var(--fs)); color: var(--ink2); margin-top: 4px">{{trimName}} · {{pkgLabel}}</div>
+            </div>
+            <div style="text-align: left; font-size: calc(12px * var(--fs)); color: var(--muted); background: var(--panel); border-radius: 10px; padding: 6px 10px; direction: rtl">
+              <div style="font-weight: 700; color: var(--ink)">מידות לפי היצרן</div>
+              <div style="direction: ltr; text-align: right">{{dimsTxt}} מ״מ</div>
+            </div>
+          </div>
+          <sc-if value="{{noWebgl}}" hint-placeholder-val="{{false}}">
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px">
+              <img src="{{model.img}}" alt="" style="width: 60%; height: auto; display: block">
+              <div style="font-size: calc(14px * var(--fs)); color: var(--muted)">תצוגת תלת-מימד אינה זמינה במכשיר הזה</div>
+            </div>
+          </sc-if>
+          <div style="position: absolute; right: 16px; left: 16px; bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+            <div style="display: flex; flex-direction: column; gap: 6px; background: var(--panel); backdrop-filter: blur(10px); border-radius: 14px; padding: 10px 12px">
+              <div style="font-size: calc(12px * var(--fs)); color: var(--muted); font-weight: 700">צבע: <span style="color: var(--ink)">{{colorName}}</span></div>
+              <div style="display: flex; gap: 8px">
+                <sc-for list="{{colors}}" as="cl" hint-placeholder-count="6">
+                  <button onClick="{{cl.pick}}" aria-label="{{cl.name}}" aria-pressed="{{cl.on}}" style="all: unset; cursor: pointer; width: 30px; height: 30px; border-radius: 15px; background: {{cl.hex}}; border: 2px solid var(--line); box-shadow: {{cl.ring}}"></button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <div style="font-size: calc(12px * var(--fs)); color: var(--muted); max-width: 190px; text-align: left">גררו לסיבוב · מודל להמחשה לפי מידות היצרן</div>
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+                <sc-if value="{{showInnerHint}}" hint-placeholder-val="{{false}}">
+                  <div style="font-size: calc(12px * var(--fs)); color: var(--warn); background: var(--panel); padding: 4px 10px; border-radius: 10px">{{innerCount}} אביזרים מותקנים בתוך הרכב — עברו ל"מבט פנימי"</div>
+                </sc-if>
+                <button onClick="{{toggleCallouts}}" aria-pressed="{{calloutsOn}}" style="all: unset; cursor: pointer; padding: 8px 14px; border-radius: 18px; font-size: calc(13px * var(--fs)); font-weight: 700; background: {{calloutsBg}}; color: {{calloutsFg}}; border: 1px solid var(--line)">סימון מיקום האביזרים</button>
+                <div role="radiogroup" aria-label="תצוגת המעטפת" style="display: flex; background: var(--panel); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 22px; padding: 3px">
+                  <button role="radio" aria-checked="{{solidOn}}" onClick="{{setSolid}}" style="all: unset; cursor: pointer; padding: 9px 14px; border-radius: 18px; font-size: calc(14px * var(--fs)); font-weight: 700; background: {{solidBg}}; color: {{solidFg}}">מעטפת בצבע</button>
+                  <button role="radio" aria-checked="{{xrayOn}}" onClick="{{setXray}}" style="all: unset; cursor: pointer; padding: 9px 14px; border-radius: 18px; font-size: calc(14px * var(--fs)); font-weight: 700; background: {{xrayBg2}}; color: {{xrayFg}}">מבט פנימי</button>
+                </div>
+              </div>
+              <button onClick="{{resetView}}" aria-label="איפוס זווית צפייה" style="all: unset; cursor: pointer; width: 42px; height: 42px; border-radius: 21px; background: var(--glass); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 a9 9 0 1 0 3 -6.7"></path><path d="M3 4 V9 H8"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== ACCESSIBILITY ===== -->
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+<button onClick="{{toggleA11y}}" aria-expanded="{{a11yOpen}}" aria-label="תפריט נגישות" style="all: unset; cursor: pointer; position: absolute; left: 18px; bottom: 18px; z-index: 40; width: 52px; height: 52px; border-radius: 26px; background: #1F4E8C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow)">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.8"></circle><path d="M5 8 L12 9.5 L19 8"></path><path d="M12 9.5 V14"></path><path d="M12 14 L8.5 21"></path><path d="M12 14 L15.5 21"></path></svg>
+  </button>
+  </sc-if>
+  <sc-if value="{{a11yOpen}}" hint-placeholder-val="{{false}}">
+    <div role="dialog" aria-label="הגדרות נגישות" class="fx-rise" style="position: absolute; left: 18px; top: {{a11yTop}}; bottom: {{a11yBottom}}; z-index: 40; width: 310px; background: var(--panel-strong); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px">
+        <div style="font-size: calc(18px * var(--fs)); font-weight: 800">נגישות</div>
+        <button onClick="{{toggleA11y}}" aria-label="סגירת תפריט הנגישות" style="all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: var(--glass2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18"></path><path d="M18 6 L6 18"></path></svg>
+        </button>
+      </div>
+      <sc-for list="{{a11yToggles}}" as="o" hint-placeholder-count="5">
+        <div class="acc-row" style="border-top: 1px solid var(--line)">
+          <span style="font-size: calc(15px * var(--fs)); font-weight: 600">{{o.label}}</span>
+          <button role="switch" aria-checked="{{o.on}}" aria-label="{{o.label}}" onClick="{{o.toggle}}" style="all: unset; cursor: pointer; width: 46px; height: 26px; border-radius: 13px; background: {{o.track}}; position: relative; flex: none; border: 1px solid var(--line)">
+            <span style="position: absolute; top: 3px; {{o.side}}: 3px; width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.35)"></span>
+          </button>
+        </div>
+      </sc-for>
+      <div class="acc-row" style="border-top: 1px solid var(--line)">
+        <span style="font-size: calc(15px * var(--fs)); font-weight: 600">גודל טקסט</span>
+        <div role="radiogroup" aria-label="גודל טקסט" style="display: flex; gap: 4px">
+          <sc-for list="{{fsOpts}}" as="f" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{f.on}}" aria-label="{{f.aria}}" onClick="{{f.pick}}" style="all: unset; cursor: pointer; min-width: 38px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: {{f.size}}; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid var(--line)">א</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px">
+        <button onClick="{{resetA11y}}" style="all: unset; cursor: pointer; font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--accent-ink); padding: 8px 0">איפוס הגדרות</button>
+        <a href="#accessibility-statement" style="font-size: calc(13px * var(--fs)); font-weight: 700">הצהרת נגישות</a>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D6172F","options":["#D6172F","#E8364F","#B0122A"]},"start":{"editor":"enum","default":"home","options":["home","purpose","models","hero","pkgs","build","summary"]},"step":{"editor":"int","default":3,"min":0,"max":20,"unit":"%","section":"הנחת הרכבה עצמית"},"from":{"editor":"int","default":2,"min":1,"max":6,"section":"הנחת הרכבה עצמית"},"cap":{"editor":"int","default":15,"min":0,"max":50,"unit":"%","section":"הנחת הרכבה עצמית"},"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const st = (p && p.start) || 'home';
+    this.state = {
+      screen: st === 'build' ? 'pkgs' : st,
+      mode: st === 'build' ? 'build' : 'ready',
+      pid: 'service', mid: 'JUMPY', trim: 0, pkg: 1,
+      sel: { shelves: true, floor: true, led: true },
+      presenter: false, sent: false,
+      theme: 'light', hc: false, fsLevel: 1, noMotion: false, hlLinks: false, readable: false, a11yOpen: false,
+      color: 0, custType: 'private', more: false, xray: true, callouts: true, noWebgl: false
+    };
+    this.viewer = null;
+    this._ov = null;
+    this.setOverlay = (el) => { this._ov = el; if (this.viewer) this.viewer.setOverlay(el); };
+    this.setCanvas = (el) => {
+      if (el && !this.viewer) {
+        const T = window.THREE;
+        if (!T) { this.setState({ noWebgl: true }); return; }
+        try { this.viewer = this.createViewer(T, el); this.viewer.setOverlay(this._ov); if (this._spec) this.viewer.set(this._spec); }
+        catch (e) { this.viewer = null; this.setState({ noWebgl: true }); }
+      } else if (!el && this.viewer) {
+        this.viewer.dispose(); this.viewer = null;
+      }
+    };
+  }
+  componentDidUpdate() { if (this.viewer && this._spec) this.viewer.set(this._spec); }
+  componentWillUnmount() { if (this.viewer) { this.viewer.dispose(); this.viewer = null; } }
+  createViewer(T, canvas) {
+  var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  var scene = new T.Scene();
+  var camera = new T.PerspectiveCamera(30, 1, 0.1, 100);
+
+  // studio reflections (built from a simple scene, no files)
+  var envScene = new T.Scene();
+  var room = new T.Mesh(new T.BoxGeometry(30, 14, 30), new T.MeshBasicMaterial({ color: 0x1b1e21, side: T.BackSide }));
+  room.position.y = 5; envScene.add(room);
+  function softbox(w, h, x, y, z, ry, rx, c) {
+    var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c || 0xffffff, side: T.DoubleSide }));
+    m.position.set(x, y, z); m.rotation.y = ry || 0; m.rotation.x = rx || 0; envScene.add(m);
+  }
+  softbox(16, 3, 0, 11, 0, 0, Math.PI / 2, 0xffffff);
+  softbox(10, 5, -14, 5, 0, Math.PI / 2, 0, 0xdfe6ee);
+  softbox(10, 5, 14, 5, 0, -Math.PI / 2, 0, 0xf2e6dc);
+  softbox(6, 3, 0, 3, 14, Math.PI, 0, 0xffd9dd);
+  var pmrem = new T.PMREMGenerator(renderer);
+  var envRT = pmrem.fromScene(envScene, 0.04);
+  scene.environment = envRT.texture;
+
+  scene.add(new T.HemisphereLight(0xdfe8ff, 0x202020, 0.5));
+  var key = new T.DirectionalLight(0xffffff, 1.6);
+  key.position.set(5, 9, 6); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.left = -6; key.shadow.camera.right = 6; key.shadow.camera.top = 6; key.shadow.camera.bottom = -6;
+  key.shadow.radius = 6; key.shadow.bias = -0.0005;
+  scene.add(key);
+  var rim = new T.DirectionalLight(0xff8a98, 0.6); rim.position.set(-6, 3, -6); scene.add(rim);
+
+  var ground = new T.Mesh(new T.CircleGeometry(6, 64), new T.ShadowMaterial({ opacity: 0.45 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  var disc = new T.Mesh(new T.RingGeometry(3.2, 3.26, 96), new T.MeshBasicMaterial({ color: 0xd6172f, transparent: true, opacity: 0.55 }));
+  disc.rotation.x = -Math.PI / 2; disc.position.y = 0.002; scene.add(disc);
+
+  var holder = new T.Group(); scene.add(holder);
+  var state = { yaw: -0.6, pitch: 0.18, dist: 9, auto: true, target: new T.Vector3(0, 0.9, 0) };
+  var mats = {};
+  var built = null, cur = {};
+
+  function M(c, o) { o = o || {}; o.color = c; return new T.MeshStandardMaterial(o); }
+  function mesh(g, m, cast) { var x = new T.Mesh(g, m); x.castShadow = cast !== false; x.receiveShadow = true; return x; }
+  function box(w, h, d, m, x, y, z) { var b = mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; }
+
+  function build(spec) {
+    if (built) { holder.remove(built); built.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }
+    var g = new T.Group();
+    var L = spec.L, W = spec.W, H = spec.H, WB = spec.WB, FO = spec.FO, r = spec.r;
+    var gc = 0.17, hoodH = spec.hoodH, nose = spec.nose, ws = spec.ws;
+    var bev = 0.06;
+    var paint = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.45, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 1.1 });
+    mats.paint = paint;
+    var dark = M(0x1d2023, { roughness: 0.7 });
+    var plastic = M(0x2a2e32, { roughness: 0.8 });
+    var glass = new T.MeshPhysicalMaterial({ color: 0x0d1418, metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.82, envMapIntensity: 1.4 });
+    mats.glass = glass;
+    var chrome = M(0xc9ced3, { metalness: 0.9, roughness: 0.25 });
+
+    // ---- body: lofted shell from real dimensions + a side/plan silhouette
+    var x1 = FO, x2 = FO + WB, ar = r + 0.06;
+    var P = spec.prof || {};
+    var hw0 = W / 2;
+    function interp(pts, x) {
+      // monotone cubic (Fritsch–Carlson) through [x,y] points
+      var n = pts.length;
+      if (x <= pts[0][0]) return pts[0][1];
+      if (x >= pts[n - 1][0]) return pts[n - 1][1];
+      var i = 0; while (x > pts[i + 1][0]) i++;
+      var d = [], m = [];
+      for (var k = 0; k < n - 1; k++) d[k] = (pts[k + 1][1] - pts[k][1]) / (pts[k + 1][0] - pts[k][0]);
+      m[0] = d[0]; m[n - 1] = d[n - 2];
+      for (k = 1; k < n - 1; k++) m[k] = d[k - 1] * d[k] <= 0 ? 0 : (d[k - 1] + d[k]) / 2;
+      for (k = 0; k < n - 1; k++) {
+        if (d[k] === 0) { m[k] = 0; m[k + 1] = 0; continue; }
+        var a = m[k] / d[k], b = m[k + 1] / d[k], s2 = a * a + b * b;
+        if (s2 > 9) { var tt = 3 / Math.sqrt(s2); m[k] = tt * a * d[k]; m[k + 1] = tt * b * d[k]; }
+      }
+      var h = pts[i + 1][0] - pts[i][0], t = (x - pts[i][0]) / h, t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * pts[i][1] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * pts[i + 1][1] + (t3 - t2) * h * m[i + 1];
+    }
+    // default silhouette derived from the coarse params
+    var topPts = P.top || [[0, 0.58], [0.04, hoodH - 0.12], [0.22, hoodH - 0.02], [nose, hoodH + 0.08], [nose + ws * 0.92, H - 0.03], [nose + ws + 0.3, H], [L - 0.15, H], [L, H - 0.05]];
+    var botPts = P.bot || [[0, 0.3], [0.25, gc + 0.03], [L - 0.3, gc + 0.03], [L, 0.36]];
+    var planPts = P.plan || [[0, hw0 * 0.68], [0.12, hw0 * 0.86], [0.5, hw0 * 0.97], [0.9, hw0], [L - 0.2, hw0], [L, hw0 * 0.95]];
+    var belt = P.belt || (hoodH + 0.14);
+    var roofK = P.roofK || 0.9;           // roof half-width as share of body half-width
+    var rr = P.rr || 0.13, rb = 0.07;
+    function yTop(x) { return interp(topPts, x); }
+    function yBot(x) {
+      var y = interp(botPts, x);
+      [x1, x2].forEach(function (xw) { var dx = x - xw; if (Math.abs(dx) < ar) y = Math.max(y, r + Math.sqrt(ar * ar - dx * dx) * 0.98); });
+      return y;
+    }
+    function hwAt(x) { return interp(planPts, x); }
+    function taper(x, y) {
+      var yt = yTop(x), b = Math.min(belt, yt - 0.05);
+      if (y <= b) return 1 - 0.015 * Math.pow((b - y) / Math.max(0.3, b), 2);
+      var u = (y - b) / Math.max(0.05, yt - b);
+      return 1 - (1 - roofK) * u;
+    }
+    function surfZ(x, y) { return hwAt(x) * taper(x, y); }
+    // section ring at x: list of [z, y] from bottom centre round the right side to the roof centre
+    // side rows at fixed absolute heights so material borders run straight
+    var wsTopY = P.wsTop || (H - 0.03);
+    var winTop0 = P.winTop || (H - 0.1), winBot0 = belt + 0.02;
+    var G = [];
+    for (var gy = 0.12; gy < H + 0.02; gy += 0.025) G.push(gy);
+    [winTop0, winBot0, belt, wsTopY, hoodH - 0.2, hoodH - 0.03, hoodH - 0.42, hoodH - 0.36, 0.5, 0.6, 0.62, 0.75, 1.25, 0.65, 1.45].forEach(function (b) { G.push(b); });
+    (P.rows || []).forEach(function (b) { G.push(b); });
+    G.sort(function (a, b) { return a - b; });
+    function ring(x) {
+      var yt = yTop(x), yb = yBot(x), hw = hwAt(x);
+      var hgt = yt - yb, r1 = Math.min(rb, hgt * 0.2), r2 = Math.min(rr, hgt * 0.3);
+      var pts = [];
+      pts.push([0, yb], [hw * 0.5, yb]);
+      for (var i = 0; i <= 3; i++) { var a = -Math.PI / 2 + i * Math.PI / 6; pts.push([hw - r1 + r1 * Math.cos(a), yb + r1 + r1 * Math.sin(a)]); }
+      var lo = yb + r1, hi = yt - r2;
+      for (i = 0; i < G.length; i++) {
+        var y = Math.max(lo, Math.min(hi, G[i]));
+        pts.push([surfZ(x, y), y]);
+      }
+      var zr = surfZ(x, hi) - r2;
+      for (i = 1; i <= 4; i++) { var b2 = i * Math.PI / 8; pts.push([zr + r2 * Math.cos(b2), hi + r2 * Math.sin(b2)]); }
+      pts.push([zr * 0.5, yt], [0, yt]);
+      return pts;
+    }
+    var NS = Math.ceil(L / 0.015), half = ring(0).length, ringN = half * 2 - 2;
+    var pos = [], idx = { paint: [], plastic: [], glass: [], dark: [], lamp: [], tail: [] };
+    function pushRing(x) {
+      var h1 = ring(x);
+      // right side (z>0), then left side mirrored (skip duplicated centre points)
+      for (var i = 0; i < half; i++) pos.push(x, h1[i][1], h1[i][0]);
+      for (i = half - 2; i >= 1; i--) pos.push(x, h1[i][1], -h1[i][0]);
+    }
+    for (var si = 0; si <= NS; si++) pushRing(L * si / NS);
+    // classify a face by its centre
+    var cabX = nose + ws + spec.cabLen;
+    var hoodBaseY = yTop(nose);
+    function aPillar(y) { return nose + ws * Math.max(0, (y - hoodBaseY)) / Math.max(0.1, (wsTopY - hoodBaseY)); }
+    var winTop = winTop0, winBot = winBot0;
+    function region(cx, cy, cz, nx, ny, nz) {
+      var az = Math.abs(cz), hw = hwAt(cx);
+      // glass
+      if (Math.abs(nz) < 0.75 && nx < -0.25 && cy > hoodBaseY + 0.07 && cy < wsTopY - 0.04 && az < hw * 0.86 && cx < nose + ws + 0.1) return 'glass';
+      if (Math.abs(nz) > 0.55 && cy > winBot && cy < winTop) {
+        if (cx > aPillar(cy) + 0.1 && cx < cabX - 0.03) return 'glass';
+        if (spec.pass) {
+          var n = spec.pass, x0 = cabX + 0.08, x9 = L - 0.22, w = (x9 - x0 - (n - 1) * 0.08) / n;
+          for (var q = 0; q < n; q++) { var a0 = x0 + q * (w + 0.08); if (cx > a0 && cx < a0 + w) return 'glass'; }
+        }
+      }
+      if (spec.pass && nx > 0.6 && cy > winBot && cy < winTop && az < hw * 0.78) return 'glass';
+      // lights
+      if (cx < 0.3 && cy > hoodH - 0.19 && cy < hoodH - 0.04 && az > hw * 0.5 && az < hw * 0.97) return 'lamp';
+      if (nx > 0.5 && az > hw * 0.8 && cy > (spec.big ? 0.65 : 0.75) && cy < (spec.big ? 1.45 : 1.25)) return 'tail';
+      // grille
+      if (cx < 0.14 && cy > hoodH - 0.42 && cy < hoodH - 0.21 && az < hw * 0.62) return 'dark';
+      // bumpers + lower cladding
+      if (ny < -0.7) return 'dark';
+      if (cx < 0.32 && cy < hoodH - 0.36) return 'plastic';
+      if (cx > L - 0.28 && cy < 0.62) return 'plastic';
+      if (cy < interp(botPts, cx) + 0.13 && ny > -0.9) return 'plastic';
+      if (Math.abs(nz) > 0.7 && cy > 0.5 && cy < 0.6 && cx > 0.4 && cx < L - 0.3 && !(Math.abs(cx - x1) < ar || Math.abs(cx - x2) < ar)) return 'plastic';
+      return 'paint';
+    }
+    var vA = new T.Vector3(), vB = new T.Vector3(), vC = new T.Vector3(), e1 = new T.Vector3(), e2 = new T.Vector3();
+    function V(i, v) { return v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); }
+    function tri(a, b, c, force) {
+      V(a, vA); V(b, vB); V(c, vC);
+      e1.subVectors(vB, vA); e2.subVectors(vC, vA); e1.cross(e2);
+      if (e1.lengthSq() < 1e-12) return;
+      e1.normalize();
+      var reg = force || region((vA.x + vB.x + vC.x) / 3, (vA.y + vB.y + vC.y) / 3, (vA.z + vB.z + vC.z) / 3, e1.x, e1.y, e1.z);
+      idx[reg].push(a, b, c);
+    }
+    for (si = 0; si < NS; si++) {
+      for (var j = 0; j < ringN; j++) {
+        var a = si * ringN + j, b = si * ringN + (j + 1) % ringN, c = (si + 1) * ringN + j, d = (si + 1) * ringN + (j + 1) % ringN;
+        tri(a, c, b); tri(b, c, d);
+      }
+    }
+    // end caps (fan around the section centroid)
+    [0, NS].forEach(function (s, e) {
+      var base = s * ringN, cx = 0, cy = 0;
+      for (var k = 0; k < ringN; k++) { cy += pos[(base + k) * 3 + 1]; }
+      cy /= ringN; var ci = pos.length / 3; pos.push(s === 0 ? 0 : L, cy, 0);
+      for (k = 0; k < ringN; k++) { var p0 = base + k, p1 = base + (k + 1) % ringN; if (e === 0) tri(ci, p0, p1, 'plastic'); else tri(ci, p1, p0, 'paint'); }
+    });
+    var bg = new T.BufferGeometry();
+    bg.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    var order = ['paint', 'plastic', 'glass', 'dark', 'lamp', 'tail'], all = [], start = 0;
+    var lampM = M(0x8d99a6, { emissive: 0xcfe0ff, emissiveIntensity: 0.35, roughness: 0.08, metalness: 0.6 });
+    var tailM = M(0xb3101e, { emissive: 0x9a0d18, emissiveIntensity: 0.8, roughness: 0.3 });
+    var clad = M(0x232629, { roughness: 0.85 });
+    var matList = [paint, clad, glass, dark, lampM, tailM];
+    order.forEach(function (k, mi) { all = all.concat(idx[k]); bg.addGroup(start, idx[k].length, mi); start += idx[k].length; });
+    bg.setIndex(all);
+        bg.computeVertexNormals();
+    var body = new T.Mesh(bg, matList); body.castShadow = true; body.receiveShadow = true;
+    g.add(body);
+    mats.shell = [paint, clad, dark];
+
+    var cab = cabX, top = winTop;
+    // mirrors, handles, seams placed on the surface
+    var seam = M(0x0a0b0c, { roughness: 0.9 });
+    [1, -1].forEach(function (sd) {
+      var my = belt + 0.08, mx = aPillar(my) + 0.06;
+      g.add(box(0.1, 0.2, 0.2, plastic, mx, my, sd * (surfZ(mx, my) + 0.1)));
+      g.add(box(0.04, 0.05, 0.12, plastic, mx + 0.02, my - 0.08, sd * (surfZ(mx, my) + 0.02)));
+      var sy = (winTop + gc + 0.3) / 2;
+      g.add(box(0.012, winTop - gc - 0.35, 0.01, seam, cab + 0.02, sy, sd * (surfZ(cab, sy) + 0.004)));
+      if (!spec.pass) {
+        var sx = cab + spec.slide;
+        g.add(box(0.012, H - gc - 0.4, 0.01, seam, sx, (H + gc) / 2 - 0.05, sd * (surfZ(sx, 1.0) + 0.004)));
+        g.add(box(L - sx - 0.25, 0.008, 0.01, seam, (sx + L - 0.25) / 2, H - 0.25, sd * (surfZ(sx + 0.5, H - 0.25) + 0.004)));
+      }
+      g.add(box(0.16, 0.035, 0.03, plastic, cab - 0.25, belt - 0.1, sd * (surfZ(cab - 0.25, belt - 0.1) + 0.012)));
+    });
+    // rear door split line
+    g.add(box(0.01, H - gc - 0.45, 0.012, seam, L + 0.002, (H + gc) / 2, 0));
+    g.add(box(0.1, 0.3, W * 0.97, clad, L - 0.02, 0.42, 0));
+    [1, -1].forEach(function (sd) { g.add(box(0.03, spec.big ? 0.7 : 0.45, 0.1, tailM, L + 0.012, spec.big ? 1.05 : 1.0, sd * (hwAt(L) * 0.97 - 0.06))); });
+    // badge placeholder (plain disc, no logo)
+    var badge = mesh(new T.CylinderGeometry(0.06, 0.06, 0.01, 24), chrome); badge.rotation.z = Math.PI / 2; badge.position.set(0.02, hoodH - 0.12, 0); g.add(badge);
+    var floorY = gc + 0.38;
+
+
+    // ---- wheels
+    var tireG = new T.CylinderGeometry(r, r, 0.22, 40); tireG.rotateX(Math.PI / 2);
+    var rimG = new T.CylinderGeometry(r * 0.62, r * 0.62, 0.23, 28); rimG.rotateX(Math.PI / 2);
+    var hubG = new T.CylinderGeometry(r * 0.2, r * 0.2, 0.24, 16); hubG.rotateX(Math.PI / 2);
+    var tireM = M(0x111213, { roughness: 0.9 }), rimM = M(0xb9bec4, { metalness: 0.8, roughness: 0.3 });
+    [x1, x2].forEach(function (wx) {
+      [1, -1].forEach(function (sd) {
+        var wz = sd * (W / 2 - 0.13);
+        var t = mesh(tireG, tireM); t.position.set(wx, r, wz); g.add(t);
+        var rm = mesh(rimG, rimM); rm.position.set(wx, r, wz + sd * 0.005); g.add(rm);
+        var hb = mesh(hubG, dark); hb.position.set(wx, r, wz + sd * 0.01); g.add(hb);
+      });
+    });
+
+    // ---- accessories
+    var it = {}; (spec.items || []).forEach(function (k) { it[k] = true; });
+    var alu = M(0xd9dde1, { metalness: 0.85, roughness: 0.3 });
+    var amber = M(0xf2b233, { metalness: 0.4, roughness: 0.4 });
+    var interior = new T.Group(); g.add(interior);
+    var cx1 = cab + 0.12, cx2 = L - 0.12, floorY = gc + 0.38;
+    if (it.ladder && !spec.pass) {
+      var rx1 = cab - 0.1, rx2 = L - 0.15;
+      [1, -1].forEach(function (sd) { g.add(box(rx2 - rx1, 0.05, 0.05, alu, (rx1 + rx2) / 2, H + 0.1, sd * (W / 2 - 0.15))); });
+      for (var q = 0; q < 4; q++) {
+        var qx = rx1 + 0.1 + q * (rx2 - rx1 - 0.2) / 3;
+        g.add(box(0.06, 0.06, W - 0.2, alu, qx, H + 0.05, 0));
+        [1, -1].forEach(function (sd) { g.add(box(0.05, 0.1, 0.05, dark, qx, H + 0.02, sd * (W / 2 - 0.15))); });
+      }
+      var lz = W / 2 - 0.45, ll = (rx2 - rx1) * 0.82, lx = (rx1 + rx2) / 2;
+      g.add(box(ll, 0.04, 0.04, amber, lx, H + 0.17, lz - 0.16));
+      g.add(box(ll, 0.04, 0.04, amber, lx, H + 0.17, lz + 0.16));
+      for (var rr = 0; rr < 9; rr++) g.add(box(0.03, 0.03, 0.32, amber, lx - ll / 2 + 0.1 + rr * (ll - 0.2) / 8, H + 0.17, lz));
+    }
+    if (it.ladder && spec.pass) {
+      var bx = (cab + L) / 2 - 0.1;
+      [1, -1].forEach(function (sd) { g.add(box(L - cab, 0.04, 0.04, dark, (cab + L) / 2, H + 0.04, sd * (W / 2 - 0.15))); });
+      var rbS = new T.Shape(), bl = 1.7, bh = 0.36, br = 0.15;
+      rbS.moveTo(-bl / 2 + br, 0); rbS.lineTo(bl / 2 - br, 0); rbS.quadraticCurveTo(bl / 2, 0, bl / 2, br);
+      rbS.quadraticCurveTo(bl / 2 - 0.1, bh, bl / 2 - 0.35, bh); rbS.lineTo(-bl / 2 + 0.2, bh);
+      rbS.quadraticCurveTo(-bl / 2, bh, -bl / 2, br); rbS.quadraticCurveTo(-bl / 2, 0, -bl / 2 + br, 0);
+      var rbG = new T.ExtrudeGeometry(rbS, { depth: 0.8, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 4 });
+      rbG.translate(0, 0, -0.4);
+      var rb = mesh(rbG, M(0x24272a, { roughness: 0.35, metalness: 0.3 })); rb.position.set(bx, H + 0.08, 0); g.add(rb);
+    }
+    if (it.hitch) {
+      g.add(box(0.28, 0.06, 0.06, dark, L + 0.12, gc + 0.12, 0));
+      var ball = mesh(new T.SphereGeometry(0.045, 16, 12), chrome); ball.position.set(L + 0.25, gc + 0.2, 0); g.add(ball);
+      g.add(box(0.03, 0.08, 0.03, chrome, L + 0.25, gc + 0.15, 0));
+    }
+    if (it.camera) {
+      g.add(box(0.06, 0.05, 0.1, dark, L + 0.02, H - 0.12, 0));
+      var lens = mesh(new T.CylinderGeometry(0.018, 0.018, 0.02, 12), M(0x3a7bd5, { emissive: 0x1d4f9a, emissiveIntensity: 0.8 }));
+      lens.rotation.z = Math.PI / 2; lens.position.set(L + 0.055, H - 0.125, 0); g.add(lens);
+    }
+    if (!spec.pass) {
+      if (it.floor) interior.add(box(cx2 - cx1, 0.025, W - 0.25, M(0xb9874f, { roughness: 0.75 }), (cx1 + cx2) / 2, floorY, 0));
+      if (it.partition) {
+        var pm = new T.MeshStandardMaterial({ color: 0x8a9298, metalness: 0.6, roughness: 0.4, wireframe: false });
+        interior.add(box(0.03, H - floorY - 0.12, W - 0.3, pm, cx1, (H + floorY) / 2 - 0.05, 0));
+        for (var pz = 0; pz < 6; pz++) interior.add(box(0.035, 0.02, W - 0.3, dark, cx1, floorY + 0.15 + pz * (H - floorY - 0.3) / 5, 0));
+      }
+      if (it.shelves) {
+        var sl = Math.min(1.6, (cx2 - cx1) * 0.55), sx = cx2 - sl / 2 - 0.1, sz = -(W / 2 - 0.42), sh = (H - floorY) * 0.7;
+        var shelfM = M(0xcfd4d8, { metalness: 0.5, roughness: 0.4 });
+        for (var lv = 0; lv < 4; lv++) interior.add(box(sl, 0.025, 0.42, shelfM, sx, floorY + 0.05 + lv * sh / 3, sz));
+        [-1, 1].forEach(function (e) { interior.add(box(0.03, sh + 0.05, 0.42, shelfM, sx + e * sl / 2, floorY + sh / 2 + 0.05, sz)); });
+        var bcol = [0xd6172f, 0xf2b233, 0x3d7be0];
+        for (var lv2 = 0; lv2 < 3; lv2++) for (var bi = 0; bi < 4; bi++) {
+          if ((lv2 + bi) % 3 === 2) continue;
+          interior.add(box(sl / 5, 0.16, 0.3, M(bcol[(lv2 + bi) % 3], { roughness: 0.6 }), sx - sl / 2 + 0.2 + bi * sl / 4.2, floorY + 0.15 + lv2 * sh / 3, sz));
+        }
+      }
+      if (it.led) {
+        interior.add(box((cx2 - cx1) * 0.8, 0.02, 0.06, M(0xffffff, { emissive: 0xfff1c4, emissiveIntensity: 2 }), (cx1 + cx2) / 2, H - 0.1, 0));
+        var pl = new T.PointLight(0xffe6a8, 1.4, 3.5); pl.position.set((cx1 + cx2) / 2, H - 0.3, 0); interior.add(pl);
+      }
+      if (it.socket) {
+        interior.add(box(0.12, 0.12, 0.04, M(0xf4f4f2), cx1 + 0.35, floorY + 0.5, -(W / 2 - 0.2)));
+        interior.add(box(0.04, 0.04, 0.045, M(0xffd27a, { emissive: 0xffb000, emissiveIntensity: 0.8 }), cx1 + 0.35, floorY + 0.5, -(W / 2 - 0.205)));
+      }
+    } else {
+      var seatM = M(0x3b4247, { roughness: 0.8 });
+      var rows = spec.pass >= 4 ? 3 : 2, step = (L - cab - 0.5) / rows;
+      for (var sr = 0; sr < rows; sr++) {
+        var sxr = cab + 0.35 + sr * step;
+        interior.add(box(0.5, 0.12, W - 0.4, seatM, sxr, floorY + 0.15, 0));
+        interior.add(box(0.12, 0.55, W - 0.4, seatM, sxr + 0.22, floorY + 0.45, 0));
+      }
+      if (it.led) {
+        glass.emissive = new T.Color(0xffd98a); glass.emissiveIntensity = 0.35;
+      }
+      if (it.socket) interior.add(box(0.1, 0.1, 0.04, M(0xffd27a, { emissive: 0xffb000, emissiveIntensity: 0.8 }), cab + 0.3, floorY + 0.4, -(W / 2 - 0.2)));
+    }
+    if (!(spec.pass && it.led)) { glass.emissive = new T.Color(0x000000); glass.emissiveIntensity = 0; }
+
+    // nano: high clearcoat + lower roughness
+    paint.clearcoat = it.nano ? 1 : 0.5;
+    paint.clearcoatRoughness = it.nano ? 0.03 : 0.25;
+    paint.roughness = it.nano ? 0.22 : 0.38;
+
+    // anchor points for the on-screen callouts (local coordinates)
+    var A = [];
+    function an(id, x, y, z) { if (it[id]) A.push({ id: id, p: new T.Vector3(x, y, z) }); }
+    if (!spec.pass) {
+      an('shelves', cx2 - 0.9, floorY + 0.65, -(W / 2 - 0.42));
+      an('floor', (cx1 + cx2) / 2 + 0.3, floorY + 0.02, 0.35);
+      an('partition', cx1, (H + floorY) / 2 + 0.1, 0.35);
+      an('led', (cx1 + cx2) / 2 - 0.2, H - 0.1, 0);
+      an('socket', cx1 + 0.35, floorY + 0.5, -(W / 2 - 0.2));
+      an('ladder', (cab + L) / 2, H + 0.17, W / 2 - 0.45);
+    } else {
+      an('socket', cab + 0.3, floorY + 0.4, -(W / 2 - 0.2));
+      an('led', (cab + L) / 2, H - 0.25, 0);
+      an('ladder', (cab + L) / 2 - 0.1, H + 0.32, 0);
+    }
+    an('hitch', L + 0.25, gc + 0.2, 0);
+    an('camera', L + 0.03, H - 0.12, 0);
+    an('nano', 0.55, hoodH + 0.06, W / 2 - 0.35);
+    g.position.x = -L / 2;
+    holder.add(g);
+    built = g; built.userData = { L: L, H: H, anchors: A };
+    state.target.set(0, H * 0.45, 0);
+    state.dist = Math.max(L, H * 1.6) * 1.75;
+  }
+
+  function apply(spec) {
+    labels = spec.labels || {}; cur.accent = spec.accent; showCallouts = spec.callouts !== false;
+    var k = [spec.key, (spec.items || []).join(',')].join('|');
+    if (k !== cur.k) { build(spec); cur.k = k; }
+    mats.paint.color.set(spec.color);
+    var x = !!spec.xray;
+    if (spec.noMotion) state.auto = false;
+    (mats.shell || [mats.paint]).forEach(function (m) { m.transparent = x; m.opacity = x ? 0.2 : 1; m.depthWrite = !x; m.needsUpdate = true; });
+    mats.glass.opacity = x ? 0.25 : 0.82;
+    mats.paint.needsUpdate = true;
+  }
+
+  // ---- input: drag to orbit, wheel to zoom
+  var drag = null;
+  function down(e) { drag = { x: e.clientX, y: e.clientY }; state.auto = false; canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); }
+  function move(e) {
+    if (!drag) return;
+    state.yaw -= (e.clientX - drag.x) * 0.008;
+    state.pitch = Math.max(0.02, Math.min(0.9, state.pitch + (e.clientY - drag.y) * 0.005));
+    drag = { x: e.clientX, y: e.clientY };
+  }
+  function up() { drag = null; }
+  function wheel(e) { e.preventDefault(); state.zoom = Math.max(0.7, Math.min(1.5, (state.zoom || 1) * (e.deltaY > 0 ? 1.08 : 0.92))); }
+  canvas.addEventListener('pointerdown', down);
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', wheel, { passive: false });
+
+  var raf = 0, alive = true, last = 0;
+  function frame(t) {
+    if (!alive) return;
+    raf = requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    if (state.auto) state.yaw += dt * 0.35;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w && h && (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio()))) {
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    var d = state.dist * (state.zoom || 1);
+    camera.position.set(state.target.x + d * Math.sin(state.yaw) * Math.cos(state.pitch), state.target.y + d * Math.sin(state.pitch), state.target.z + d * Math.cos(state.yaw) * Math.cos(state.pitch));
+    camera.lookAt(state.target);
+    renderer.render(scene, camera);
+    drawCallouts(w, h);
+  }
+  var ov = null, ovx = null, labels = {}, showCallouts = true;
+  var vtmp = new T.Vector3();
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function drawCallouts(w, h) {
+    if (!ov || !ovx) return;
+    var pr = renderer.getPixelRatio();
+    if (ov.width !== Math.round(w * pr) || ov.height !== Math.round(h * pr)) { ov.width = Math.round(w * pr); ov.height = Math.round(h * pr); }
+    ovx.setTransform(pr, 0, 0, pr, 0, 0);
+    ovx.clearRect(0, 0, w, h);
+    if (!showCallouts || !built || !built.userData.anchors || !built.userData.anchors.length) return;
+    var cs = getComputedStyle(ov);
+    var ink = (cs.getPropertyValue('--ink') || '#111').trim(), panel = (cs.getPropertyValue('--panel-strong') || '#fff').trim();
+    var accent = cur.accent || '#D6172F', fs = parseFloat(cs.getPropertyValue('--fs')) || 1;
+    var font = '700 ' + Math.round(13 * fs) + 'px Assistant, Arial, sans-serif';
+    built.updateMatrixWorld();
+    var pts = built.userData.anchors.map(function (a) {
+      vtmp.copy(a.p); built.localToWorld(vtmp); vtmp.project(camera);
+      return { id: a.id, x: (vtmp.x * 0.5 + 0.5) * w, y: (-vtmp.y * 0.5 + 0.5) * h, txt: labels[a.id] || a.id };
+    }).filter(function (q) { return q.x > -50 && q.x < w + 50; });
+    var top = 120, bottom = h - 130, lh = Math.round(30 * fs), gap = 6;
+    ovx.font = font; ovx.direction = 'rtl'; ovx.textBaseline = 'middle';
+    ['L', 'R'].forEach(function (side) {
+      var list = pts.filter(function (q) { return side === 'L' ? q.x < w / 2 : q.x >= w / 2; }).sort(function (a, b) { return a.y - b.y; });
+      var y = top;
+      list.forEach(function (q) {
+        var ly = Math.max(y, Math.min(bottom, q.y));
+        y = ly + lh + gap;
+        var tw = ovx.measureText(q.txt).width + 22, bh = lh;
+        var bx = side === 'L' ? 16 : w - 16 - tw;
+        var ex = side === 'L' ? bx + tw : bx;
+        // leader line + arrow head at the part
+        ovx.strokeStyle = accent; ovx.lineWidth = 2; ovx.beginPath(); ovx.moveTo(ex, ly); ovx.lineTo(q.x, q.y); ovx.stroke();
+        var ang = Math.atan2(q.y - ly, q.x - ex), ah = 9;
+        ovx.fillStyle = accent; ovx.beginPath(); ovx.moveTo(q.x, q.y);
+        ovx.lineTo(q.x - ah * Math.cos(ang - 0.45), q.y - ah * Math.sin(ang - 0.45));
+        ovx.lineTo(q.x - ah * Math.cos(ang + 0.45), q.y - ah * Math.sin(ang + 0.45)); ovx.closePath(); ovx.fill();
+        ovx.beginPath(); ovx.arc(q.x, q.y, 3.5, 0, Math.PI * 2); ovx.fillStyle = '#FFFFFF'; ovx.fill(); ovx.lineWidth = 2; ovx.stroke();
+        // label
+        rr(ovx, bx, ly - bh / 2, tw, bh, 8); ovx.fillStyle = panel; ovx.fill(); ovx.strokeStyle = accent; ovx.lineWidth = 1.5; ovx.stroke();
+        ovx.fillStyle = ink; ovx.textAlign = 'center'; ovx.fillText(q.txt, bx + tw / 2, ly + 1);
+      });
+    });
+  }
+  raf = requestAnimationFrame(frame);
+
+  return {
+    set: apply,
+    setOverlay: function (el) { ov = el; ovx = el ? el.getContext('2d') : null; },
+    setYaw: function (y, p) { state.yaw = y; if (p != null) state.pitch = p; state.auto = false; },
+    resetView: function () { state.yaw = -0.6; state.pitch = 0.18; state.zoom = 1; state.auto = true; },
+    dispose: function () {
+      alive = false; cancelAnimationFrame(raf);
+      canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move);
+      canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('wheel', wheel);
+      scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); });
+      envRT.dispose(); pmrem.dispose(); renderer.dispose();
+    }
+  };
+  }
+  renderVals() {
+    const a = this.props.accent ?? '#D6172F';
+    const stepPct = this.props.step ?? 3, from = this.props.from ?? 2, cap = this.props.cap ?? 15;
+    const s = this.state;
+    const go = (screen, extra) => () => this.setState({ screen, sent: false, ...(extra || {}) });
+    const fmt = (n) => Math.round(n).toLocaleString('he-IL');
+
+    const IC = {
+      shelves: './assets/397c4e27fedaa23e0ccfddac93a9534b.svg', floor: './assets/68c585d20cd87d01d7c45b233e49e9fe.svg',
+      ladder: './assets/59f403e88bc60260a3ed668907e6c41b.svg', led: './assets/a720b0ff453f396cdde59f1c73eed3d1.svg',
+      partition: './assets/51d84eaba17ed5c018cf05d4ce866d30.svg', socket: './assets/d0f0fc28fb3a0b5f5a43420ef8e6325c.svg',
+      camera: './assets/0db0d173165c3b2fc5acf17eae1a7433.svg', hitch: './assets/520fc17fe4e97974d6b2b1198b58aa9a.svg',
+      nano: './assets/80809c46382b9c99d029ee9883a988c0.svg'
+    };
+    const ACC = [
+      { id: 'shelves', name: 'מערכת מדפים', price: 3200 }, { id: 'floor', name: 'רצפת עבודה', price: 1400 },
+      { id: 'ladder', name: 'מנשא גג / סולם', price: 1900 }, { id: 'led', name: 'תאורת LED בארגז', price: 650 },
+      { id: 'partition', name: 'מחיצה בטיחותית', price: 1500 }, { id: 'socket', name: 'שקע 230V', price: 900 },
+      { id: 'camera', name: 'מצלמת רוורס', price: 1200 }, { id: 'hitch', name: 'וו גרירה', price: 2300 },
+      { id: 'nano', name: 'ציפוי ננו', price: 1100 }
+    ].map((x) => ({ ...x, icon: IC[x.id] }));
+    const byId = {}; ACC.forEach((x) => { byId[x.id] = x; });
+
+    const P = [
+      { id: 'service', name: 'רכב שירות', desc: 'לטכנאים ואנשי שטח — כלים, ציוד ותנועה בעיר', pitch: 'וואן שמתפקד כסדנה ניידת: מדפים, תאורה וגישה מהירה לציוד.', bg: './assets/2072e350a240e06c122f6e6f03fd1478.webp', models: ['BERLINGO', 'JUMPY'],
+        pkgs: [['בסיס שטח', ['shelves', 'floor', 'led'], 5], ['סדנה ניידת', ['shelves', 'floor', 'led', 'socket', 'partition'], 8], ['טכנאי פרו', ['shelves', 'floor', 'led', 'socket', 'partition', 'ladder', 'camera'], 12]] },
+      { id: 'heavy', name: 'רכב עבודה כבד', desc: 'קבלנים, הובלה וציוד כבד', pitch: 'נפח מטען מקסימלי ועמידות לעבודה יומיומית קשה.', bg: './assets/87624a849273ccb581c4cb846e138cc4.webp', models: ['BOXER', 'JUMPER', 'MOVANO'],
+        pkgs: [['עבודה', ['floor', 'partition', 'camera'], 5], ['קבלן', ['floor', 'partition', 'camera', 'ladder', 'hitch'], 8], ['כבד פרו', ['floor', 'partition', 'camera', 'ladder', 'hitch', 'led', 'socket'], 12]] },
+      { id: 'shuttle', name: 'רכב שיתופי', desc: 'הסעות עובדים, אורחים ומשלחות', pitch: 'נוחות לנוסעים ומרחב למזוודות — לכל הסעה עסקית.', bg: './assets/90f9a804942634ff4363799f7a218bd7.webp', models: ['ZAFIRA', 'JUMPY'],
+        pkgs: [['נוחות', ['camera', 'nano'], 5], ['הסעות', ['camera', 'nano', 'socket'], 8], ['VIP', ['camera', 'nano', 'socket', 'led', 'hitch'], 12]] },
+      { id: 'family', name: 'עבודה משולב משפחתי', desc: 'עבודה באמצע השבוע, טיולים בסופ״ש', pitch: 'רכב אחד לעסק ולמשפחה — מרווח, גמיש ומוכן להרפתקה.', bg: './assets/80ca8040c11d747922eaf4e348842939.webp', models: ['RIFTER', 'COMBO LIFE', 'BERLINGO'],
+        pkgs: [['עיר', ['camera', 'nano'], 5], ['סופ״ש', ['camera', 'nano', 'hitch'], 8], ['הרפתקה', ['camera', 'nano', 'hitch', 'ladder'], 12]] }
+    ];
+    const V = { compact: './assets/6c4eeceb446c69ffdf7b3ab520ed906a.svg', mid: './assets/7c828f32622fc349571305f32a5d3474.svg', large: './assets/d954e8692861d6588b45e36967ad6abc.svg', mpv: './assets/06c52998d9037e5c0377f19bc1d5f5ad.svg', shuttle: './assets/bac42ddca5274bc80988a8dcc370930a.svg' };
+    const M = {
+      'BERLINGO': { brand: 'CITROËN', line: 'וואן קומפקטי וזריז לעיר', img: './assets/c61d63c0f7f4705732e34f5985b63e56.webp', credit: 'צילום: Alexander Migl, CC BY-SA 4.0, Wikimedia Commons' },
+      'JUMPY': { brand: 'CITROËN', line: 'וואן בינוני — מרחב ונוחות', img: './assets/606bb995fbbd0f250ebc01126765fb28.webp', credit: 'צילום: M 93, CC BY-SA 3.0 DE, Wikimedia Commons' },
+      'BOXER': { brand: 'PEUGEOT', line: 'וואן גדול לעבודה כבדה', img: './assets/5d4cce0e69cceed93333897db036681b.webp', credit: 'צילום: BarnCas, CC BY-SA 4.0, Wikimedia Commons' },
+      'JUMPER': { brand: 'CITROËN', line: 'נפח מטען גדול, גרסאות גובה ואורך', img: './assets/989cf077e322c087c7a8ba187bf4c19b.webp', credit: 'צילום: Alexander-93, CC BY-SA 4.0, Wikimedia Commons' },
+      'MOVANO': { brand: 'OPEL', line: 'וואן גדול לעבודה מקצועית', img: './assets/f332a5f4c1ffe1ac3de8652305c74119.webp', credit: 'צילום: Alexander Migl, CC BY-SA 4.0, Wikimedia Commons' },
+      'ZAFIRA': { brand: 'OPEL', line: 'רכב נוסעים מרווח להסעות', img: './assets/a64a68493391c9c74ef5829eebdb9e8f.webp', credit: 'צילום: Alexander-93, CC BY-SA 4.0, Wikimedia Commons' },
+      'RIFTER': { brand: 'PEUGEOT', line: 'רב-שימושי לעבודה ולמשפחה', img: './assets/66087ad7d564f4808e193b55ba5abc41.webp', credit: 'צילום: Alexander-93, CC BY-SA 4.0, Wikimedia Commons' },
+      'COMBO LIFE': { brand: 'OPEL', line: 'מרווח, גמיש ומשפחתי', img: './assets/7e37181ce9f7557dbb3b0c0190c9459c.webp', credit: 'צילום: Calreyn88, CC BY-SA 4.0, Wikimedia Commons' }
+    };
+    const cur = P.find((p) => p.id === s.pid) || P[0];
+    const mid = cur.models.indexOf(s.mid) >= 0 ? s.mid : cur.models[0];
+    const PC = {
+      'BERLINGO': ['./assets/3e8d3b34a40f8c45df5269101624a4f2.webp', './assets/de3b23928f67abf7bdcd3c12378a2e23.webp', './assets/c1a95988be01fdd88fb390a3e93074e6.webp', './assets/d508697cd77793493f456d04630a236b.webp', './assets/b336299a76b5f77f6ee762b5aa8fb605.webp', './assets/1eced82e130832894835e92560852b78.webp'],
+      'BOXER': ['./assets/d43c9f50d06cdd4cd1616e45e4bb3489.webp', './assets/d2aa517387235d99ad7e3ff495bfb835.webp', './assets/26343685adc8b6233d564887e6242bfc.webp', './assets/064167b891d68a05cc3bc850dd42c0b1.webp', './assets/016575d1dfc8961e586432ccbf9d533b.webp', './assets/86257049949eb464a2bd8787d6c81d40.webp'],
+      'COMBO LIFE': ['./assets/3d1dab54d779a3350f0374e875722e0a.webp', './assets/b4b189fa3c917b367821aca11f7f3c93.webp', './assets/93b2a994a1d25e73e110830be4acaf5e.webp', './assets/750f20a2263ab4e79c445733c239d70c.webp', './assets/4b456b96cafeb3fadec1bf5e3447c020.webp', './assets/083af335b44e2d04b5f44627c30964bc.webp'],
+      'JUMPER': ['./assets/7724cd59e3e1a2477df72fb6cdd0cfb9.webp', './assets/35a8db33c5329609e069cd8fcfd3f7f8.webp', './assets/8cdde99286d98250ff72fa70a3c51119.webp', './assets/ea6411e10632a9238c74a3db9ac4b3e3.webp', './assets/e2918124eefb8fea27c85dc6b26feada.webp', './assets/b938f9b09002de1ccdf9e2d65f968f86.webp'],
+      'JUMPY': ['./assets/e3aa0787bf818735ca1eb9b7e146a09f.webp', './assets/bcaff41df40854078730bef0bb26794b.webp', './assets/4417b93a7f3eac534991d197effcafb6.webp', './assets/6d0bf9471df661396bd764018005d98a.webp', './assets/045235de43666cc3df238d6543b41b9f.webp', './assets/c6ece2627a9d4b7f18bb49d7c31dbdcc.webp'],
+      'MOVANO': ['./assets/fd1ad218079131dfe8e81cdfcde8ffbb.webp', './assets/447e3817c1fa855ce526186bbf967930.webp', './assets/472cd745f72873c33d377b722b623f3d.webp', './assets/b090a349cc5f920e934000485e197273.webp', './assets/da8dda6f821f3cdd408aac748dfe8671.webp', './assets/c2b2eea2ae7ae9f7a247ed7127e1728e.webp'],
+      'RIFTER': ['./assets/b9da07ac92d1ee440a9c7c5f2304652d.webp', './assets/bfe886cc99fed753f6eb5dc5104d38b7.webp', './assets/c75b04112943b34b02a240613d1c4037.webp', './assets/a704d9067e1601fe823fce83e2152fa5.webp', './assets/0522a16df38ad4b0700bacdd2fe90188.webp', './assets/8c16a0643912b6f67a7a0a4de45fa903.webp'],
+      'ZAFIRA': ['./assets/d4edaccafd2f00de926d9e064e4136e5.webp', './assets/cb0fb5947eac47c56640b2ea0528620a.webp', './assets/6b8fe937216154ae9e67a491ac8623cd.webp', './assets/65b161384ef1c07f2d8a91ee5bd93c1d.webp', './assets/d5ffe7661a3858ea7bb9da0a545929d4.webp', './assets/9b7baeafdd15d8b5bf27efc7730ce448.webp']
+    };
+    const model = { name: mid, ...M[mid], img: PC[mid][s.color] };
+
+    const TR = ['[גימור א׳]', '[גימור ב׳]', '[גימור ג׳]'];
+    const trims = TR.map((name, i) => {
+      const on = s.trim === i;
+      return { name, bg: on ? 'var(--ink)' : 'var(--glass)', fg: on ? 'var(--bg)' : 'var(--ink)', border: on ? 'var(--ink)' : 'var(--line)', pick: () => this.setState({ trim: i }) };
+    });
+
+    const PI = {
+      service: ['./assets/207041f6222ad6f695eef9f4713fa204.webp', './assets/98d2399f68bcb8d38132c96ff11d547a.webp', './assets/3b06d82c4822c8c7460fb6cc9f81f03a.webp'],
+      heavy: ['./assets/0b0660b53cbb7129f207e01c4351e480.webp', './assets/fb10670d15f46fb003078cc7b3cdba1a.webp', './assets/79a6f0209c9f6d680bed37d118c038e9.webp'],
+      shuttle: ['./assets/245732464cde9c1ec147fc959aec3785.webp', './assets/02692047bd7be6effa73ba67c42ce72f.webp', './assets/a06c34bc48cf0894379c36f2683a9634.webp'],
+      family: ['./assets/a1017f7b6258edf83b7063e3a8a72167.webp', './assets/eacd6882881724f887340d73f4757953.webp', './assets/acfd27dbde7819913accef24ff408b5b.webp']
+    };
+    const sumOf = (ids) => ids.reduce((t, id) => t + byId[id].price, 0);
+    const pkgs = cur.pkgs.map(([name, ids, disc], i) => {
+      const on = s.pkg === i; const sub = sumOf(ids);
+      return {
+        name, disc, tier: ['בסיס', 'מתקדם', 'פרימיום'][i], hot: i === 1, img: PI[cur.id][i],
+        icons: ids.map((id) => byId[id].icon), names: ids.map((id) => byId[id].name),
+        subTxt: fmt(sub), totTxt: fmt(sub * (1 - disc / 100)),
+        bg: on ? 'var(--sel-bg)' : 'var(--card-bg)', border: on ? a : 'var(--line)',
+        pick: () => this.setState({ pkg: i })
+      };
+    });
+
+    const isBuild = s.mode === 'build';
+    const pctOf = (n) => Math.min(cap, Math.max(0, n - from + 1) * stepPct);
+    const accs = ACC.map((x) => {
+      const on = !!s.sel[x.id];
+      return { ...x, on, priceTxt: fmt(x.price), bg: on ? 'var(--sel-bg)' : 'var(--card-bg)', border: on ? a : 'var(--line)', dot: on ? a : 'var(--glass2)', dotFg: on ? '#FFFFFF' : 'var(--ink)', mark: on ? '✓' : '+',
+        toggle: () => this.setState({ sel: { ...s.sel, [x.id]: !on } }) };
+    });
+    const chosenIds = isBuild ? ACC.filter((x) => s.sel[x.id]).map((x) => x.id) : cur.pkgs[s.pkg][1];
+    const chosen = chosenIds.map((id) => ({ name: byId[id].name, priceTxt: fmt(byId[id].price) }));
+    const count = chosenIds.length;
+    const pct = isBuild ? pctOf(count) : cur.pkgs[s.pkg][2];
+    const sub = sumOf(chosenIds);
+    const save = sub * pct / 100;
+    let nudge;
+    if (isBuild) {
+      const next = pctOf(count + 1);
+      nudge = pct >= cap ? 'הגעתם להנחה המקסימלית' : 'הוסיפו עוד אביזר וקבלו ' + next + '% הנחה';
+    } else {
+      nudge = 'חבילת ' + cur.pkgs[s.pkg][0] + ' · ' + count + ' פריטים';
+    }
+    const discMax = isBuild ? cap : 12;
+
+    const order = ['purpose', 'models', 'pkgs', 'summary'];
+    const labels = ['ייעוד', 'דגם', 'אבזור', 'סיכום'];
+    const curIdx = s.screen === 'hero' ? 1 : order.indexOf(s.screen);
+    const steps = labels.map((label, i) => {
+      const done = i < curIdx, now = i === curIdx;
+      return {
+        label, mark: done ? '✓' : String(i + 1), cursor: done ? 'pointer' : 'default',
+        bg: now ? 'var(--glass2)' : 'transparent', fg: now || done ? 'var(--ink)' : 'var(--muted)',
+        dotBg: now ? a : (done ? 'var(--line)' : 'transparent'), dotFg: now ? '#FFFFFF' : 'var(--ink)',
+        go: done ? go(order[i]) : () => {}
+      };
+    });
+
+    const presenter = s.presenter;
+
+    // 3D: real exterior dimensions (metres) from manufacturer data; shape params are stylised
+    // mid-size Stellantis van silhouette (Jumpy / Zafira Life): side profile, floor line and plan view, metres
+    const JP = (L, H) => ({
+      top: [[0, 0.55], [0.03, 0.8], [0.12, 0.93], [0.45, 1.02], [0.95, 1.12], [1.85, H - 0.035], [2.15, H], [L - 0.12, H], [L, H - 0.035]],
+      bot: [[0, 0.32], [0.3, 0.24], [L - 0.36, 0.24], [L, 0.38]],
+      plan: [[0, 0.6], [0.1, 0.8], [0.45, 0.93], [0.95, 0.96], [L - 0.2, 0.96], [L, 0.93]],
+      belt: 1.12, roofK: 0.9, rr: 0.14
+    });
+    // small Stellantis van/MPV (Berlingo / Rifter / Combo Life)
+    const KP = (L, H) => ({
+      top: [[0, 0.5], [0.03, 0.72], [0.12, 0.86], [0.45, 0.96], [0.9, 1.06], [1.65, H - 0.04], [1.95, H], [L - 0.12, H], [L, H - 0.04]],
+      bot: [[0, 0.3], [0.3, 0.22], [L - 0.3, 0.22], [L, 0.36]],
+      plan: [[0, 0.56], [0.1, 0.76], [0.4, 0.89], [0.85, 0.924], [L - 0.2, 0.924], [L, 0.89]],
+      belt: 1.05, roofK: 0.9, rr: 0.13
+    });
+    // large van, high roof (Boxer / Jumper / Movano L2H2): short steep bonnet, cab roof step to the cargo roof
+    const DP = (L, H) => ({
+      top: [[0, 0.55], [0.04, 0.85], [0.15, 1.02], [0.5, 1.12], [0.85, 1.25], [1.55, 2.15], [1.85, 2.3], [2.3, 2.36], [2.6, H - 0.02], [2.8, H], [L - 0.12, H], [L, H - 0.03]],
+      bot: [[0, 0.36], [0.3, 0.3], [L - 0.3, 0.3], [L, 0.42]],
+      plan: [[0, 0.74], [0.12, 0.92], [0.45, 1.0], [0.85, 1.025], [L - 0.2, 1.025], [L, 1.0]],
+      belt: 1.3, roofK: 0.92, rr: 0.16, wsTop: 2.17, winTop: 2.08
+    });
+    const DIM = {
+      'BERLINGO': { L: 4.403, W: 1.848, H: 1.84, WB: 2.785, FO: 0.89, r: 0.33, hoodH: 0.95, nose: 0.9, ws: 0.85, cabLen: 0.5, slide: 0.85, prof: KP(4.403, 1.84) },
+      'JUMPY': { L: 4.959, W: 1.92, H: 1.895, WB: 3.275, FO: 0.9, r: 0.34, hoodH: 1.0, nose: 0.95, ws: 0.95, cabLen: 0.6, slide: 1.0, prof: JP(4.959, 1.895) },
+      'BOXER': { L: 5.413, W: 2.05, H: 2.522, WB: 3.45, FO: 0.948, r: 0.36, hoodH: 1.15, nose: 0.85, ws: 0.7, cabLen: 0.75, slide: 1.25, big: true, prof: DP(5.413, 2.522) },
+      'JUMPER': { L: 5.413, W: 2.05, H: 2.522, WB: 3.45, FO: 0.948, r: 0.36, hoodH: 1.15, nose: 0.85, ws: 0.7, cabLen: 0.75, slide: 1.25, big: true, prof: DP(5.413, 2.522) },
+      'MOVANO': { L: 5.413, W: 2.05, H: 2.522, WB: 3.45, FO: 0.948, r: 0.36, hoodH: 1.15, nose: 0.85, ws: 0.7, cabLen: 0.75, slide: 1.25, big: true, prof: DP(5.413, 2.522) },
+      'ZAFIRA': { L: 4.981, W: 1.92, H: 1.89, WB: 3.275, FO: 0.904, r: 0.34, hoodH: 1.0, nose: 0.95, ws: 0.95, cabLen: 0.6, pass: 3, prof: JP(4.981, 1.89) },
+      'RIFTER': { L: 4.403, W: 1.848, H: 1.878, WB: 2.785, FO: 0.89, r: 0.34, hoodH: 0.95, nose: 0.9, ws: 0.85, cabLen: 0.5, pass: 2, prof: KP(4.403, 1.878) },
+      'COMBO LIFE': { L: 4.403, W: 1.848, H: 1.812, WB: 2.785, FO: 0.89, r: 0.33, hoodH: 0.95, nose: 0.9, ws: 0.85, cabLen: 0.5, pass: 2, prof: KP(4.403, 1.812) }
+    };
+    const COL = [['לבן', '#F2F2EF'], ['כסף מטאלי', '#B8BCC0'], ['אפור כהה', '#4A4F55'], ['שחור', '#16181A'], ['כחול', '#1F4E8C'], ['אדום', '#A3121F']];
+    const colors = COL.map(([name, hex], i) => {
+      const on = s.color === i;
+      return { name, hex, on, ring: on ? '0 0 0 3px var(--bg), 0 0 0 5px var(--ink)' : 'none', pick: () => this.setState({ color: i }) };
+    });
+    const dm = DIM[mid];
+    const interiorIds = ['shelves', 'floor', 'partition', 'led', 'socket'];
+    const hasInterior = !dm.pass && chosenIds.some((id) => interiorIds.indexOf(id) >= 0);
+    const xrayOn = !!s.xray;
+    const innerCount = dm.pass ? 0 : chosenIds.filter((id) => interiorIds.indexOf(id) >= 0).length;
+    this._spec = Object.assign({ key: mid, color: COL[s.color][1], items: chosenIds, xray: xrayOn, noMotion: s.noMotion, accent: a, callouts: s.callouts, labels: Object.fromEntries(ACC.map((x) => [x.id, x.name])) }, dm);
+    const mm = (v) => Math.round(v * 1000).toLocaleString('he-IL');
+    const isPrivate = s.custType === 'private';
+
+    return {
+      accent: a,
+      isHome: s.screen === 'home', isPurpose: s.screen === 'purpose', isModels: s.screen === 'models',
+      isHero: s.screen === 'hero', isPkgs: s.screen === 'pkgs', isSummary: s.screen === 'summary',
+      showBar: s.screen !== 'home',
+      openDeals: [
+        { who: '[שם לקוח]', what: '[דגם] · [חבילה]', status: 'נשלחה', chipBg: 'var(--warn-bg)', chipFg: 'var(--warn)' },
+        { who: '[שם לקוח]', what: '[דגם] · [חבילה]', status: 'טיוטה', chipBg: 'var(--glass2)', chipFg: 'var(--ink2)' },
+        { who: '[שם לקוח]', what: '[דגם] · [חבילה]', status: 'ממתינה לחתימה', chipBg: 'rgba(255,107,125,.18)', chipFg: 'var(--accent-ink)' }
+      ].map((d) => d),
+      purposes: P.map((p) => ({ ...p, count: p.models.length, pick: go('models', { pid: p.id, mid: p.models[0], pkg: 1 }) })),
+      cur, model,
+      curModels: cur.models.map((n) => ({ name: n, ...M[n], img: PC[n][s.color], pick: go('hero', { mid: n, trim: 0 }) })),
+      trims, trimName: TR[s.trim],
+      vehiclePrice: '[מחיר רכב] ₪', vehiclePriceLine: 'מחיר הרכב: [מחיר לפי גימור] ₪ כולל מע״מ',
+      pkgs, accs, chosen, count, pct,
+      isReady: !isBuild, isBuild,
+      tabReadyBg: isBuild ? 'transparent' : a, tabBuildBg: isBuild ? a : 'transparent', tabReadyFg: isBuild ? 'var(--ink)' : '#FFFFFF', tabBuildFg: isBuild ? '#FFFFFF' : 'var(--ink)',
+      setReady: () => this.setState({ mode: 'ready' }), setBuild: () => this.setState({ mode: 'build' }),
+      discLabel: isBuild ? 'הנחה מצטברת' : 'הנחת חבילה',
+      barW: (discMax ? Math.min(100, pct / discMax * 100) : 0) + '%', nudge,
+      subTxt: fmt(sub), saveTxt: fmt(save), totTxt: fmt(sub - save),
+      pkgLabel: isBuild ? 'הרכבה עצמית · ' + count + ' אביזרים' : 'חבילת ' + cur.pkgs[s.pkg][0],
+      steps,
+      presenter, showInternal: !presenter,
+      presLabel: presenter ? 'מצב לקוח פעיל' : 'מצב לקוח',
+      presBg: presenter ? a : 'var(--glass)', presBorder: presenter ? a : 'var(--line)', presFg: presenter ? '#FFFFFF' : 'var(--ink)',
+      togglePresenter: () => this.setState({ presenter: !presenter }),
+      rootClass: ['theme-' + s.theme, 'fs' + s.fsLevel, s.hc ? 'hc' : '', s.noMotion ? 'no-motion' : '', s.hlLinks ? 'hl-links' : '', s.readable ? 'readable' : ''].join(' ').trim(),
+      a11yTop: s.screen === 'home' ? 'auto' : '72px', a11yBottom: s.screen === 'home' ? '82px' : 'auto',
+      a11yOpen: s.a11yOpen, toggleA11y: () => this.setState({ a11yOpen: !s.a11yOpen }),
+      a11yToggles: [
+        ['מצב כהה', s.theme === 'dark', () => this.setState({ theme: s.theme === 'dark' ? 'light' : 'dark' })],
+        ['ניגודיות גבוהה', s.hc, () => this.setState({ hc: !s.hc })],
+        ['עצירת אנימציות', s.noMotion, () => this.setState({ noMotion: !s.noMotion })],
+        ['הדגשת כפתורים ושדות', s.hlLinks, () => this.setState({ hlLinks: !s.hlLinks })],
+        ['גופן קריא', s.readable, () => this.setState({ readable: !s.readable })]
+      ].map(([label, on, toggle]) => ({ label, on, toggle, track: on ? a : 'var(--glass2)', side: on ? 'left' : 'right' })),
+      fsOpts: [[1, '15px', 'טקסט רגיל'], [2, '18px', 'טקסט גדול'], [3, '22px', 'טקסט גדול מאוד']].map(([lv, size, aria]) => ({ size, aria, on: s.fsLevel === lv, bg: s.fsLevel === lv ? a : 'var(--glass)', fg: s.fsLevel === lv ? '#FFFFFF' : 'var(--ink)', pick: () => this.setState({ fsLevel: lv }) })),
+      resetA11y: () => this.setState({ theme: 'light', hc: false, fsLevel: 1, noMotion: false, hlLinks: false, readable: false }),
+      sent: s.sent, markSent: () => this.setState({ sent: true }),
+      colors, colorName: COL[s.color][0], colorNote: 'הדמיית צבע: ' + COL[s.color][0],
+      setCanvas: this.setCanvas, setOverlay: this.setOverlay, noWebgl: s.noWebgl,
+      calloutsOn: s.callouts, toggleCallouts: () => this.setState({ callouts: !s.callouts }), calloutsBg: s.callouts ? a : 'var(--glass)', calloutsFg: s.callouts ? '#FFFFFF' : 'var(--ink)', chosenNames: chosen.map((c) => c.name).join(', '),
+      dimsTxt: mm(dm.L) + ' × ' + mm(dm.W) + ' × ' + mm(dm.H),
+      xrayOn, solidOn: !xrayOn, showInnerHint: hasInterior && !xrayOn, innerCount,
+      solidBg: xrayOn ? 'transparent' : a, xrayBg2: xrayOn ? a : 'transparent', solidFg: xrayOn ? 'var(--ink)' : '#FFFFFF', xrayFg: xrayOn ? '#FFFFFF' : 'var(--ink)',
+      setSolid: () => this.setState({ xray: false }), setXray: () => this.setState({ xray: true }),
+      resetView: () => { if (this.viewer) this.viewer.resetView(); },
+      isPrivate, isBusiness: !isPrivate,
+      privBg: isPrivate ? a : 'transparent', bizBg: isPrivate ? 'transparent' : a, privFg: isPrivate ? '#FFFFFF' : 'var(--ink)', bizFg: isPrivate ? 'var(--ink)' : '#FFFFFF',
+      setPrivate: () => this.setState({ custType: 'private' }), setBusiness: () => this.setState({ custType: 'business' }),
+      more: s.more, moreLabel: s.more ? '− הסתר פרטים מורחבים' : '+ פרטים מורחבים (כתובת, טלפונים נוספים, מייל)',
+      toggleMore: () => this.setState({ more: !s.more }),
+      goHome: go('home'), goPurpose: go('purpose'), goModels: go('models'),
+      goModelsAll: go('models', { pid: 'heavy', mid: 'BOXER' }),
+      goPkgs: go('pkgs'), goSummary: go('summary', { xray: true })
+    };
+  }
+}
+</script>
+<script>
+// fit the fixed 1180x820 iPad layout to any window, centred
+(function(){
+  function fit(){
+    var el=document.querySelector('[dir="rtl"][class*="theme-"]');
+    if(!el){return requestAnimationFrame(fit);}
+    var s=Math.min(innerWidth/1180, innerHeight/820);
+    el.style.transformOrigin='0 0';
+    el.style.transform='translate('+Math.max(0,(innerWidth-1180*s)/2)+'px,'+Math.max(0,(innerHeight-820*s)/2)+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit); addEventListener('load',fit); fit();
+})();
+</script>
+</body>
+</html>
